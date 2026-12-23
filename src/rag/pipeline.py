@@ -1,6 +1,6 @@
 """Orchestration: question -> search -> prompt -> answer, with a full trace.
 
-Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); no threshold or grounding checks yet.
+Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); minimum similarity gate; no grounding checks yet.
 """
 
 import time
@@ -53,6 +53,8 @@ def answer(question: str, conn=None) -> Result:
 
     if not chunks:
         return Result(question, config.REFUSAL, True, "no_results", [], None, timings_ms=timings)
+    if config.SEARCH_MODE != "lexical" and not search.passes_threshold(chunks, config.MIN_SIMILARITY):
+        return Result(question, config.REFUSAL, True, "below_threshold", chunks, None, timings_ms=timings)
 
     start = time.perf_counter()
     raw = ollama.chat(SYSTEM_PROMPT, build_user_message(question, chunks))

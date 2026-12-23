@@ -14,7 +14,7 @@ Projeto novo: sem código, sem manifesto de dependências, sem git. `docs/` cont
 |---|---|---|
 | T1 | Chunking | Dividir por `##` e `###`; juntar parágrafos até ~250 palavras; parágrafo maior é cortado em fim de frase; caminho de títulos (`Título > Seção > Subseção`) no início de cada trecho |
 | T2 | Busca | Top 20 por significado (HNSW, cosseno) e top 20 por termo (`tsvector`/GIN); fusão RRF com k=60; top 5 vai ao LLM |
-| T3 | Nota mínima | Trecho passa se similaridade ≥ limite ou se casar com todos os termos da pergunta na busca por termo. Limite calibrado com as perguntas de eval, não chutado. Nada passa: recusa sem chamar o LLM |
+| T3 | Nota mínima | **Revisado no passo 4 (2026-12-23):** recusa sem chamar o LLM se a melhor similaridade da pergunta for < 0,55 (rede de segurança para perguntas fora do tema). A regra "casa com todos os termos" saiu: não disparou em nenhuma das 20 perguntas. Ver "Medição da nota mínima" |
 | T4 | Prompt e grounding | Citação `[n]` obrigatória por frase; regra determinística de citação; juiz LLM diferente (`qwen3:4b`) em JSON; reprovado → recusa com motivo visível |
 | T5 | Evals | JSONL com `must_contain`/`must_not_contain`; nota determinística; revisão humana só das falhas |
 
@@ -179,3 +179,16 @@ Experimentos da fase de iteração, depois do passo 8: tamanho dos trechos (150/
 - Os modelos são baixados uma vez com `ollama pull` (exige internet só nessa etapa).
 - Sem meta de latência; o harness registra os números para decidir depois.
 - Os contrafactuais ficam fora de `docs/` e são ingeridos junto com a base v1.
+
+## Medição da nota mínima (passo 4, 2026-12-23)
+
+Maior similaridade (nomic-embed-text, cosseno) entre a pergunta e algum trecho do corpus v1:
+
+| Grupo | Similaridade |
+|---|---|
+| 18 perguntas com resposta | 0,592 (p09) a 0,855 (q08) |
+| Recusa q09 / q10 (assunto da base, sem resposta) | 0,782 / 0,725 |
+| Fora do tema (França, Copa 2018, Enterprise, Harry Potter, ponto de ebulição) | 0,602 a 0,682 |
+| Fora do tema (pão de fermentação natural) | 0,479 |
+
+Conclusão: a similaridade não separa perguntas com resposta das sem resposta do mesmo assunto, nem da maioria das fora do tema. A nota 0,55 só barra perguntas muito distantes; as demais recusas ficam com o modelo e o juiz (passo 6). A nota é aplicada à pergunta (melhor trecho), não a cada trecho, para não descartar trechos achados só pela busca por termo. Opção adiada: reranker.
