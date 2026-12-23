@@ -1,12 +1,12 @@
 """Orchestration: question -> search -> prompt -> answer, with a full trace.
 
-Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); minimum similarity gate; no grounding checks yet.
+Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); minimum similarity gate and citation rule; no judge yet.
 """
 
 import time
 from dataclasses import dataclass, field
 
-from rag import config, ollama, search, store
+from rag import config, grounding, ollama, search, store
 from rag.store import ScoredChunk
 
 SYSTEM_PROMPT = f"""You answer questions using only the numbered excerpts provided.
@@ -59,8 +59,12 @@ def answer(question: str, conn=None) -> Result:
     start = time.perf_counter()
     raw = ollama.chat(SYSTEM_PROMPT, build_user_message(question, chunks))
     timings["generate"] = (time.perf_counter() - start) * 1000
-    refused = raw.strip() == config.REFUSAL
-    return Result(question, raw.strip(), refused, "model" if refused else None, chunks, raw, timings_ms=timings)
+    text = raw.strip()
+    if text == config.REFUSAL:
+        return Result(question, text, True, "model", chunks, raw, timings_ms=timings)
+    if not grounding.check_citations(text, len(chunks)):
+        return Result(question, config.REFUSAL, True, "citation_rule", chunks, raw, timings_ms=timings)
+    return Result(question, text, False, None, chunks, raw, timings_ms=timings)
 
 
 CLOSED_BOOK_PROMPT = f"""Answer the question from your own knowledge in at most three sentences.

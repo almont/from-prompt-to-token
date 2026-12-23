@@ -1,0 +1,1553 @@
+{
+  "label": "citation-rule",
+  "summary": {
+    "cases": 20,
+    "retrieval_hit_top5_pct": 88.9,
+    "answer_correct_pct": 72.2,
+    "refusal_correct_pct": 100.0,
+    "generate_ms_median": 1090,
+    "search_ms_median": 76
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Which real aircraft inspired the design of the Y-wing?",
+        "answer": "According to excerpt [1], Colin Cantwell was directly inspired by the Grumman TBF Avenger when designing the Y-wing, borrowing elements such as the turret gunner seated behind the pilot. [1]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2612,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Origin and design",
+            "text": "[Colin Cantwell], who also designed the saga's [TIE fighters], initially designed the Y-wing with a large bubble turret for a gunner. However, the dome did not appear properly when filmed against [bluescreen] and subsequent designs omitted the turret.  According to Colin Cantwell's estate, he was directly inspired by the [Grumman TBF Avenger] when designing the Y-wing, borrowing elements such as the turret gunner seated behind the pilot.",
+            "lexical_rank": 0.05685807,
+            "dense_sim": 0.8180344538607038,
+            "rrf": 0.03278688524590164
+          },
+          {
+            "id": 2618,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Cultural impact",
+            "text": "[Ken Napzok] in *Why We Love Star Wars: The Great Moments That Built a Galaxy Far, Far Away* argues the Y-wing is the true workhorse of the Rebellion but gets unfairly overshadowed by the classic [X-wing] and other starfighters.  Admitting it is a slower and bulkier design, he nevertheless points out the critical role it plays in the *Rogue One* movie proves its worth as a vital Rebel asset for softening Imperial defenses.  He also highlights a larger point that such fun and often silly debates about little details in the *Star Wars* saga are what attract many fans to the series.\n\nWriting for the [*Smithsonian*]>), Cory Graff contrasts the Y-wing and X-wing working together with another complimentary pair: the [Supermarine Spitfire] and [Hawker Hurricane] during the [Battle of Britain].  He states the X-wing's popularity \"is not unlike the preference wartime magazine photographers showed toward the stunning Spitfire fighter, while the workhorse Hurricane was all but ignored. Lucas\u2019 war-wagon Y-wing received similar treatment.\"  The in-universe explanation for how the Y-wing was stripped down to make it faster mirrors how many fighters of the time were similarly converted for reconnaissance duties.  He also draws parallels between the design of the Y-wing and another fighter, the [Lockheed P-38 Lightning], with both featuring centrally-located cockpits and twin booms.",
+            "lexical_rank": 0.05013267,
+            "dense_sim": 0.7701870662085467,
+            "rrf": 0.03225806451612903
+          },
+          {
+            "id": 2611,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing",
+            "text": "| Koensayr BTL Y-wing starfighter |  | \n|---|---|\n| *[Star Wars]* vehicle |  | \n| First appearance | *[Star Wars: From the Adventures of Luke Skywalker] (1976 novel) [Star Wars] (1977 film)* | \n| Last appearance | *[The Mandalorian and Grogu]* | \n| Created by | [Colin Cantwell] | \n| Information |  | \n| Affiliation |  | \n| Launched | During or Prior to 22 BBY  | \n| Auxiliary vehicles | Ejector seat | \n| General characteristics |  | \n| Class | [Assault starfighter/bomber] | \n| Armaments |  | \n| Defenses |  | \n| Maximum speed |  | \n| Propulsion |  | \n| Length |  | \n| Width |  | \n| Height |  | \n| Population volume |  |\n\nThe **Koensayr series Y-wing assault starfighter/bomber** are a series of fictional spacecraft from the *[Star Wars]* franchise. They are depicted as [fighter-bombers] of the [Galactic Republic], [Rebel Alliance], [New Republic] and the [Resistance].  Within the *Star Wars* setting, Y-wings are known for being ideally suited for [anti-shipping], [close air support],  [air interdiction], [escort], [force protection], and [ground attack missions].  Y-wings made their first theatrical appearance in *[Star Wars Episode IV: A New Hope]* and have featured in movies, television shows, and the [*Star Wars* expanded universe]'s books, comics, and games.",
+            "lexical_rank": 0.038132954,
+            "dense_sim": 0.74625487558631,
+            "rrf": 0.03055037313432836
+          },
+          {
+            "id": 2617,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Analysis",
+            "text": "In 2018, various *Star Wars* starfighters had their aerodynamic abilities tested using the [Autodesk] Flow Design virtual [wind tunnel] program.  Of those tested, the Y-wing had a [drag coefficient] of .68, which, while worse than the real-life example of the [F-4E Phantom] with a rating of .02, was better than that of most [TIE Fighters] tested.  These poor results were rationalized with the in-universe explanations that drag coefficient plays no role in space travel and that *Star Wars* fighters can use [repulsorlifts] and [deflector shields] to give themselves better flight profiles.",
+            "lexical_rank": 0.049936865,
+            "dense_sim": 0.7247934833538586,
+            "rrf": 0.03036576949620428
+          },
+          {
+            "id": 2614,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Depiction",
+            "text": "Y-wings are prized for their durability and long-range striking capability during the Clone Wars but afterwards are decommissioned by the [Galactic Empire] and relegated to [military surplus] sellers or [scrapyards].  The nascent [Rebel Alliance] seeks to buy or commandeer as many Y-wings as possible to build out its forces.  In the *[Star Wars Rebels]* 2014 animated series, the crew of the *Ghost* are shown stealing decommissioned Old Republic original BTL Y-wings, in the process of being dismantled by the Galactic Empire, for use by the Rebellion.  Once acquired, technicians modify the fighter-bombers to make them more suitable to the Rebellion's [hit-and-run tactics]. These changes include removing the bubble turret from the original Y-wing model and replacing it with the remote-controlled turret.  The resulting modifications make these Rebel Y-wings faster and more lethal than their original version and they become the most readily available starfighters to the Rebellion during the [Galactic Civil War].",
+            "lexical_rank": 0.038856678,
+            "dense_sim": 0.7414703235381592,
+            "rrf": 0.030303030303030304
+          }
+        ],
+        "raw_answer": "According to excerpt [1], Colin Cantwell was directly inspired by the Grumman TBF Avenger when designing the Y-wing, borrowing elements such as the turret gunner seated behind the pilot. [1]",
+        "judge": null,
+        "timings_ms": {
+          "search": 73.76062399998773,
+          "generate": 1151.5684199985117
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Why was the bubble turret removed from the Y-wing design?",
+        "answer": "The bubble turret was removed from the Y-wing design because it did not appear properly when filmed against bluescreen. [1] Subsequent designs omitted the turret. [2]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2612,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Origin and design",
+            "text": "[Colin Cantwell], who also designed the saga's [TIE fighters], initially designed the Y-wing with a large bubble turret for a gunner. However, the dome did not appear properly when filmed against [bluescreen] and subsequent designs omitted the turret.  According to Colin Cantwell's estate, he was directly inspired by the [Grumman TBF Avenger] when designing the Y-wing, borrowing elements such as the turret gunner seated behind the pilot.",
+            "lexical_rank": 0.06867888,
+            "dense_sim": 0.7709911229051558,
+            "rrf": 0.03278688524590164
+          },
+          {
+            "id": 2613,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Depiction",
+            "text": "Reference material states the Galactic Republic commissioned Koensayr Manufacturing to produce the original version of the Y-wing, the BTL-B model, during the early part of the [Clone Wars].  This Y-wing model made its first television appearance in *[The Clone Wars]* 2008 series leading an attack on the Separatist warship *[Malevolence])*. It features heavy armor plating encasing a forward module which connects to two powerful ion engines.  The module seats a pilot in the cockpit and a gunner in the [bubble turret].  An [astromech droid] (which serves as the fighter's navigation system) fits into a dedicated socket behind them.  The module also carries the starfighter's armaments, including a pair of torpedo launchers capable of launching bombs, cluster missiles and other ordnance.  With the success of the BTL-B, the Republic commissions Koensayr to produce variants that replace the bubble turret with a [remote-controlled turret]: the BTL-S3 seats the gunner [behind the pilot in the cockpit] and the BTL-A4 removes the gunner and gives the pilot control of the ion cannons.",
+            "lexical_rank": 0.066823736,
+            "dense_sim": 0.7559237451917171,
+            "rrf": 0.03200204813108039
+          },
+          {
+            "id": 2614,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Depiction",
+            "text": "Y-wings are prized for their durability and long-range striking capability during the Clone Wars but afterwards are decommissioned by the [Galactic Empire] and relegated to [military surplus] sellers or [scrapyards].  The nascent [Rebel Alliance] seeks to buy or commandeer as many Y-wings as possible to build out its forces.  In the *[Star Wars Rebels]* 2014 animated series, the crew of the *Ghost* are shown stealing decommissioned Old Republic original BTL Y-wings, in the process of being dismantled by the Galactic Empire, for use by the Rebellion.  Once acquired, technicians modify the fighter-bombers to make them more suitable to the Rebellion's [hit-and-run tactics]. These changes include removing the bubble turret from the original Y-wing model and replacing it with the remote-controlled turret.  The resulting modifications make these Rebel Y-wings faster and more lethal than their original version and they become the most readily available starfighters to the Rebellion during the [Galactic Civil War].",
+            "lexical_rank": 0.06708186,
+            "dense_sim": 0.734653985028039,
+            "rrf": 0.03200204813108039
+          },
+          {
+            "id": 2618,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Cultural impact",
+            "text": "[Ken Napzok] in *Why We Love Star Wars: The Great Moments That Built a Galaxy Far, Far Away* argues the Y-wing is the true workhorse of the Rebellion but gets unfairly overshadowed by the classic [X-wing] and other starfighters.  Admitting it is a slower and bulkier design, he nevertheless points out the critical role it plays in the *Rogue One* movie proves its worth as a vital Rebel asset for softening Imperial defenses.  He also highlights a larger point that such fun and often silly debates about little details in the *Star Wars* saga are what attract many fans to the series.\n\nWriting for the [*Smithsonian*]>), Cory Graff contrasts the Y-wing and X-wing working together with another complimentary pair: the [Supermarine Spitfire] and [Hawker Hurricane] during the [Battle of Britain].  He states the X-wing's popularity \"is not unlike the preference wartime magazine photographers showed toward the stunning Spitfire fighter, while the workhorse Hurricane was all but ignored. Lucas\u2019 war-wagon Y-wing received similar treatment.\"  The in-universe explanation for how the Y-wing was stripped down to make it faster mirrors how many fighters of the time were similarly converted for reconnaissance duties.  He also draws parallels between the design of the Y-wing and another fighter, the [Lockheed P-38 Lightning], with both featuring centrally-located cockpits and twin booms.",
+            "lexical_rank": 0.05013267,
+            "dense_sim": 0.6892430556722862,
+            "rrf": 0.03125
+          },
+          {
+            "id": 2617,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Analysis",
+            "text": "In 2018, various *Star Wars* starfighters had their aerodynamic abilities tested using the [Autodesk] Flow Design virtual [wind tunnel] program.  Of those tested, the Y-wing had a [drag coefficient] of .68, which, while worse than the real-life example of the [F-4E Phantom] with a rating of .02, was better than that of most [TIE Fighters] tested.  These poor results were rationalized with the in-universe explanations that drag coefficient plays no role in space travel and that *Star Wars* fighters can use [repulsorlifts] and [deflector shields] to give themselves better flight profiles.",
+            "lexical_rank": 0.041252196,
+            "dense_sim": 0.6505439935169289,
+            "rrf": 0.030536130536130537
+          }
+        ],
+        "raw_answer": "The bubble turret was removed from the Y-wing design because it did not appear properly when filmed against bluescreen. [1] Subsequent designs omitted the turret. [2]",
+        "judge": null,
+        "timings_ms": {
+          "search": 54.85631200281205,
+          "generate": 1003.7417500025185
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Which real exoplanet did Space.com compare Hoth to?",
+        "answer": "[1] OGLE-2005-BLG-390Lb",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 3166,
+            "file": "Hoth.md",
+            "title": "Hoth",
+            "source_url": "https://en.wikipedia.org/wiki/Hoth",
+            "heading_path": "Hoth > Scientific accuracy",
+            "text": "The [planetary attributes] of the fictional planet Hoth have been scrutinized for scientific accuracy. [Space.com] said Hoth most resembled the [extrasolar planet] [OGLE-2005-BLG-390Lb], \"With a surface temperature of \u2212364 degrees Fahrenheit (\u2212220 degrees Celsius), it is nearly as frigid as [Pluto].\" Bruce Betts of [The Planetary Society] said the [asteroid belt] near Hoth meant that the planet would have difficulty staying in place. With Hoth being bombarded frequently by asteroids, Betts said it would be unlikely for natural lifeforms (like the wampa and the tauntaun shown in the film) to evolve on the planet.\n\nJeanne Cavelos theorized in *[The Science of Star Wars]* that the frequency of [meteoroids] bombarding Hoth indicated that the planet was relatively young since in older solar systems, the debris is more cleared out. Since Hoth has complex lifeforms, Cavolos said the planet's age may be older, in the range of several billion years. The author said Hoth could be similar to [Earth] in age but lack neighboring planets like [Jupiter] and [Saturn] to shelter it from meteoroid impacts. She also said with the [asteroid belt] depicted in the film as close to Hoth that the belt was a likely source for meteoroids. (The asteroid belt itself is unrealistically depicted as being closely clustered, which would normally mean that the asteroids would be reduced to sand-sized rubble over a long enough timespan.)",
+            "lexical_rank": 0.030879874,
+            "dense_sim": 0.7611717670830668,
+            "rrf": 0.03225806451612903
+          },
+          {
+            "id": 2804,
+            "file": "Kessel_(Star_Wars).md",
+            "title": "List of Star Wars planets and moons",
+            "source_url": "https://en.wikipedia.org/wiki/Kessel_(Star_Wars)",
+            "heading_path": "List of Star Wars planets and moons > Similarities to real-world planets",
+            "text": "The discovery of [exoplanets] in the [real-world universe] gained pace in the early 21st century. In 2015, the US space agency [NASA] published an article which stated that many of the newly discovered astronomical bodies possessed scientifically confirmed properties that are similar to planets in the fictional *Star Wars* universe.\n\n[Kepler-452b], a rocky [super-Earth]-type planet, is said to be similar to the *Star Wars* planet [Coruscant]. Likewise, the planets [Kepler-16b] and [Kepler-453b], planets discovered orbiting [binary stars] probably resemble the desert world [Tatooine]. The hot, molten worlds of [Kepler-10b] and [Kepler-78b] are comparable to the volcanic planet Mustafar. [OGLE-2005-BLG-390Lb], a cold, remote exoplanet, is like the ice planet [Hoth]. [Kepler-22b], thought by scientists to be an [ocean planet], is compared to the planet [Kamino]>). According to NASA, there are also similarities to [Alderaan] and [Endor] in the real-world universe.",
+            "lexical_rank": 0.059104025,
+            "dense_sim": 0.6748593614092453,
+            "rrf": 0.030886196246139225
+          },
+          {
+            "id": 2716,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Similarity to real planets",
+            "text": "The discovery of [exoplanets] in the [real universe] gained pace in the early 21st century. In 2015, the US space agency [NASA] published an article which stated that many of the newly discovered astronomical bodies possessed scientifically confirmed properties that are similar to planets in the fictional *Star Wars* universe. Among them, the planets [Kepler-16b], [Kepler-34b], [Kepler-35b], [Kepler-47b], [Kepler-47c], [TOI-1338 b], and [TOI-1338 c] have been likened to Tatooine because they have been discovered orbiting [binary star] systems. These planets are known as [circumbinary planets].",
+            "lexical_rank": 0.02735672,
+            "dense_sim": 0.7161997592986956,
+            "rrf": 0.030776515151515152
+          },
+          {
+            "id": 3167,
+            "file": "Hoth.md",
+            "title": "Hoth",
+            "source_url": "https://en.wikipedia.org/wiki/Hoth",
+            "heading_path": "Hoth > Scientific accuracy",
+            "text": "CJ Miozzi, writing for *[The Escapist]>)*, said that Hoth was realistic as a single-[biome] planet (among numerous such planets in *Star Wars*), citing Jupiter's moon [Europa]>) as a similar example. Miozzi said the planet was depicted in the *Star Wars* books as being geologically active and having additional smaller lifeforms, including [lichen]. The author said lichen on Earth was an important part of the [food chain] during winter months but that it could grow back outside these months. With Hoth perpetually iced over, Miozzi said lichen likely would not be sufficient to support a multi-tiered food chain that includes an [apex predator], the wampa.",
+            "lexical_rank": 0.016549127,
+            "dense_sim": 0.7670853611812393,
+            "rrf": 0.029906956136464335
+          },
+          {
+            "id": 3161,
+            "file": "Hoth.md",
+            "title": "Hoth",
+            "source_url": "https://en.wikipedia.org/wiki/Hoth",
+            "heading_path": "Hoth > Description",
+            "text": "Hoth is the sixth [planet] of a remote [system] of the same name. It is a small, [terrestrial planet] with three orbiting [moons] and blanketed entirely by snow and ice. The freezing climate, although habitable, is [mostly too cold for intelligent life to develop]. Hoth is home to only a few species, including the towering, predatory [wampa], which is the most intelligent creature on the planet, and the gray snow-lizards known as [tauntauns]. Both appear in *The Empire Strikes Back*.\n\n| Battle of Hoth |  | \n|---|---|\n| Part of the Galactic Civil War |  | \n| Belligerents |  | \n| [Rebel Alliance] | [Galactic Empire] [Sith] | \n| Commanders and leaders |  | \n| [Luke Skywalker] [Leia Organa] [Wedge Antilles] [Han Solo] [Chewbacca] [C-3PO] | [Darth Vader] [Admiral Piett] |\n\n| Date | 3 ABY | \n|---|---|\n| Location | Hoth system | \n| Result | [Galactic Empire] victory |",
+            "lexical_rank": 0.017795378,
+            "dense_sim": 0.7565979861445444,
+            "rrf": 0.02976190476190476
+          }
+        ],
+        "raw_answer": "[1] OGLE-2005-BLG-390Lb",
+        "judge": null,
+        "timings_ms": {
+          "search": 58.38018100257614,
+          "generate": 4465.8322499999485
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Who is the actor nicknamed \"Fake Wedge\"?",
+        "answer": "The actor nicknamed \"Fake Wedge\" is Colin Higgins. [1]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 1940,
+            "file": "Wedge_Antilles.md",
+            "title": "Wedge Antilles",
+            "source_url": "https://en.wikipedia.org/wiki/Wedge_Antilles",
+            "heading_path": "Wedge Antilles > Depiction",
+            "text": "Wedge Antilles was first seen in the 1977 film *[A New Hope]* in the Rebels' [Death Star] attack briefing. In this scene he was portrayed by Colin Higgins and voiced by David Ankrum, who dubbed the character throughout the film. For the remaining scenes filmed in the [X-wing] cockpit, the character was played by [Denis Lawson]. Higgins was originally cast in the role of Antilles but reportedly had difficulty remembering his lines, and was consequently replaced by Lawson for subsequent scenes, but Higgins's scene remained in the final cut of the film. The discrepancy became a popular subject in [*Star Wars* fandom], and Higgins acquired the nickname \"Fake Wedge\".\n\nLawson reprised the role of Antilles in *[The Empire Strikes Back]*, *[Return of the Jedi]* and *[The Rise of Skywalker]*. Lawson used his own voice in these films, masking his natural Scottish accent with an imitation of an American accent. Ankrum was also the voice of Antilles in *[Rogue One].* Coincidentally, Denis Lawson is the maternal uncle of [Ewan McGregor], who made his first appearance in the role of [Obi-Wan Kenobi] in the [*Star Wars* prequel trilogy].",
+            "lexical_rank": 0.051082764,
+            "dense_sim": 0.7002217412259469,
+            "rrf": 0.03278688524590164
+          },
+          {
+            "id": 1948,
+            "file": "Wedge_Antilles.md",
+            "title": "Wedge Antilles",
+            "source_url": "https://en.wikipedia.org/wiki/Wedge_Antilles",
+            "heading_path": "Wedge Antilles > In popular culture",
+            "text": "- *[IGN]* named Antilles the 24th greatest *Star Wars* character of all time, claiming \"Wedge Antilles may be the most important ancillary character in the *Star Wars* universe\".\n- Antilles was portrayed by three voice actors in the [*Star Wars* radio series] from [National Public Radio]: [Meshach Taylor] in *A New Hope*, [Don Scardino] in *The Empire Strikes Back*, and [Jon Matthews] in *Return of the Jedi*.",
+            "lexical_rank": 0.0341959,
+            "dense_sim": 0.6606975591598592,
+            "rrf": 0.03225806451612903
+          },
+          {
+            "id": 1938,
+            "file": "Wedge_Antilles.md",
+            "title": "Wedge Antilles",
+            "source_url": "https://en.wikipedia.org/wiki/Wedge_Antilles",
+            "heading_path": "Wedge Antilles",
+            "text": "| Wedge Antilles |  | \n|---|---|\n| *[Star Wars]* character |  | \n| First appearance | *[Star Wars]* (1977) | \n| Created by | [George Lucas] | \n| Portrayed by | [Denis Lawson] | \n| Voiced by | Other: | \n| In-universe information |  | \n| Gender | Male | \n| Titles |  | \n| Occupation | *Legends:* | \n| Affiliation | *Legends:* | \n| Family | *Legends:* | \n| Spouses | *Legends:* | \n| Children | *Legends:* | \n| Homeworld | [Corellia] |\n\n**Wedge Antilles** is a fictional character in the [*Star Wars* franchise]. He is a [supporting character] portrayed by [Denis Lawson] in the [original *Star Wars* trilogy]>), and voiced by David Ankrum in *[Episode IV \u2013 A New Hope]* (1977) and *[Rogue One]* (2016). He is also featured in the [*Star Wars* expanded universe], most notably as the lead character in most of the *[X-Wing]* novels. Antilles has also appeared in the [sequel trilogy] film *[The Rise of Skywalker]* (2019), with Lawson reprising his role; in the 2014 animated series *[Star Wars Rebels]*, voiced by [Nathan Kress]; and in the 2023 second volume of *[Star Wars: Visions]*, voiced again by Lawson.",
+            "lexical_rank": null,
+            "dense_sim": 0.6514800606393741,
+            "rrf": 0.015873015873015872
+          },
+          {
+            "id": 516,
+            "file": "Star_Wars__The_Rise_of_Skywalker.md",
+            "title": "Star Wars: The Rise of Skywalker",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Rise_of_Skywalker",
+            "heading_path": "Star Wars: The Rise of Skywalker > Cast",
+            "text": "[Billy Howle] and [Jodie Comer] briefly appear as Rey's parents, Dathan and Miramir, while Liam Cook appears as Ochi, the Sith assassin who is responsible for killing Rey's parents to reclaim his ship and for hiding her on Jakku. Tom Wilton and screenwriter [Chris Terrio] briefly appear as the performer and voice for Aftab Ackbar, the son of [Admiral Ackbar], respectively; and [Mike Quinn]>) and [Kipsang Rotich] return as the performer and voice of [Nien Nunb], respectively.[Denis Lawson] and [Warwick Davis] briefly reprise their roles as [Wedge Antilles], a veteran of the [Rebel Alliance]; and [Wicket W. Warrick], now the leader of the [Ewoks], respectively. Composer [John Williams] cameos as Oma Tres, a Kijimi bartender, [Kevin Smith] cameos as a Kijimi inhabitant, and Abrams' frequent composer collaborator [Michael Giacchino] cameos as a Sith Trooper, while [Lin-Manuel Miranda] and [Jeff Garlin] both cameo as human and alien Resistance troopers, respectively. Actors making reprisal vocal cameos including from other *Star Wars* media include: [Hayden Christensen] and [James Earl Jones] as [Anakin Skywalker / Darth Vader], [Andy Serkis] as [Snoke], [Ewan McGregor] and [Alec Guinness] as [Obi-Wan Kenobi] (the latter via digitally altered archive audio), [Ashley Eckstein] as [Ahsoka Tano], [Freddie Prinze Jr.] as [Kanan Jarrus], [Olivia d'Abo] as [Luminara Unduli], [Frank Oz] as [Yoda], [Liam Neeson] as [Qui-Gon Jinn], [Jennifer Hale] as [Aayla Secura], [Samuel L. Jackson] as [Mace Windu], and Angelique Perrin as [Adi Gallia].[Ed Sheeran], [Karl Urban], [Dhani Harrison], [Nigel Godrich], [J. D.",
+            "lexical_rank": 0.030396355,
+            "dense_sim": null,
+            "rrf": 0.015873015873015872
+          },
+          {
+            "id": 1944,
+            "file": "Wedge_Antilles.md",
+            "title": "Wedge Antilles",
+            "source_url": "https://en.wikipedia.org/wiki/Wedge_Antilles",
+            "heading_path": "Wedge Antilles > Appearances > Television",
+            "text": "In the television series *[Star Wars Rebels]*, Wedge Antilles is voiced by [Nathan Kress]. He first appeared in the episode *The Antilles Extraction*, the fourth episode of the third season. The episode establishes Antilles's canon backstory as an Imperial TIE fighter pilot who with the help of [Sabine Wren] defected from the Empire, and joined the Rebel Alliance. Antilles later appeared in the episode \"Double Agent Droid,\" the nineteenth episode of the third season, and again in both parts of the third-season finale *Zero Hour*, the twenty-first and twenty-second episodes, respectively. Antilles' last appearance in *Rebels* was in the first part of \"In the Name of the Rebellion\", the third episode of the fourth season.",
+            "lexical_rank": null,
+            "dense_sim": 0.6455145478248642,
+            "rrf": 0.015625
+          }
+        ],
+        "raw_answer": "The actor nicknamed \"Fake Wedge\" is Colin Higgins. [1]",
+        "judge": null,
+        "timings_ms": {
+          "search": 91.99067900044611,
+          "generate": 524.0176849983982
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Which actor who played Wedge Antilles is the uncle of Ewan McGregor?",
+        "answer": "Denis Lawson, who played Wedge Antilles, is the maternal uncle of Ewan McGregor. [1]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 1940,
+            "file": "Wedge_Antilles.md",
+            "title": "Wedge Antilles",
+            "source_url": "https://en.wikipedia.org/wiki/Wedge_Antilles",
+            "heading_path": "Wedge Antilles > Depiction",
+            "text": "Wedge Antilles was first seen in the 1977 film *[A New Hope]* in the Rebels' [Death Star] attack briefing. In this scene he was portrayed by Colin Higgins and voiced by David Ankrum, who dubbed the character throughout the film. For the remaining scenes filmed in the [X-wing] cockpit, the character was played by [Denis Lawson]. Higgins was originally cast in the role of Antilles but reportedly had difficulty remembering his lines, and was consequently replaced by Lawson for subsequent scenes, but Higgins's scene remained in the final cut of the film. The discrepancy became a popular subject in [*Star Wars* fandom], and Higgins acquired the nickname \"Fake Wedge\".\n\nLawson reprised the role of Antilles in *[The Empire Strikes Back]*, *[Return of the Jedi]* and *[The Rise of Skywalker]*. Lawson used his own voice in these films, masking his natural Scottish accent with an imitation of an American accent. Ankrum was also the voice of Antilles in *[Rogue One].* Coincidentally, Denis Lawson is the maternal uncle of [Ewan McGregor], who made his first appearance in the role of [Obi-Wan Kenobi] in the [*Star Wars* prequel trilogy].",
+            "lexical_rank": 0.046559494,
+            "dense_sim": 0.7934166069875478,
+            "rrf": 0.03278688524590164
+          },
+          {
+            "id": 1328,
+            "file": "Obi-Wan_Kenobi.md",
+            "title": "Obi-Wan Kenobi",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi",
+            "heading_path": "Obi-Wan Kenobi > Portrayal",
+            "text": "When casting *Star Wars*, Lucas sought an established star for the role of Obi-Wan. He considered [Peter Cushing] for the part, but decided the actor's lean features would be better employed as the villainous [Grand Moff Tarkin]. The film's producer, [Gary Kurtz], felt a strong [character actor] was required to convey the \"stability and gravitas\" of Obi-Wan. Before Guinness was cast, the Japanese actor [Toshiro Mifune] was considered for the role. Mifune's daughter, Mika Kitagawa, said her father \"had a lot of samurai pride\" and turned down the roles of both Obi-Wan and Darth Vader because he thought *Star Wars* would employ cheap special effects and would therefore \"cheapen the image of samurai\". Once Guinness was selected and production was underway, Lucas credited him with inspiring the cast and crew to work harder, which contributed significantly to the completion of filming.[Harrison Ford], who plays [Han Solo] in the film, said he admired Guinness's preparation, professionalism and kindness towards the other actors.\n\n[Ewan McGregor] portrays Obi-Wan in the prequel trilogy and in the 2022 miniseries *Obi-Wan Kenobi.* His performance in the first prequel film, *The Phantom Menace* (1999), earned him a Saturn Award nomination for [Best Actor].\n\n[James Arnold Taylor] voices Obi-Wan Kenobi in the animated film [*Star Wars: The Clone Wars*] (2008) and the subsequent television series, also titled *[Star Wars: The Clone Wars]* (2008\u20132020), as well as in other animated media.",
+            "lexical_rank": 0.038765006,
+            "dense_sim": 0.6613498729065242,
+            "rrf": 0.029386529386529386
+          },
+          {
+            "id": 964,
+            "file": "Obi-Wan_Kenobi_(TV_series).md",
+            "title": "Obi-Wan Kenobi (miniseries)",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi_(TV_series)",
+            "heading_path": "Obi-Wan Kenobi (miniseries) > Cast and characters > Other co-stars",
+            "text": "Additionally, Ming Qiu, a stunt performer from the *Star Wars* series *[The Mandalorian]* and *[The Book of Boba Fett]*, portrays Jedi Master Minas Velti during the Order 66 flashback, Grant Feely appears as [Luke Skywalker], Anakin's son, and\u00a0[Anthony Daniels]\u00a0reprises his franchise role as\u00a0[C-3PO] while [Temuera Morrison] appears as a homeless veteran [clone trooper] after playing the clones in previous *Star Wars* media. Ewan McGregor's daughter [Esther McGregor] plays Tetha Grig, a spice dealer that Kenobi encounters on the streets of Daiyu. Dustin Ceithamer portrays the droid NED-B.[Liam Neeson] reprises his role as [Qui-Gon Jinn], Obi-Wan's deceased master, in an uncredited [cameo appearance].",
+            "lexical_rank": 0.030396355,
+            "dense_sim": 0.664811333794644,
+            "rrf": 0.028814262023217248
+          },
+          {
+            "id": 1325,
+            "file": "Obi-Wan_Kenobi.md",
+            "title": "Obi-Wan Kenobi",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi",
+            "heading_path": "Obi-Wan Kenobi",
+            "text": "| Obi-Wan Kenobi |  | \n|---|---|\n| *[Star Wars]* character |  | \n| First appearance | *[Star Wars: From the Adventures of Luke Skywalker]* (1976) | \n| Created by | [George Lucas] | \n| Portrayed by |  | \n| Voiced by | Various | \n| In-universe information |  | \n| Alias | Ben Kenobi | \n| Occupation | Jedi Master | \n| Affiliation |  | \n| Masters | [Qui-Gon Jinn] [Yoda] | \n| Apprentices |  | \n| Homeworld | Stewjon  |\n\n**Obi-Wan** \"**Ben**\" **Kenobi** ([/\u02c8o\u028abi\u02d0\u02ccw\u0251\u02d0n k\u0259\u02c8no\u028abi\u02d0/]) is a fictional character in the *[Star Wars]* franchise. He was introduced in the [original *Star Wars* film] (1977) and its novelization (1976). In *Star Wars* and its two sequels, Obi-Wan is depicted as a [Jedi Master] who trains [Luke Skywalker] in the ways of [the Force]. In the [prequel trilogy], he mentors Luke's father, [Anakin Skywalker]. Obi-Wan is portrayed by [Alec Guinness] in the original trilogy and by [Ewan McGregor] in the prequel films. McGregor also plays the character in the television series *[Obi-Wan Kenobi]* (2022). Guinness's performance in *Star Wars* earned him the [Saturn Award for Best Supporting Actor], as well as a nomination for the [Academy Award for Best Supporting Actor].",
+            "lexical_rank": 0.03908103,
+            "dense_sim": 0.6477023010963676,
+            "rrf": 0.028629032258064516
+          },
+          {
+            "id": 959,
+            "file": "Obi-Wan_Kenobi_(TV_series).md",
+            "title": "Obi-Wan Kenobi (miniseries)",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi_(TV_series)",
+            "heading_path": "Obi-Wan Kenobi (miniseries) > Cast and characters > Starring",
+            "text": "- [Ewan McGregor] as [Obi-Wan Kenobi]:\nA[Jedi] Master who survived [Order 66]>) and now lives in exile, under the name \"Ben\", on the planet [Tatooine], watching over young [Luke Skywalker]. McGregor was excited to play a version of the character closer to [Alec Guinness]'s portrayal from the [original *Star Wars* trilogy] than his own younger version from the [prequel trilogy], with Kenobi beginning the series \"broken, and faithless, and beaten, \\[having\\] somewhat given up\". Executive producer [Michelle Rejwan] described Kenobi as being in a \"pretty traumatic moment\" following his losses in *[Revenge of the Sith]* (2005), including his apprentice Anakin's fall to the dark side of [the Force]. Kenobi left Anakin for dead on [Mustafar] at the end of the film and feels guilty for doing so, with director [Deborah Chow] being intrigued by the idea that Kenobi might still care deeply for Anakin. Head writer [Joby Harold] said the series would relate the \"very emotional\" version of Kenobi in the prequels to Alec Guinness's \"zen master\" in *[A New Hope]* (1977). McGregor was part of the conversations about Kenobi's characterization in the series, and rewatched the [Skywalker Saga] films to prepare. He also read science fiction novels, including those written by [Iain M. Banks], for the role.",
+            "lexical_rank": 0.029190151,
+            "dense_sim": 0.6588115881457259,
+            "rrf": 0.02786377708978328
+          }
+        ],
+        "raw_answer": "Denis Lawson, who played Wedge Antilles, is the maternal uncle of Ewan McGregor. [1]",
+        "judge": null,
+        "timings_ms": {
+          "search": 57.45861499963212,
+          "generate": 732.102162000956
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Whose painting was chosen as the look for Admiral Ackbar?",
+        "answer": "The painting chosen as the look for Admiral Ackbar was created by concept artist Nilo Rodis-Jamero, titled \"Calamari man\", which was inspired by Stuart Ziff's slightly hunched posture. [3] [1] [3]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 1976,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar > Concept and creation > Conception",
+            "text": "> I think he ended up commanding the troops not so much because of my performance, but because of his look. He had a screen presence. He was originally just a background character. They created a whole series of characters, and they had these roles they needed filled. He ended up filling it because he just had the magic. He had the charisma. When you came into the workshop, somehow you looked at him instead of the four other creatures. ... Ackbar became a character in the process of building him.\n\nIn the original script for *Return of the Jedi*, Ackbar's appearance was more conventionally humanoid, with blue skin and more physically attractive; the second draft of the screenplay described him as a \"pale blue nonhuman\".*Star Wars* creator [George Lucas] later decided he should be an alien creature instead, and gave the film's director, [Richard Marquand], the option to pick a look for Ackbar from a collection of about 50 alien designs, despite Marquand's initial insistence that Lucas himself make the choice. Marquand picked a painting by concept artist Nilo Rodis-Jamero of an anonymous alien with no established backstory or personality.",
+            "lexical_rank": 0.048479367,
+            "dense_sim": 0.7564687052546193,
+            "rrf": 0.032266458495966696
+          },
+          {
+            "id": 1949,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar",
+            "text": "[Fleet Admiral] **Gial Ackbar** is a fictional character from the *[Star Wars]* franchise. A member of the amphibious [Mon Calamari] species, Ackbar was the foremost military commander of the [Rebel Alliance] and led the attack against the [second Death Star] in *[Return of the Jedi]* (1983), the final entry in the [original *Star Wars* trilogy]. Although his time in the film was brief, Ackbar became a prominent character in other *Star Wars* media, including novels, comic books, video games, and television shows, and later made appearances in the [sequel trilogy] films *[Star Wars: The Force Awakens]* (2015) and *[Star Wars: The Last Jedi]* (2017), and the television series *[The Clone Wars]*.\n\nWith his distinctive salmon-colored skin, webbed hands, high-domed head, and large fish-like eyes, Ackbar was realized in *Return of the Jedi* through the use of either a half-body puppet or full-body costume, depending on the camera angle required. In all three films he was portrayed by puppeteer [Timothy D. Rose], who originally played other characters, but requested to also play Ackbar after seeing his sculpt on a display stand. Ackbar was voiced by [Erik Bauersfeld], who made up the voice on the spot after looking at a photograph of Ackbar. Bauersfeld voiced the character in *Return of the Jedi* and *The Force Awakens*, but died before the filming of *The Last Jedi*, in which he was replaced by Tom Kane, who had voiced Ackbar in other works of *Star Wars* media.",
+            "lexical_rank": 0.038398374,
+            "dense_sim": 0.74580475030445,
+            "rrf": 0.03149801587301587
+          },
+          {
+            "id": 1977,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar > Concept and creation > Conception",
+            "text": "Rodis-Jamero's first Ackbar sketch was created in the fall of 1981, two years before *Return of the Jedi* was released, and was known at the time simply as a \"Calamari man\"--*Calamari* being the Italian word for [squid] in reference to the creature's quasi-mollusk appearance. The original image mostly resembled how Ackbar ended up in the final film, except with a larger chin, slightly more misshapen head, and a [hunchback]. The hunch was inspired by [Industrial Light & Magic] technician Stuart Ziff, who regularly joked about his own slightly hunched posture. Marquand said he \"picked the most delicious, wonderful creature out of the whole lot, this big wonderful Calamari man with a red face and eyes on the side\". Others working on the film opposed the choice, believing the character looked too silly or ugly and would be mocked, but Marquand insisted upon the choice and their objections were rejected. Marquand said of those concerns: \"I think it's good to tell kids that good people aren't necessarily good-looking people and that bad people aren't necessarily ugly people.\"",
+            "lexical_rank": 0.036588203,
+            "dense_sim": 0.7695168486093539,
+            "rrf": 0.030679156908665108
+          },
+          {
+            "id": 1998,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar > Cultural impact > Cultural references",
+            "text": "In 2010, when the [University of Mississippi] began a process to find a new mascot to replace [Colonel Reb], students Matthew Henry, Tyler Craft, Joseph Katool, and Ben McMurtray started a campaign to have Admiral Ackbar selected. Although their efforts started out as a joke, some students began to seriously push for the idea, while others strongly opposed it and felt it was an embarrassment for the university. Some students went so far as threatening to transfer out of the school if he was chosen, and some prospective parents said they would not let their children attend there. The campaign quickly went [viral] and received national news media attention. Lucasfilm ultimately declined to give the school the rights to use the character, and issued a tongue-in-cheek statement about the matter which read: \"The last time we checked in with Admiral Ackbar he was leading the Rebel Alliance Fleet on a critical mission so it will be difficult for him to show up for the games.\" A black bear was instead chosen as the new mascot.",
+            "lexical_rank": 0.040247027,
+            "dense_sim": 0.7166025727872731,
+            "rrf": 0.02964254577157803
+          },
+          {
+            "id": 1980,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar > Concept and creation > Costume and puppet",
+            "text": "For wider shots that showed Ackbar's full body, Rose wore the mask and costume while Quinn operated the mouth via remote. Though most other Rebel officers in the *Return of the Jedi* briefing room scene wore earth tones, Rodis-Jamero felt Ackbar's costume should be more crisp and distinctive: \"He was an admiral. He was more military. His costume looks hard.\" Costume designer Aggie Guerard Rodgers helped create the Ackbar costume, for which Rose wore a beanbag-like piece around his belly to create Ackbar's distinctive silhouette. Rose wore a white nylon jumpsuit over it, which had a pattern loosely based on ski jumpsuits used in costuming other background characters, as well as yellow striping down the side of the legs. The artificial fabric used on the jumpsuit made a distinct scratching sound whenever the actor walked, which Rodgers said was a nuisance for the film's sound crew.",
+            "lexical_rank": 0.037626747,
+            "dense_sim": 0.7242322512657499,
+            "rrf": 0.02919863597612958
+          }
+        ],
+        "raw_answer": "The painting chosen as the look for Admiral Ackbar was created by concept artist Nilo Rodis-Jamero, titled \"Calamari man\", which was inspired by Stuart Ziff's slightly hunched posture. [3] [1] [3]",
+        "judge": null,
+        "timings_ms": {
+          "search": 57.03274900224642,
+          "generate": 1388.8914140006818
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": false
+      },
+      "result": {
+        "question": "Which TV network brought the idea of the Holiday Special to Lucasfilm?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [
+          {
+            "id": 755,
+            "file": "Star_Wars_Holiday_Special.md",
+            "title": "Star Wars Holiday Special",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars_Holiday_Special",
+            "heading_path": "Star Wars Holiday Special > Production",
+            "text": "Though Lucas is uncredited, it was his idea to build the narrative around Chewbacca's family. CBS hired experienced variety show writers and producers, including writer [Bruce Vilanch], who was concerned about the decision to center the special on a species who grunt in a fictional language without subtitles. Regardless, Lucas would not budge on his vision. The special went through two directors. The first, [David Acomba], was brought in through an attempt to \"make us different in variety shows\", according to Lippincott.\n\nAcomba, a classmate of George Lucas at [USC film school], was unfamiliar with a [multiple-camera setup], which caused some problems. Acomba also felt that there was a divide between himself and the producers, and chose to leave the project after finishing only a few scenes, including the cantina and Jefferson Starship. He was replaced by [Steve Binder], whose only contact with Lucasfilm was a \"Wookiee [bible]>)\" detailing how the species should look and behave.[Stan Winston] was hired to design the Wookiee family.\n\nThe special was broadcast in its entirety in the United States only once, on Friday, November 17, 1978 (the week before [Thanksgiving]), on the television network [CBS] from 8:00\u00a0pm to 10:00\u00a0pm, [Eastern Standard Time] (EST), preempting *[Wonder Woman]>)* and *[The Incredible Hulk]>)* leading to the latter shows' episodes slated to be aired that day to instead be shown a week later. It was also broadcast on the Canadian television network [CTV] from 7:00\u00a0pm to 9:00\u00a0pm, Eastern Standard Time.",
+            "lexical_rank": 0.057958126,
+            "dense_sim": 0.8209743072925361,
+            "rrf": 0.03252247488101534
+          },
+          {
+            "id": 754,
+            "file": "Star_Wars_Holiday_Special.md",
+            "title": "Star Wars Holiday Special",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars_Holiday_Special",
+            "heading_path": "Star Wars Holiday Special > Production",
+            "text": "While outlining the original *[Star Wars]* and planning its potential sequels, Lucas imagined a \"film just about Wookiees, nothing else.\" After the original film's success, its cast made a few appearances on TV [variety shows]. According to [Charles Lippincott], who was head of marketing of [the Star Wars Corporation], [CBS] brought the idea of doing a TV special to him and Lucas, although there is some internal dispute about this claim. According to [J.W. Rinzler], \"Everybody agreed that a television special was a good idea.\" Lucas was busy moving his production company, which was not heavily involved in the special, to a new location. According to [Lucasfilm] producer [Gary Kurtz]:\n\n> It did start out to be a lot better \\[with a different script\\]. We had half a dozen meetings with the TV company that was making it. In the end, because of work on promoting *Star Wars* and working on [the next film], we realized we had no time. So we just left it to them and just had the occasional meetings with them, provided them with access to props and the actors, and that was it.",
+            "lexical_rank": 0.061094258,
+            "dense_sim": 0.7929004543632847,
+            "rrf": 0.03252247488101534
+          },
+          {
+            "id": 762,
+            "file": "Star_Wars_Holiday_Special.md",
+            "title": "Star Wars Holiday Special",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars_Holiday_Special",
+            "heading_path": "Star Wars Holiday Special > Reception > Reception from cast and crew",
+            "text": "Other than writing the animated short, George Lucas did not have significant involvement with the film's production and was reportedly unhappy with the results. In 1987, Lucas reportedly said of the special: \"I believe it will be released on videotape. I'm not sure if they're going to rerun it on television or not.\" In a May 2005 interview, Lucas was asked if the film had soured him on working in television. He replied:\n\n> The special from 1978 really didn't have much to do with us, you know. I can't remember what network it was on, but it was a thing that they did. We kind of let them do it. It was done by... I can't even remember who the group was, but they were variety TV guys. We let them use the characters and stuff and that probably wasn't the smartest thing to do, but you learn from those experiences.",
+            "lexical_rank": 0.03787482,
+            "dense_sim": 0.7735164857074625,
+            "rrf": 0.03149801587301587
+          },
+          {
+            "id": 745,
+            "file": "Star_Wars_Holiday_Special.md",
+            "title": "Star Wars Holiday Special",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars_Holiday_Special",
+            "heading_path": "Star Wars Holiday Special",
+            "text": "| *Star Wars Holiday Special* |  | \n|---|---|\n| Based on | *[Star Wars]* by [George Lucas] | \n| Written by |  | \n| Directed by |  | \n| Starring |  | \n| Voices of |  | \n| Composers |  | \n| Country of origin | United States | \n| Original language | English | \n| Production |  | \n| Executive producers |  | \n| Producers |  | \n| Running time | 98 minutes | \n| Production companies |  | \n| Original release |  | \n| Network | [CBS] | \n| Release | November 17, 1978 |\n\n**The Star Wars Holiday Special** is an American [television special] originally broadcast by [CBS] on November 17, 1978. It is set in the universe of the [science fiction]\u2013based *[Star Wars]* media franchise. Directed by [Steve Binder], it was the first *Star Wars* spin-off film, set between the events of [the original film] and the yet-to-be-released sequel *[The Empire Strikes Back]* (1980). It stars the main cast of the original *Star Wars* and introduces the character of [Boba Fett], who appeared in later films.",
+            "lexical_rank": 0.032869074,
+            "dense_sim": 0.7653985531272373,
+            "rrf": 0.029857397504456328
+          },
+          {
+            "id": 2356,
+            "file": "Wookiee.md",
+            "title": "Wookiee",
+            "source_url": "https://en.wikipedia.org/wiki/Wookiee",
+            "heading_path": "Wookiee > Appearances > *Star Wars Holiday Special*",
+            "text": "*[The Star Wars Holiday Special]* takes place on the Wookiee planet of Kashyyyk. The film centers around Han Solo trying to help Chewbacca, again portrayed by Mayhew, return home in time for Life Day. Life Day was originally conceived as a galactic celebration, but the plot was simplified so that Life Day was instead a sacred Wookiee holiday. The film's first 10\u201315 minutes follow Chewbacca's family as they prepare for the holiday, conversing in unsubtitled grunts. This scene was likened by Chris Williams, writing for *[Collider]*, to \"stumbling into a surreal, laugh-track-less sitcom in a language no one understands\". He called the special itself a \"perfectly terrible object\" and wrote that other than Chewbacca, \"none of the Wookiee costumes would pass muster at a local theme park\". Another journalist criticized a scene where one of the Wookiees watches [pornography].[ABC News]>) states that the special was \"such a flop that it was never again broadcast on TV or released on video\".",
+            "lexical_rank": 0.033411868,
+            "dense_sim": 0.7424661431411205,
+            "rrf": 0.02900988017658188
+          }
+        ],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "search": 63.44345700199483,
+          "generate": 4927.732816999196
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Where was the on-location filming of Mos Eisley done?",
+        "answer": "The on-location filming of Mos Eisley took place on the Tunisian island of Djerba. [1]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2755,
+            "file": "Mos_Eisley.md",
+            "title": "Mos Eisley",
+            "source_url": "https://en.wikipedia.org/wiki/Mos_Eisley",
+            "heading_path": "Mos Eisley > Production > Filming",
+            "text": "The first view of Mos Eisley in *Star Wars* is a shot of [Death Valley] in [California] from the [Dante's View] lookout, with a matte painting added in the distance. The actual filming on location took place on the [Tunisian] island of [Djerba].",
+            "lexical_rank": 0.041252196,
+            "dense_sim": 0.8545598474407302,
+            "rrf": 0.03252247488101534
+          },
+          {
+            "id": 2748,
+            "file": "Mos_Eisley.md",
+            "title": "Mos Eisley",
+            "source_url": "https://en.wikipedia.org/wiki/Mos_Eisley",
+            "heading_path": "Mos Eisley",
+            "text": "| Mos Eisley |  | \n|---|---|\n| First appearance |  | \n| Last appearance | *[The Book of Boba Fett]* (TV series) | \n| Created by |  | \n| Genre | [Space opera] | \n| In-universe information |  | \n| Type | [Spaceport] | \n| Races | Humans; various non-human species | \n| Location | Planet [Tatooine] | \n| Characters | [Wuher], [Han Solo], [Chewbacca], [Greedo], [Ponda Baba], [Doctor Evazan], [Figrin D'an and the Modal Nodes], [The Mandalorian]>), [Garindan] |\n\n**Mos Eisley** is a [spaceport] town in the fictional *[Star Wars]* universe. Located on the planet [Tatooine], it first appeared in the 1977 film *[Star Wars]*, described by the character [Obi-Wan Kenobi] (played by [Alec Guinness]) as a \"wretched hive of scum and villainy\".\n\nA scene set in a seedy Mos Eisley [cantina] crowded with numerous alien races made a particular impact on audiences. Location filming for the spaceport took place from 1975 to 1976 in [Tunisia], with interiors filmed at [Elstree Studios]>) near London.",
+            "lexical_rank": 0.048368804,
+            "dense_sim": 0.7745283170129157,
+            "rrf": 0.032018442622950824
+          },
+          {
+            "id": 2749,
+            "file": "Mos_Eisley.md",
+            "title": "Mos Eisley",
+            "source_url": "https://en.wikipedia.org/wiki/Mos_Eisley",
+            "heading_path": "Mos Eisley > Depiction > Film",
+            "text": "Mos Eisley made its first appearance in the original 1977 film, *[Star Wars]*. It is depicted as a busy, bustling [port] city situated in a desert plain, populated with transients of all species. The lawless spaceport attracts criminals, smugglers and fugitives. Spacecraft land at docking bays dotted across the city.",
+            "lexical_rank": 0.032567523,
+            "dense_sim": 0.7767525182218874,
+            "rrf": 0.029957522915269395
+          },
+          {
+            "id": 2756,
+            "file": "Mos_Eisley.md",
+            "title": "Mos Eisley",
+            "source_url": "https://en.wikipedia.org/wiki/Mos_Eisley",
+            "heading_path": "Mos Eisley > Production > Filming",
+            "text": "In 1975, during the early stages of production on *Star Wars*, the appearance of the Mos Eisley cantina and its clientele was realized through the work of [concept arts] [Ron Cobb], [Rick Baker] and [Ralph McQuarrie] and [costume designer] [John Mollo]. Mollo worked with George Lucas to compile a chart of visual designs for a range of character types. In collaboration with Mollo, [make-up artist] [Stuart Freeborn] designed the masks and [prosthetics] to match each of the costumes, along with Doug Beswick, Rick Baker, [Phil Tippett], Nick Maley, and [Christopher Tucker]. Freeborn has remarked that the cantina scene was specifically set up to be a \"shock\" scene; until this point in the film, there had been few appearances of non-human creatures, and the entrance into the cantina suddenly presented the audience with an array of outlandish species. Working from Lucas's direction and a [maquette], set designer [John Barry]>) created the cantina set complete with circular bar and shady alcoves. Mollo included a few costumes borrowed from [Westerns]>), and based some other costumes on characters from the 1950 film *[Destination Moon]>)* and the 1960s television series *[Lost in Space]*. The alien musicians in the band were played by a number of the [Industrial Light & Magic] crew, including Phil Tippett, Jon Berg, Rick Baker, who all mimed to the [Benny Goodman] tune \"[Sing, Sing, Sing]>)\" at George Lucas's suggestion.",
+            "lexical_rank": 0.033532485,
+            "dense_sim": 0.7455620614029219,
+            "rrf": 0.02967032967032967
+          },
+          {
+            "id": 2757,
+            "file": "Mos_Eisley.md",
+            "title": "Mos Eisley",
+            "source_url": "https://en.wikipedia.org/wiki/Mos_Eisley",
+            "heading_path": "Mos Eisley > Production > Filming",
+            "text": "The exterior scene was initially filmed in 1976 at the little town of [Ajim], which is a fishing port on the [Isle of Djerba], [Tunisia]. The film crew added some false frontage to the structure, which has seen no refurbishment since 1976. The local owner was reimbursed eight dollars a day. The interior set was constructed and filmed on Stage 6, [Elstree Studios]>) near London.[Harrison Ford] filmed his first scene with [Alec Guinness]; Ford later remarked that the prospect of working with Guinness \"scared the shit out of me\". As filming progressed, Lucas encountered many problems; the production was running over-budget and both cast and crew were suffering health problems. Stuart Freeborn fell ill and was unable to complete his work on the cantina creature masks.\n\nIn early 1977, under pressure to complete his movie (now more than $2 million over budget), Lucas negotiated limited additional funding from [20th Century Studios] executives to support [second unit] filming. Some of the most important additional footage shot was to enhance the cantina scene at [Hollywood Center Studios]. Lucas had been dissatisfied with the make-up in previous shots due to Freeborn's illness, and was now able to fully realize the scene with several close-ups of alien creatures, complete with Freeborn's masks. Lucas also supplemented the limited coverage he had from the Tunisia footage with footage from Death Valley. The new material was cut into the film by Lucas's editors, including Lucas's then-wife, [Marcia Lucas].",
+            "lexical_rank": 0.030634508,
+            "dense_sim": 0.8258682981651022,
+            "rrf": 0.02964254577157803
+          }
+        ],
+        "raw_answer": "The on-location filming of Mos Eisley took place on the Tunisian island of Djerba. [1]",
+        "judge": null,
+        "timings_ms": {
+          "search": 55.62049899890553,
+          "generate": 697.5710629994865
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": false,
+        "correct": true
+      },
+      "result": {
+        "question": "On which planet was Padm\u00e9 Amidala born?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [
+          {
+            "id": 1461,
+            "file": "Padm\u00e9_Amidala.md",
+            "title": "Padm\u00e9 Amidala",
+            "source_url": "https://en.wikipedia.org/wiki/Padm%C3%A9_Amidala",
+            "heading_path": "Padm\u00e9 Amidala",
+            "text": "| Padm\u00e9 Amidala |  | \n|---|---|\n| *[Star Wars]* character |  | \n| First appearance | *[The Phantom Menace]* (1999) | \n| Created by | [George Lucas] | \n| Portrayed by | Natalie Portman | \n| Voiced by |  | \n| In-universe information |  | \n| Full name | Padm\u00e9 Naberrie Amidala  | \n| Occupation |  | \n| Affiliation |  | \n| Spouse | [Anakin Skywalker] (husband) | \n| Children |  | \n| Relatives |  | \n| Homeworld | [Naboo] |\n\n**Padm\u00e9 Amidala** ([/\u02c8p\u00e6dme\u026a \u02cc\u0251\u02d0m\u026a\u02c8d\u0251\u02d0l\u0259/] [*PAD-may AH-mih-DAH-l\u0259*]) or **Padm\u00e9 Naberrie** is a fictional character in the *[Star Wars]* franchise. She first appeared in the 1999 film *[The Phantom Menace]* as the teenage queen of the fictional planet Naboo. In the following two films of the [prequel trilogy], Padm\u00e9 becomes a member of the Galactic Senate and secretly marries [Anakin Skywalker], a [Jedi Knight]. Anakin has dreams of Padm\u00e9's death, and his fear drives him toward the dark side of [the Force], which results in his transformation into Darth Vader. Padm\u00e9 eventually dies after giving birth to the twins [Luke Skywalker] and [Leia Organa].\n\n[Natalie Portman] portrays Padm\u00e9 in all three prequel films. The character also appears in animated series, novels, comics and video games.",
+            "lexical_rank": 0.060236134,
+            "dense_sim": 0.7818296524628482,
+            "rrf": 0.03252247488101534
+          },
+          {
+            "id": 1466,
+            "file": "Padm\u00e9_Amidala.md",
+            "title": "Padm\u00e9 Amidala",
+            "source_url": "https://en.wikipedia.org/wiki/Padm%C3%A9_Amidala",
+            "heading_path": "Padm\u00e9 Amidala > Appearances > Prequel trilogy",
+            "text": "#### *The Phantom Menace*\n\nPadm\u00e9 Naberrie makes her first appearance in *[The Phantom Menace]* (1999) as the recently-elected fourteen-year-old queen of Naboo, publicly known by her [regnal name] Amidala. She is dedicated to ending her planet's occupation by the Trade Federation. She negotiates with Federation Viceroy Nute Gunray, who attempts to force her to sign a treaty which would legally allow the Federation's occupation. Padm\u00e9 escapes from Naboo with the help of Jedi Master [Qui-Gon Jinn] and his Padawan apprentice [Obi-Wan Kenobi]. On the way to [Coruscant], they are forced to land on [Tatooine] to repair their ship. Disguised as a handmaiden, Padm\u00e9 meets the nine-year-old slave boy Anakin Skywalker. She witnesses him win a [podrace] that both aids her mission to Coruscant and secures his freedom. She and Anakin bond as they journey from Tatooine to Coruscant.\n\nPadm\u00e9 consults with Senator [Palpatine], who encourages her to appeal to the Senate to resolve Naboo's conflict with the Federation. Palpatine, who is secretly the [Sith Lord] Darth Sidious, persuades her to make a motion to have Supreme Chancellor Valorum removed from office, which enables Palpatine to be elected as his successor. Padm\u00e9 returns to Naboo to fight for her planet's freedom, enlisting the aid of [Jar Jar Binks] and the Gungan people. The Gungans create a diversion to lure the Federation's droid armies away from Theed; which has been seized by Gunray. A small force led by Padm\u00e9 enters the palace and captures Gunray, which ends the occupation of Naboo.",
+            "lexical_rank": 0.060972,
+            "dense_sim": 0.7332933882788935,
+            "rrf": 0.03252247488101534
+          },
+          {
+            "id": 1470,
+            "file": "Padm\u00e9_Amidala.md",
+            "title": "Padm\u00e9 Amidala",
+            "source_url": "https://en.wikipedia.org/wiki/Padm%C3%A9_Amidala",
+            "heading_path": "Padm\u00e9 Amidala > Appearances > Prequel trilogy",
+            "text": "Unable to believe this, Padm\u00e9 follows Anakin (now Vader) to the volcanic planet Mustafar, where he has gone to assassinate the Separatist leaders. Padm\u00e9 begs him to escape Palpatine's grasp, but he insists that together they can overthrow Palpatine and rule the galaxy. Padm\u00e9 recoils in horror and tries to persuade him to abandon the dark side. When Obi-Wan emerges from Padm\u00e9's ship, where he had stowed away, Vader accuses Padm\u00e9 of betrayal and uses [the Force] to strangle her into unconsciousness. Obi-Wan defeats Vader in a lightsaber duel, then brings Padm\u00e9 to the secret asteroid base Polis Massa. She dies soon after giving birth to twins, Luke and Leia. Just prior to her death, Padm\u00e9 insists to Obi-Wan that there is still \"good\" in Vader. After Padm\u00e9 is given a state funeral on Naboo, her twins are separated and hidden from Vader and the Empire. Leia is sent to [Alderaan] to be raised by Senator [Bail Organa] and his wife Breha. Obi-Wan takes Luke to Tatooine, to be raised by his uncle Owen Lars and his wife Beru.",
+            "lexical_rank": 0.05379802,
+            "dense_sim": 0.7234881963911253,
+            "rrf": 0.03125763125763126
+          },
+          {
+            "id": 1477,
+            "file": "Padm\u00e9_Amidala.md",
+            "title": "Padm\u00e9 Amidala",
+            "source_url": "https://en.wikipedia.org/wiki/Padm%C3%A9_Amidala",
+            "heading_path": "Padm\u00e9 Amidala > *Star Wars Legends* > *Clone Wars*",
+            "text": "The animated television series *[Clone Wars]* is part of the *Legends* universe. Padm\u00e9 appears in eight chapters of the series, which aired on [Cartoon Network] from 2003 to 2005. She is secluded on Coruscant and maintains correspondence with Anakin while he is fighting in the Clone Wars. In one chapter, Padm\u00e9 is traveling with Yoda when he senses a disturbance in the Force coming from the planet Ilum. Despite Captain Typho's protest, she helps Yoda rescue Jedi Master Luminara Unduli and the Padawan Barriss Offee. In another chapter of the series, she is thrilled by Anakin's graduation to Jedi Knight, and stores his Padawan braid with the necklace he gave her when they first met.[Grey DeLisle] voices Padm\u00e9 in the series.",
+            "lexical_rank": 0.05203265,
+            "dense_sim": 0.6982726066789885,
+            "rrf": 0.028985507246376812
+          },
+          {
+            "id": 1374,
+            "file": "R2-D2.md",
+            "title": "R2-D2",
+            "source_url": "https://en.wikipedia.org/wiki/R2-D2",
+            "heading_path": "R2-D2 > Appearances > Prequel trilogy",
+            "text": "#### *The Phantom Menace*\n\nIn *[The Phantom Menace]*, set 32 years before *A New Hope*, R2-D2 is portrayed as belonging to the [Naboo] defense forces, one of five astromech droids deployed for repair duty onboard Queen [Padm\u00e9 Amidala]'s ([Natalie Portman]) [starship] as it attempts to get past the [Trade Federation] blockade. The sole survivor of the five, R2-D2 repairs the deflector shields and saves the day. Having proved his worth, R2-D2 then becomes part of Jedi Master [Qui-Gon Jinn]'s ([Liam Neeson]) party on Tatooine where he meets nine-year-old [Anakin Skywalker] ([Jake Lloyd]) and C-3PO, whom Anakin built from scrap. Later still, he serves as the astromech droid for Anakin's [starfighter] during the [Battle of Naboo], helping Anakin destroy the Trade Federation's command center and free the planet [Naboo] from the Federation's grip. R2-D2, along with Anakin and the young Obi-Wan Kenobi ([Ewan McGregor]), are awarded medals by Padm\u00e9 and [Boss Nass] ([Brian Blessed]) at the end of the film.\n\n#### *Attack of the Clones*\n\nIn *[Attack of the Clones]*, set 10 years after *The Phantom Menace*, R2-D2 again serves Obi-Wan and Anakin ([Hayden Christensen]), who is now Obi-Wan's Jedi apprentice. He accompanies Anakin and Padm\u00e9 to Naboo, and then to Tatooine when Anakin tries in vain to rescue his mother [Shmi] ([Pernilla August]) from a pack of [Tusken Raiders]. Here, he is reunited with C-3PO, and the two get into various misadventures on the planet [Geonosis]. He and C-3PO are later witness to Anakin and Padm\u00e9's secret wedding.",
+            "lexical_rank": 0.055832192,
+            "dense_sim": null,
+            "rrf": 0.015873015873015872
+          }
+        ],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "search": 51.15502899934654,
+          "generate": 443.70226400133106
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": false,
+        "correct": true
+      },
+      "result": {
+        "question": "Who created Snoke's character design?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [
+          {
+            "id": 1205,
+            "file": "Anakin_Skywalker.md",
+            "title": "Darth Vader",
+            "source_url": "https://en.wikipedia.org/wiki/Anakin_Skywalker",
+            "heading_path": "Darth Vader > Creation and development > Darth Vader",
+            "text": "During [pre-production] of [the original *Star Wars* film]*,* its director, [George Lucas], hired [Ralph McQuarrie] to create conceptual images for the characters. For Vader, Lucas asked McQuarrie to depict a \"very tall, dark fluttering figure that had a spooky feeling like it came in on the wind.\" Because the script described Vader traveling between spaceships, McQuarrie suggested that he should wear a space suit. Lucas agreed, and McQuarrie created Vader's iconic mask by combining a full-face breathing mask with a [samurai helmet]. A 1975 [production painting] by McQuarrie depicts Vader engaged in a lightsaber duel with Deak Starkiller, who later became Luke Skywalker. Vader is shown wearing black armor, a flowing cape and a skull-like mask and helmet. This early design was similar to Vader's final appearance.\n\nWorking from McQuarrie's concepts, the costume designer [John Mollo] devised an outfit that combined clerical robes, a motorcycle suit, a [German military helmet], and a military gas mask. The prop sculptor [Brian Muir]>) created the helmet and armor. The sound of Vader's breathing was created by the film's sound designer, [Ben Burtt], using modified recordings of a scuba breathing apparatus. The sound effect is trademarked at the [U.S. Patent and Trademark Office].",
+            "lexical_rank": 0.057520878,
+            "dense_sim": 0.6995114446268793,
+            "rrf": 0.030330882352941176
+          },
+          {
+            "id": 1246,
+            "file": "Darth_Vader.md",
+            "title": "Darth Vader",
+            "source_url": "https://en.wikipedia.org/wiki/Darth_Vader",
+            "heading_path": "Darth Vader > Creation and development > Darth Vader",
+            "text": "During [pre-production] of [the original *Star Wars* film]*,* its director, [George Lucas], hired [Ralph McQuarrie] to create conceptual images for the characters. For Vader, Lucas asked McQuarrie to depict a \"very tall, dark fluttering figure that had a spooky feeling like it came in on the wind.\" Because the script described Vader traveling between spaceships, McQuarrie suggested that he should wear a space suit. Lucas agreed, and McQuarrie created Vader's iconic mask by combining a full-face breathing mask with a [samurai helmet]. A 1975 [production painting] by McQuarrie depicts Vader engaged in a lightsaber duel with Deak Starkiller, who later became Luke Skywalker. Vader is shown wearing black armor, a flowing cape and a skull-like mask and helmet. This early design was similar to Vader's final appearance.\n\nWorking from McQuarrie's concepts, the costume designer [John Mollo] devised an outfit that combined clerical robes, a motorcycle suit, a [German military helmet], and a military gas mask. The prop sculptor [Brian Muir]>) created the helmet and armor. The sound of Vader's breathing was created by the film's sound designer, [Ben Burtt], using modified recordings of a scuba breathing apparatus. The sound effect is trademarked at the [U.S. Patent and Trademark Office].",
+            "lexical_rank": 0.057520878,
+            "dense_sim": 0.6995114446268793,
+            "rrf": 0.030309988518943745
+          },
+          {
+            "id": 1350,
+            "file": "Yoda.md",
+            "title": "Yoda",
+            "source_url": "https://en.wikipedia.org/wiki/Yoda",
+            "heading_path": "Yoda > Creation",
+            "text": "The *Star Wars* franchise was created by [George Lucas], who wrote and directed the [original *Star Wars* film] (1977). He created the character [Obi-Wan Kenobi] as a mentor for [Luke Skywalker], and originally planned for Obi-Wan to continue training Luke in the sequel, *The Empire Strikes Back*. However, Lucas ultimately decided that Obi-Wan would die in the first film. Lucas then introduced a new mentor character, who was originally a diminutive frog-like creature called \"Minch Yoda\". The name \"Yoda\" was chosen because Lucas envisioned the character as a \"little [Dalai Lama]\", and he wanted him to have an \"Eastern-sounding\" name. One of the film's screenwriters, [Lawrence Kasdan], said that Yoda was based on Shimada, the lead samurai from the 1954 [Akira Kurosawa] film *[Seven Samurai]*. According to Lucas, the narrative goal of Yoda's design was to teach Luke \"to respect everybody and pay attention to the poorest person\". Lucas wanted Yoda to be the \"exact opposite\" of what audiences would expect.\n\nThe film's visual effects art director, [Joe Johnston], sketched hundreds of different versions of Yoda. The design that Lucas finally settled on was described by Johnston as a combination of a leprechaun, a troll and a gnome. Lucas gave Yoda a [backward speech pattern] because he felt the character needed a unique way of speaking that was more dramatic than an accent.",
+            "lexical_rank": 0.059631735,
+            "dense_sim": 0.6918186200478925,
+            "rrf": 0.03028233151183971
+          },
+          {
+            "id": 1485,
+            "file": "Boba_Fett.md",
+            "title": "Boba Fett",
+            "source_url": "https://en.wikipedia.org/wiki/Boba_Fett",
+            "heading_path": "Boba Fett > Concept and development",
+            "text": "*[Star Wars]* creator [George Lucas] created Boba Fett in his April 1978 screenplay draft of *[The Empire Strikes Back]*, basing the character on Italian filmmaker [Sergio Leone]'s [Man with No Name] ([Clint Eastwood]) from the *[Dollar Trilogy]*. The character needed to be designed quickly, as Lucas had agreed for him to be featured in the *[Star Wars Holiday Special]* later that year. The character's design stemmed from initial concepts for [Darth Vader], who was originally conceived as a rogue [bounty hunter]. While Vader became less of a [mercenary] and more of a dark [knight], the bounty hunter concept remained, and Fett became \"an equally villainous\" but \"less conspicuous\" character.[Concept artist] [Ralph McQuarrie] influenced Fett's design, which was finalized by and is credited to [Joe Johnston].",
+            "lexical_rank": 0.057520878,
+            "dense_sim": 0.6934408632466179,
+            "rrf": 0.029957522915269395
+          },
+          {
+            "id": 1701,
+            "file": "Grogu.md",
+            "title": "Grogu",
+            "source_url": "https://en.wikipedia.org/wiki/Grogu",
+            "heading_path": "Grogu",
+            "text": "Grogu appears in every episode of the series, except \"[Chapter 15: The Believer]\". He was created by *The Mandalorian* creator and [showrunner] [Jon Favreau] based upon his desire to explore the mystery around Yoda and his species. The character was further developed in early conversations between Favreau and executive producer [Dave Filoni], and the character's imagery was defined by concept artist Christian Alzmann. Grogu is mostly a work of [animatronics] and [puppetry], although accentuated with [computer-generated imagery]. The character also appears in the series *[The Book of Boba Fett]* and the film *[The Mandalorian and Grogu]*.\n\nThe puppet was designed by [Legacy Effects].  Actor [Adam Pally] has stated that showrunner Jon Favreau told him it cost about $5 million to make. It is controlled by two technicians, one who operates the eyes and mouth and another who controls other facial expressions. The character's voice and sounds were created using a combination of adult and infant vocals, as well as recordings of a [bat-eared fox] and [kinkajou].  The dynamic between the Mandalorian and Grogu embodies a theme of [parenting] and [fatherhood] prevalent in *The Mandalorian*, with the character also raising questions about [good and evil] and [nature versus nurture] in the series.",
+            "lexical_rank": 0.056440122,
+            "dense_sim": 0.6994156420579183,
+            "rrf": 0.02919863597612958
+          }
+        ],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "search": 69.42914599858341,
+          "generate": 474.7006280013011
+        }
+      }
+    },
+    {
+      "id": "p01",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": false,
+        "correct": false
+      },
+      "result": {
+        "question": "What World War II torpedo bomber influenced the look of the Rebels' two-engine attack starfighter?",
+        "answer": "The Rebel Alliance starfighter, specifically the A-wing, was influenced by the World War I German airman, and the sound designer, Ben Burtt, combined an elephant call with a car driving on wet pavement to create the distinctive fly-by sound of the TIE fighter. [3]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2605,
+            "file": "A-wing.md",
+            "title": "A-wing",
+            "source_url": "https://en.wikipedia.org/wiki/A-wing",
+            "heading_path": "A-wing > Concept and design",
+            "text": "The A-wing was one of two new Rebel Alliance starfighters created for *Return of the Jedi*. It was dubbed the *A fighter* because it was the first of the two designs created. Ralph McQuarrie's production paintings of A-wing starfighters were completed after filming and displayed alternative blue markings.\n\nJoe Johnston designed the ship, Wesley Seeds and [Lorne Peterson] of [Industrial Light & Magic] built the model, apparently based on the [kitbashed] fuselage of a model [Grumman F-14 Tomcat], and its pilot figure is based on a [World War I] German airman. A battle-damaged engine \"wing\" was snapped into place to represent Arvel Crynyd's damaged fighter as it crashed into the *Executor*.\n\nMcQuarrie's alternative blue-and-white coloring was used for the craft's appearance in *Rebels.* Photographs from the filming of *[Star Wars: The Last Jedi]* show an A-wing on the film set.*Screen Rant* suggests the A-wing seen in the photographs evokes some of McQuarrie's interpretation of the design, such as the blaster cannon shape and the presence of additional ports in the cockpit.",
+            "lexical_rank": 0.032734536,
+            "dense_sim": 0.7249736249509752,
+            "rrf": 0.032266458495966696
+          },
+          {
+            "id": 2592,
+            "file": "TIE_fighter.md",
+            "title": "TIE fighter",
+            "source_url": "https://en.wikipedia.org/wiki/TIE_fighter",
+            "heading_path": "TIE fighter > Production > Subsequent films",
+            "text": "New TIE fighter models, and TIE fighter antecedents, were developed for subsequent franchise media. TIE bombers hunting the *Millennium Falcon* in *The Empire Strikes Back* were based on an unused \"TIE boarding craft\" concept developed for *Star Wars*. The boarding craft concept was also used for a shuttle ferrying Captain Needa. The TIE bomber's double-hull design led ILM's model makers to dub the ship a \"double [chili dog]\" fighter. Joe Johnson and Larry Tan designed the TIE interceptors introduced in *Return of the Jedi* to be look fast, deadly, sleek, and frightening. They stretched the wings forward, then carved out a slot so as not to diminish the pilot's field of view. Model makers created interceptor models in two scales. TIE fighters in *The Empire Strikes Back* and *Return of the Jedi* shifted to the muted blue color originally intended for the TIEs in *Star Wars*.\n\nOver the course of the prequel films, several ship designs evoke or anticipate the eventual rise of the Imperial TIE fighter. [Doug Chiang] took inspiration from the TIE interceptor and Imperial shuttle to design [Darth Maul]'s Sith Interceptor for *[The Phantom Menace]* (1999). The [Jedi starfighter] created for *[Revenge of the Sith]* (2005) was designed to bridge the appearance of the Jedi starfighter in *[Attack of the Clones]* (2002) and the TIE fighter design from the original trilogy. The V-wing starfighter, seen at the end of *Revenge of the Sith*, makes the TIE fighter sound and has a similar front silhouette.",
+            "lexical_rank": 0.032085042,
+            "dense_sim": 0.6976152547781798,
+            "rrf": 0.030536130536130537
+          },
+          {
+            "id": 2591,
+            "file": "TIE_fighter.md",
+            "title": "TIE fighter",
+            "source_url": "https://en.wikipedia.org/wiki/TIE_fighter",
+            "heading_path": "TIE fighter > Production > Origin and design for *Star Wars*",
+            "text": "Although the script did not specify that [Darth Vader] fly a different type of TIE, model makers understood that audiences would need to distinguish his vessel from the others. They adjusted the shape of the vessel's wings and darkened the solar panel grill to create Vader's distinct \"TIE Advanced x1\". The wings were removable so a damaged one could easily be inserted to show battle damage. Despite being different TIE varieties, the same cockpit set was used for both types of TIE craft. As such, Vader's cockpit is depicted with the same rear window as the other TIEs despite the shooting model having no such portal.\n\nAlthough the fragile-looking TIE fighters did not seem aggressive, sound designer [Ben Burtt] gave them menace through their distinctive fly-by sound. The sound was derived by combining an elephant call with a car driving on wet pavement.*The Sounds of Star Wars* likens the TIE's engine roar to [Junkers Ju 87] [dive bombers], which used sirens to frighten civilians during air raids. Joe Johnston also mentioned that the TIE was intended to achieve the same effect as those [World War II] dive bombers. Combat scenes between TIE fighters and the *[Millennium Falcon]* and [X-wing fighters] in *Star Wars* were meant to be reminiscent of World War II [dogfight] footage; editors used World War II air combat clips as placeholders while [Industrial Light & Magic] (ILM) completed the movie's special effects.",
+            "lexical_rank": 0.03490255,
+            "dense_sim": 0.6871739011549518,
+            "rrf": 0.03009207275993712
+          },
+          {
+            "id": 2603,
+            "file": "A-wing.md",
+            "title": "A-wing",
+            "source_url": "https://en.wikipedia.org/wiki/A-wing",
+            "heading_path": "A-wing > Appearances",
+            "text": "RZ-1 A-wings from Green Squadron participate in the climactic Battle of Endor depicted in *Return of the Jedi* (1983). At Endor, an A-wing piloted by Arvel Crynyd ([Hilton McRae]) crashes into the bridge of the [Super Star Destroyer] *Executor*, resulting in the *Executor* crashing out of control into the second [Death Star]. In addition to McRae, two women recorded A-wing cockpit footage; one of the actors was cut, and the other was dubbed over by a male actor.\n\nA-wings later appear in various [*Star Wars* Expanded Universe] television shows, books, and games. Some Expanded Universe material says [Jan Dodonna] created the A-wing based on his analysis of the role of speed in the Battle of Yavin, the climactic battle in *[Star Wars]* (1977). Later material, such as the *[Star Wars Rebels]* television series, depicts the starfighters in use before the events of *Star Wars*.\n\nThe A-wings of Phoenix Squadron play an important role in *Rebels*' [second season]) (2015\u20132016). *Rebels* producers used the A-wing in part because the ship was not used much in *Return of the Jedi*  The fighter's presence in the cartoon was meant to show that different groups used different craft to fight the Empire. The series's episodes \"The Holocrons of Fate\" and \"[Twin Suns]\" also feature the two-seater RZ-1T trainer, a training spacecraft used by the rebels to train recruits. The RZ-1T also appears in the novel *Battlefront II: Inferno Squad*.\n\nThe RZ-1 A-Wing is based on the R-22 A-Wing, also made by [Kuat Systems Engineering].",
+            "lexical_rank": 0.03318918,
+            "dense_sim": 0.6875496953845079,
+            "rrf": 0.030017921146953404
+          },
+          {
+            "id": 2595,
+            "file": "TIE_fighter.md",
+            "title": "TIE fighter",
+            "source_url": "https://en.wikipedia.org/wiki/TIE_fighter",
+            "heading_path": "TIE fighter > Depiction",
+            "text": "[Grand Moff Tarkin] commissioned Sienar Fleet Systems to design and manufacture the original TIE fighter and most TIE variants. Tarkin specified that the TIE had to be fast, maneuverable, energy-efficient, inexpensive, and produce a distinctive sound to strike fear into the Empire's enemies; they are meant to be easily mass-produced and engage in [swarm tactics]>), with the expectation of being expendable assets that would be lost in combat. To meet these requirements, Sienar incorporated aspects of the [V-wing] and [Jedi interceptor] into the new starfighter.\n\nTIE fighters have two wings fitted with [solar panels] that power a twin [ion engine] (TIE) system. This engine system accelerates ionized gases at a substantial fraction of [lightspeed] along almost any vector, affording the ships tremendous speed and maneuverability, albeit with limited fuel reserves. The wings are strong enough to double as landing gear and feature [repulsorlifts] for take-off and landing, though TIE fighters are designed to be launched and recovered by cycling storage racks used by Imperial starships and garrisons. The basic TIE fighter's primary weapon is a pair of laser cannons tied to a dedicated power generator and targeting computer. The TIE fighter lacks a [hyperdrive]>), not only to save on weight and cost but also to discourage defection. To reduce costs and increase maneuverability, most TIE variants lack [deflector shields]; vulnerable to direct hits from enemy starfighters, this further encourages pilots to shoot first and accurately.",
+            "lexical_rank": null,
+            "dense_sim": 0.7036914096982256,
+            "rrf": 0.016129032258064516
+          }
+        ],
+        "raw_answer": "The Rebel Alliance starfighter, specifically the A-wing, was influenced by the World War I German airman, and the sound designer, Ben Burtt, combined an elephant call with a car driving on wet pavement to create the distinctive fly-by sound of the TIE fighter. [3]",
+        "judge": null,
+        "timings_ms": {
+          "search": 89.36801199888578,
+          "generate": 1596.340328000224
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Why did the designers drop the glass gunner dome from the Rebel bomber model?",
+        "answer": "[1] The designers dropped the glass gunner dome from the Rebel bomber model because it did not appear properly when filmed against bluescreen.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2612,
+            "file": "Y-wing.md",
+            "title": "Y-wing",
+            "source_url": "https://en.wikipedia.org/wiki/Y-wing",
+            "heading_path": "Y-wing > Origin and design",
+            "text": "[Colin Cantwell], who also designed the saga's [TIE fighters], initially designed the Y-wing with a large bubble turret for a gunner. However, the dome did not appear properly when filmed against [bluescreen] and subsequent designs omitted the turret.  According to Colin Cantwell's estate, he was directly inspired by the [Grumman TBF Avenger] when designing the Y-wing, borrowing elements such as the turret gunner seated behind the pilot.",
+            "lexical_rank": 0.028220061,
+            "dense_sim": 0.691175630864295,
+            "rrf": 0.03177805800756621
+          },
+          {
+            "id": 2605,
+            "file": "A-wing.md",
+            "title": "A-wing",
+            "source_url": "https://en.wikipedia.org/wiki/A-wing",
+            "heading_path": "A-wing > Concept and design",
+            "text": "The A-wing was one of two new Rebel Alliance starfighters created for *Return of the Jedi*. It was dubbed the *A fighter* because it was the first of the two designs created. Ralph McQuarrie's production paintings of A-wing starfighters were completed after filming and displayed alternative blue markings.\n\nJoe Johnston designed the ship, Wesley Seeds and [Lorne Peterson] of [Industrial Light & Magic] built the model, apparently based on the [kitbashed] fuselage of a model [Grumman F-14 Tomcat], and its pilot figure is based on a [World War I] German airman. A battle-damaged engine \"wing\" was snapped into place to represent Arvel Crynyd's damaged fighter as it crashed into the *Executor*.\n\nMcQuarrie's alternative blue-and-white coloring was used for the craft's appearance in *Rebels.* Photographs from the filming of *[Star Wars: The Last Jedi]* show an A-wing on the film set.*Screen Rant* suggests the A-wing seen in the photographs evokes some of McQuarrie's interpretation of the design, such as the blaster cannon shape and the presence of additional ports in the cockpit.",
+            "lexical_rank": 0.029815868,
+            "dense_sim": 0.6759916527286209,
+            "rrf": 0.031746031746031744
+          },
+          {
+            "id": 2607,
+            "file": "A-wing.md",
+            "title": "A-wing",
+            "source_url": "https://en.wikipedia.org/wiki/A-wing",
+            "heading_path": "A-wing > Depiction",
+            "text": "Rebel engineers make many alterations to the original R-22 design to produce the RZ-1 model as seen in *Return of the Jedi*.  The original engines are swapped out for more powerful ones, while other major components are replaced with lightweight versions so a [supraluminal] [hyperdrive]>) can be added.  The resulting fighter is faster than even the Empire's [TIE interceptor]. In combination with a powerful jammer and multi-spectral sensors, this makes the A-wing perfect for [hit-and-run] attacks, long-range patrols, and [reconnaissance] missions.  Its two Borstel RG-9 laser cannons, mounted on special swivel mounts, can elevate or depress 60\u00b0 vertically; some are modified for full 360\u00b0 rotation but these have a greater chance to jam. However, engineers could not fit the A-wing with an [astromech droid], which limits how many hyperspace coordinates it can carry.  The lack of droid assistance also makes it challenging even for a being with Jedi-like reflexes to control a fighter so fast and maneuverable.  Consequently, only the best Rebel pilots are allowed to fly the A-wing.",
+            "lexical_rank": 0.024697037,
+            "dense_sim": 0.6854332243363371,
+            "rrf": 0.0304147465437788
+          },
+          {
+            "id": 2578,
+            "file": "X-wing_fighter.md",
+            "title": "X-wing fighter",
+            "source_url": "https://en.wikipedia.org/wiki/X-wing_fighter",
+            "heading_path": "X-wing fighter > Production > Origin and design",
+            "text": "[Colin Cantwell] sketched and built models that eventually became the final X-wing fighter in *[Star Wars]*. The X-wings were designed to appear more \"traditional\" than the [Empire]'s [TIE fighters].[Industrial Light & Magic] (ILM) built [miniatures] in various scales, with wing markings indicating which prop represented which pilot. When ILM fell behind on generating X-wing footage, *Star Wars* creator/director [George Lucas] and his editors temporarily used [World War II] dogfight footage for initial editing cuts. Each X-wing model was built around a hollow core made from surgical tubing, which allowed lighting, cooling, and electrical connectors for the wing motors to be installed and maintained. The cockpit windows were made from faceted glass so accurate reflections could be filmed. Although the movie's initial script and novelization describe the X-wings as belonging to \"Blue squadron\", limitations in [bluescreen] photography led to the markings on the filming models, as well as the fictional squadron affiliation being changed to red.\n\nIn addition to miniatures, special effects expert [John Stears] and his crew made a single, full-size X-wing for scenes in the Rebels' [Yavin 4] base hangar; combined with cardboard cutouts and careful editing, the Rebels appear to have dozens of fighters. The production crew also made a full-size X-wing cockpit that was used for all actors; the [astromech droid] visible behind each actor was changed for each starfighter. Background noise pitch and tone also varied between X-wings to further differentiate the characters piloting them.\n\n#### Subsequent films",
+            "lexical_rank": 0.036940012,
+            "dense_sim": 0.6441553235054062,
+            "rrf": 0.02938045560996381
+          },
+          {
+            "id": 2591,
+            "file": "TIE_fighter.md",
+            "title": "TIE fighter",
+            "source_url": "https://en.wikipedia.org/wiki/TIE_fighter",
+            "heading_path": "TIE fighter > Production > Origin and design for *Star Wars*",
+            "text": "Although the script did not specify that [Darth Vader] fly a different type of TIE, model makers understood that audiences would need to distinguish his vessel from the others. They adjusted the shape of the vessel's wings and darkened the solar panel grill to create Vader's distinct \"TIE Advanced x1\". The wings were removable so a damaged one could easily be inserted to show battle damage. Despite being different TIE varieties, the same cockpit set was used for both types of TIE craft. As such, Vader's cockpit is depicted with the same rear window as the other TIEs despite the shooting model having no such portal.\n\nAlthough the fragile-looking TIE fighters did not seem aggressive, sound designer [Ben Burtt] gave them menace through their distinctive fly-by sound. The sound was derived by combining an elephant call with a car driving on wet pavement.*The Sounds of Star Wars* likens the TIE's engine roar to [Junkers Ju 87] [dive bombers], which used sirens to frighten civilians during air raids. Joe Johnston also mentioned that the TIE was intended to achieve the same effect as those [World War II] dive bombers. Combat scenes between TIE fighters and the *[Millennium Falcon]* and [X-wing fighters] in *Star Wars* were meant to be reminiscent of World War II [dogfight] footage; editors used World War II air combat clips as placeholders while [Industrial Light & Magic] (ILM) completed the movie's special effects.",
+            "lexical_rank": 0.028496582,
+            "dense_sim": 0.6378214169197878,
+            "rrf": 0.028125
+          }
+        ],
+        "raw_answer": "[1] The designers dropped the glass gunner dome from the Rebel bomber model because it did not appear properly when filmed against bluescreen.",
+        "judge": null,
+        "timings_ms": {
+          "search": 327.42861500082654,
+          "generate": 875.115368002298
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": false
+      },
+      "result": {
+        "question": "Which planet discovered outside our solar system was likened to the frozen rebel base world?",
+        "answer": "[1] The planet discovered outside our solar system that was likened to the frozen rebel base world was Hoth. [2] Hoth was depicted as a single-biome planet, perpetually iced over, which made it unlikely to support a multi-tiered food chain. [3] The author CJ Miozzi said that Hoth was realistic as a single-biome planet, citing Jupiter's moon Europa as a similar example.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2716,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Similarity to real planets",
+            "text": "The discovery of [exoplanets] in the [real universe] gained pace in the early 21st century. In 2015, the US space agency [NASA] published an article which stated that many of the newly discovered astronomical bodies possessed scientifically confirmed properties that are similar to planets in the fictional *Star Wars* universe. Among them, the planets [Kepler-16b], [Kepler-34b], [Kepler-35b], [Kepler-47b], [Kepler-47c], [TOI-1338 b], and [TOI-1338 c] have been likened to Tatooine because they have been discovered orbiting [binary star] systems. These planets are known as [circumbinary planets].",
+            "lexical_rank": 0.02865532,
+            "dense_sim": 0.7228953508013918,
+            "rrf": 0.029726775956284153
+          },
+          {
+            "id": 2523,
+            "file": "Rebel_Alliance.md",
+            "title": "Rebel Alliance",
+            "source_url": "https://en.wikipedia.org/wiki/Rebel_Alliance",
+            "heading_path": "Rebel Alliance > Depiction > Galactic Civil War",
+            "text": "The Empire discovers the location of the primary Alliance headquarters on a moon of the planet Yavin through a tracking device covertly planted on [Han Solo]'s vessel, and deploys the Death Star to destroy the base and crush the insurgency once and for all. During the ensuing [battle of Yavin], rebel starfighter squadrons lead an assault on the Death Star in a last-ditch attempt to exploit the vulnerability before it could fire upon the rebel base. Despite fighters sustaining heavy losses, one pilot\u2014the [Force-sensitive] [Luke Skywalker]\u2014successfully guides torpedoes down the exhaust port. The Death Star is obliterated in a catastrophic explosion, and the battle ends in a decisive rebel victory.\n\n#### 1 ABY\n\nThe Alliance, spurred on by their victory at Yavin 4 and a flood of new recruits, took the fight to the Empire and assaulted the Mid Rim on various fronts, known as *Mid Rim Offensive*. The initial ferocity of the offensive forced the Empire to withdraw from several worlds. The Imperial military wasn't designed to fight a determined conventional enemy: it was designed for oppression of the civilian populace. But eventually, this offensive's momentum ran out due to a lack of coordination at the sector level. The Alliance fleet wasn't capable of protecting the advance of rebel ground forces, especially their increasingly extended and vulnerable supply lines. By the third year of the offensive, the rebel logistical system was on the verge of collapse. The operation failed and was renamed the *Mid Rim Retreat*.",
+            "lexical_rank": 0.04098273,
+            "dense_sim": null,
+            "rrf": 0.01639344262295082
+          },
+          {
+            "id": 3167,
+            "file": "Hoth.md",
+            "title": "Hoth",
+            "source_url": "https://en.wikipedia.org/wiki/Hoth",
+            "heading_path": "Hoth > Scientific accuracy",
+            "text": "CJ Miozzi, writing for *[The Escapist]>)*, said that Hoth was realistic as a single-[biome] planet (among numerous such planets in *Star Wars*), citing Jupiter's moon [Europa]>) as a similar example. Miozzi said the planet was depicted in the *Star Wars* books as being geologically active and having additional smaller lifeforms, including [lichen]. The author said lichen on Earth was an important part of the [food chain] during winter months but that it could grow back outside these months. With Hoth perpetually iced over, Miozzi said lichen likely would not be sufficient to support a multi-tiered food chain that includes an [apex predator], the wampa.",
+            "lexical_rank": null,
+            "dense_sim": 0.7046924131444289,
+            "rrf": 0.016129032258064516
+          },
+          {
+            "id": 2550,
+            "file": "First_Order_(Star_Wars).md",
+            "title": "First Order (Star Wars)",
+            "source_url": "https://en.wikipedia.org/wiki/First_Order_(Star_Wars)",
+            "heading_path": "First Order (Star Wars) > Depiction > Depictions in film",
+            "text": "Kylo is searching for Luke, who vanished some years earlier. Snoke believes that as long as Luke lives, a new generation of Jedi Knights can rise again. The First Order launches a pre-emptive strike on [Hosnian Prime], the New Republic's current capital world (as well as Hosnian Prime's [sun] and the other planets in the 'Hosnian system' (Hosnian Prime's solar system), as well as the New Republic starships there), by demonstrating the Starkiller's firepower. This devastating [first strike] takes the New Republic completely by surprise, not only [killing most of its leadership] in the Galactic Senate but wiping out a substantial portion of the New Republic's core military fleets. This paves the way for a resulting [Blitzkrieg] of the rest of the galaxy by the First Order, using the disproportionately powerful military it has rebuilt over the past three decades.\n\nKylo fails to retrieve the map fragment that would lead him to Luke, and the Resistance manages to destroy Starkiller Base moments before it is able to fire on the Resistance base on D'Qar, though Kylo and General Hux are able to escape the explosion, as well as Captain Phasma offscreen.\n\n#### *The Last Jedi* (2017)",
+            "lexical_rank": 0.033435993,
+            "dense_sim": null,
+            "rrf": 0.016129032258064516
+          },
+          {
+            "id": 2743,
+            "file": "Endor_(Star_Wars).md",
+            "title": "Endor (Star Wars)",
+            "source_url": "https://en.wikipedia.org/wiki/Endor_(Star_Wars)",
+            "heading_path": "Endor (Star Wars)",
+            "text": "The moon orbits **Tana**\u2014the Ewokese word for Endor's host planet\u2014a [gas giant] located in the **Endor system**, a [star system] positioned in the **Moddell sector** of [the galaxy]'s Outer Rim Territories. Located in grid square **H-16** on the Standard Galactic Grid, it was connected to [Cerea] and [Bakura]>) by a hyperspace route. Other nearby planets in the H-16 sector include [Rattatak], Bunduki, Tirracles, Ponemah, and Firrerre. The [planet] was [orbited] by nine moons, the largest of which was known as the forest moon of Endor or \"sanctuary moon\". The ocean moon of **[Kef Bir]** was also one of these moons, and is the location where the [second Death Star] crashed after it exploded over Endor in *[Return of the Jedi]*. It also had two suns: **Endor Prime I** and **Endor Prime II**.",
+            "lexical_rank": null,
+            "dense_sim": 0.6918867665360523,
+            "rrf": 0.015873015873015872
+          }
+        ],
+        "raw_answer": "[1] The planet discovered outside our solar system that was likened to the frozen rebel base world was Hoth. [2] Hoth was depicted as a single-biome planet, perpetually iced over, which made it unlikely to support a multi-tiered food chain. [3] The author CJ Miozzi said that Hoth was realistic as a single-biome planet, citing Jupiter's moon Europa as a similar example.",
+        "judge": null,
+        "timings_ms": {
+          "search": 103.96852499980014,
+          "generate": 2275.2513339983125
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Which performer lost the Rebel pilot part in the 1977 film because he kept forgetting his lines?",
+        "answer": "[3] Higgins was originally cast in the role of Antilles but reportedly had difficulty remembering his lines, and was consequently replaced by Lawson for subsequent scenes, but Higgins's scene remained in the final cut of the film.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2960,
+            "file": "Harrison_Ford.md",
+            "title": "Harrison Ford",
+            "source_url": "https://en.wikipedia.org/wiki/Harrison_Ford",
+            "heading_path": "Harrison Ford > Career > 1977\u20131997: Worldwide stardom and acclaim",
+            "text": "Ford's work in *American Graffiti* eventually landed him his first starring film role, when Lucas hired him to read lines for actors auditioning for roles in Lucas's upcoming epic space-opera film *[Star Wars]* (1977). Lucas was eventually won over by Ford's performance during these line reads and cast him as [Han Solo].*Star Wars* became one of the most successful and groundbreaking films of all time and brought Ford and his co-stars [Mark Hamill] and [Carrie Fisher] widespread recognition. Ford began to be cast in bigger roles in films throughout the late 1970s, including *[Heroes]>)* (1977), *[Force 10 from Navarone]>)* (1978) and *[Hanover Street]>)* (1979). He also co-starred alongside [Gene Wilder] in the buddy-comedy western *[The Frisco Kid]* (1979), playing a bank robber with a heart of gold. Ford returned to star in the successful *Star Wars* sequels *[The Empire Strikes Back]* (1980) and *[Return of the Jedi]* (1983), as well as the *[Star Wars Holiday Special]* (1978). Ford wanted Lucas to [kill off] Han Solo at the end of *Return of the Jedi*, saying, \"That would have given the whole film a bottom,\" but Lucas refused.",
+            "lexical_rank": 0.03085061,
+            "dense_sim": 0.6231709131379719,
+            "rrf": 0.029709507042253523
+          },
+          {
+            "id": 161,
+            "file": "The_Empire_Strikes_Back.md",
+            "title": "The Empire Strikes Back",
+            "source_url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+            "heading_path": "The Empire Strikes Back > Filming > The duel, Dagobah, and conclusion",
+            "text": "Hamill returned in early July to film his climactic battle against Darth Vader, portrayed by [stunt double] [Bob Anderson]>), who said the experience was like fighting blindfolded because of the costume. Hamill spent weeks practicing his fencing routine, eventually growing frustrated and refusing to continue. The next scene, where Vader reveals he is Luke's father, was shrouded in secrecy. Prowse was given the line \"Obi-Wan Kenobi is your father\" to read because he was known for repeatedly leaking information. Only Kershner, the producers, and Hamill knew the actual line. While filming the scene, Hamill was positioned on a platform suspended 35 feet (11\u00a0m) above a pile of mattresses. Footage of his fall into the reactor shaft was damaged during processing and the scene had to be reshot in early August. The Vader confrontation took eight weeks in total to film. Hamill insisted on doing as many of his stunts as possible, though the insurers refused to allow him to perform a 15-foot (4.6\u00a0m) fall out of a window. He accidentally fell from a nine-inch ledge 40 feet (12\u00a0m) high, but rolled on landing to avoid injury. Lucas returned to the set on July 15 and stayed for the rest of filming. He rewrote Luke's scenes on Dagobah, removing or trimming parts so they could be shot in just over two weeks.",
+            "lexical_rank": 0.02865532,
+            "dense_sim": 0.6268853393929836,
+            "rrf": 0.029437229437229435
+          },
+          {
+            "id": 1940,
+            "file": "Wedge_Antilles.md",
+            "title": "Wedge Antilles",
+            "source_url": "https://en.wikipedia.org/wiki/Wedge_Antilles",
+            "heading_path": "Wedge Antilles > Depiction",
+            "text": "Wedge Antilles was first seen in the 1977 film *[A New Hope]* in the Rebels' [Death Star] attack briefing. In this scene he was portrayed by Colin Higgins and voiced by David Ankrum, who dubbed the character throughout the film. For the remaining scenes filmed in the [X-wing] cockpit, the character was played by [Denis Lawson]. Higgins was originally cast in the role of Antilles but reportedly had difficulty remembering his lines, and was consequently replaced by Lawson for subsequent scenes, but Higgins's scene remained in the final cut of the film. The discrepancy became a popular subject in [*Star Wars* fandom], and Higgins acquired the nickname \"Fake Wedge\".\n\nLawson reprised the role of Antilles in *[The Empire Strikes Back]*, *[Return of the Jedi]* and *[The Rise of Skywalker]*. Lawson used his own voice in these films, masking his natural Scottish accent with an imitation of an American accent. Ankrum was also the voice of Antilles in *[Rogue One].* Coincidentally, Denis Lawson is the maternal uncle of [Ewan McGregor], who made his first appearance in the role of [Obi-Wan Kenobi] in the [*Star Wars* prequel trilogy].",
+            "lexical_rank": 0.027135503,
+            "dense_sim": 0.6453744557723365,
+            "rrf": 0.0293236301369863
+          },
+          {
+            "id": 1292,
+            "file": "Han_Solo.md",
+            "title": "Han Solo",
+            "source_url": "https://en.wikipedia.org/wiki/Han_Solo",
+            "heading_path": "Han Solo > Appearances > Original trilogy",
+            "text": "Solo was first introduced in the original film trilogy, and is portrayed by Harrison Ford in all three films. In *[Star Wars]* (1977), Solo and his Wookiee co-pilot Chewbacca accept a charter to transport Luke Skywalker and Obi-Wan Kenobi from [Tatooine] to Alderaan on their ship, the *[Millennium Falcon]*. Before they depart, Solo is cornered by the bounty hunter [Greedo], who threatens him. Solo shoots and kills Greedo, then boards the *Falcon* with his passengers. They are attacked by Imperial [stormtroopers], but elude them by accelerating to light speed. When they arrive at their destination, they discover that Alderaan has been obliterated by the Death Star, the Empire's colossal battle station. The *Falcon* is captured and brought aboard the Death Star, but Solo and his companions avoid detection and infiltrate the station. When they discover that Princess Leia is being held captive, Luke convinces Solo and Chewbacca to help him rescue her by promising Solo a large reward. After delivering Luke and Leia to the Rebel Alliance, Solo collects his payment and prepares to leave. Luke asks him to aid the Rebels in their assault on the Death Star, but Solo refuses. He returns unexpectedly during the battle, saving Luke's life and allowing him to destroy the Death Star. Afterwards, Leia presents Solo and Luke with medals for their heroism.",
+            "lexical_rank": 0.02735672,
+            "dense_sim": 0.6146605840527761,
+            "rrf": 0.026742734890354787
+          },
+          {
+            "id": 1179,
+            "file": "Luke_Skywalker.md",
+            "title": "Luke Skywalker",
+            "source_url": "https://en.wikipedia.org/wiki/Luke_Skywalker",
+            "heading_path": "Luke Skywalker > Portrayal",
+            "text": "[Mark Hamill] was originally cast as Luke for *Star Wars* (1977). Other actors who auditioned for the role include [Robby Benson], [William Katt], [Kurt Russell], and [Charles Martin Smith]. In January 1977, after filming was completed, Hamill was injured in a car accident. He fractured his nose and cheekbone, which caused scarring on his face. Lucas justified the change in Hamill's appearance in *The Empire Strikes Back* (1980) by asserting that between the two films, Luke had been fighting for the Rebel Alliance and had sustained injuries. It was speculated that the [wampa] attack at the beginning of *The Empire Strikes Back* was created to explain Luke's facial scarring, but Lucas disputed this in the DVD commentary of the film.",
+            "lexical_rank": null,
+            "dense_sim": 0.6560485773028686,
+            "rrf": 0.01639344262295082
+          }
+        ],
+        "raw_answer": "[3] Higgins was originally cast in the role of Antilles but reportedly had difficulty remembering his lines, and was consequently replaced by Lawson for subsequent scenes, but Higgins's scene remained in the final cut of the film.",
+        "judge": null,
+        "timings_ms": {
+          "search": 81.14644499801216,
+          "generate": 1180.4216290001932
+        }
+      }
+    },
+    {
+      "id": "p05",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": false,
+        "correct": false
+      },
+      "result": {
+        "question": "Which relative of the actor who played young Obi-Wan also flew a starfighter on screen?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [
+          {
+            "id": 1328,
+            "file": "Obi-Wan_Kenobi.md",
+            "title": "Obi-Wan Kenobi",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi",
+            "heading_path": "Obi-Wan Kenobi > Portrayal",
+            "text": "When casting *Star Wars*, Lucas sought an established star for the role of Obi-Wan. He considered [Peter Cushing] for the part, but decided the actor's lean features would be better employed as the villainous [Grand Moff Tarkin]. The film's producer, [Gary Kurtz], felt a strong [character actor] was required to convey the \"stability and gravitas\" of Obi-Wan. Before Guinness was cast, the Japanese actor [Toshiro Mifune] was considered for the role. Mifune's daughter, Mika Kitagawa, said her father \"had a lot of samurai pride\" and turned down the roles of both Obi-Wan and Darth Vader because he thought *Star Wars* would employ cheap special effects and would therefore \"cheapen the image of samurai\". Once Guinness was selected and production was underway, Lucas credited him with inspiring the cast and crew to work harder, which contributed significantly to the completion of filming.[Harrison Ford], who plays [Han Solo] in the film, said he admired Guinness's preparation, professionalism and kindness towards the other actors.\n\n[Ewan McGregor] portrays Obi-Wan in the prequel trilogy and in the 2022 miniseries *Obi-Wan Kenobi.* His performance in the first prequel film, *The Phantom Menace* (1999), earned him a Saturn Award nomination for [Best Actor].\n\n[James Arnold Taylor] voices Obi-Wan Kenobi in the animated film [*Star Wars: The Clone Wars*] (2008) and the subsequent television series, also titled *[Star Wars: The Clone Wars]* (2008\u20132020), as well as in other animated media.",
+            "lexical_rank": 0.044207368,
+            "dense_sim": 0.7550416600803532,
+            "rrf": 0.032266458495966696
+          },
+          {
+            "id": 1325,
+            "file": "Obi-Wan_Kenobi.md",
+            "title": "Obi-Wan Kenobi",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi",
+            "heading_path": "Obi-Wan Kenobi",
+            "text": "| Obi-Wan Kenobi |  | \n|---|---|\n| *[Star Wars]* character |  | \n| First appearance | *[Star Wars: From the Adventures of Luke Skywalker]* (1976) | \n| Created by | [George Lucas] | \n| Portrayed by |  | \n| Voiced by | Various | \n| In-universe information |  | \n| Alias | Ben Kenobi | \n| Occupation | Jedi Master | \n| Affiliation |  | \n| Masters | [Qui-Gon Jinn] [Yoda] | \n| Apprentices |  | \n| Homeworld | Stewjon  |\n\n**Obi-Wan** \"**Ben**\" **Kenobi** ([/\u02c8o\u028abi\u02d0\u02ccw\u0251\u02d0n k\u0259\u02c8no\u028abi\u02d0/]) is a fictional character in the *[Star Wars]* franchise. He was introduced in the [original *Star Wars* film] (1977) and its novelization (1976). In *Star Wars* and its two sequels, Obi-Wan is depicted as a [Jedi Master] who trains [Luke Skywalker] in the ways of [the Force]. In the [prequel trilogy], he mentors Luke's father, [Anakin Skywalker]. Obi-Wan is portrayed by [Alec Guinness] in the original trilogy and by [Ewan McGregor] in the prequel films. McGregor also plays the character in the television series *[Obi-Wan Kenobi]* (2022). Guinness's performance in *Star Wars* earned him the [Saturn Award for Best Supporting Actor], as well as a nomination for the [Academy Award for Best Supporting Actor].",
+            "lexical_rank": 0.04268846,
+            "dense_sim": 0.7565669046809619,
+            "rrf": 0.03200204813108039
+          },
+          {
+            "id": 1329,
+            "file": "Obi-Wan_Kenobi.md",
+            "title": "Obi-Wan Kenobi",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi",
+            "heading_path": "Obi-Wan Kenobi > Appearances > Original trilogy",
+            "text": "Obi-Wan is introduced in *Star Wars* (1977) as an elderly hermit living on [Tatooine]. When Luke and [C-3PO] travel the desert in search of the runaway [droid] [R2-D2], Obi-Wan rescues them from [Tusken Raiders]. At Obi-Wan's home, R2-D2 plays a recording of [Princess Leia] explaining that R2-D2 contains architectural plans for the [Galactic Empire]'s planet-destroying battle station, the [Death Star]. Leia asks Obi-Wan to deliver R2-D2 and the plans to [Alderaan] to aid the [Rebel Alliance]. Obi-Wan reveals to Luke that he is a [Jedi], a peacekeeper from the days of the Republic. He explains that Luke's father was also a Jedi, and was killed by Darth Vader. Obi-Wan gives Luke his father's [lightsaber] and invites him to come to Alderaan and begin Jedi training. At first Luke declines, but changes his mind after finding that his aunt and uncle have been killed by [Imperial stormtroopers].",
+            "lexical_rank": 0.03611856,
+            "dense_sim": 0.7579546752979051,
+            "rrf": 0.029906956136464335
+          },
+          {
+            "id": 959,
+            "file": "Obi-Wan_Kenobi_(TV_series).md",
+            "title": "Obi-Wan Kenobi (miniseries)",
+            "source_url": "https://en.wikipedia.org/wiki/Obi-Wan_Kenobi_(TV_series)",
+            "heading_path": "Obi-Wan Kenobi (miniseries) > Cast and characters > Starring",
+            "text": "- [Ewan McGregor] as [Obi-Wan Kenobi]:\nA[Jedi] Master who survived [Order 66]>) and now lives in exile, under the name \"Ben\", on the planet [Tatooine], watching over young [Luke Skywalker]. McGregor was excited to play a version of the character closer to [Alec Guinness]'s portrayal from the [original *Star Wars* trilogy] than his own younger version from the [prequel trilogy], with Kenobi beginning the series \"broken, and faithless, and beaten, \\[having\\] somewhat given up\". Executive producer [Michelle Rejwan] described Kenobi as being in a \"pretty traumatic moment\" following his losses in *[Revenge of the Sith]* (2005), including his apprentice Anakin's fall to the dark side of [the Force]. Kenobi left Anakin for dead on [Mustafar] at the end of the film and feels guilty for doing so, with director [Deborah Chow] being intrigued by the idea that Kenobi might still care deeply for Anakin. Head writer [Joby Harold] said the series would relate the \"very emotional\" version of Kenobi in the prequels to Alec Guinness's \"zen master\" in *[A New Hope]* (1977). McGregor was part of the conversations about Kenobi's characterization in the series, and rewatched the [Skywalker Saga] films to prepare. He also read science fiction novels, including those written by [Iain M. Banks], for the role.",
+            "lexical_rank": 0.042831227,
+            "dense_sim": 0.7220774706306223,
+            "rrf": 0.028629032258064516
+          },
+          {
+            "id": 2076,
+            "file": "Jedi.md",
+            "title": "Jedi",
+            "source_url": "https://en.wikipedia.org/wiki/Jedi",
+            "heading_path": "Jedi > Depiction > Members",
+            "text": "[Leia Organa], who was imprisoned by the Third Sister on the planet Nur, is saved by [Obi-Wan Kenobi] a second time before the two escape to the planet Jabiim with aid from the Path. Vader and Kenobi duel once more following Obi-Wan's attempted escape from the planet and Kenobi defeats his former apprentice, allowing Leia to return to her parents. Following this event, [Qui-Gon Jinn] appears before Kenobi as a force spirit, after years of failed attempts by Obi-Wan to communicate with the deceased Jedi Master. In *[Star Wars Rebels]*, Ezra Bridger finds Obi-Wan and attempts to convince him to join the Rebellion, unaware that he was being tracked by Maul in an attempt to draw Kenobi out of hiding and exact revenge on him, while also discovering that he is protecting the young Luke Skywalker. Obi-Wan declines to join, instead staying behind to duel his old nemesis and swiftly emerging the victor. In his dying moments, Maul asks Obi-Wan if the boy he is protecting is the Chosen One, to which he responds that he is; Maul then declared the boy will avenge them both, dying peacefully. Obi-Wan mentored [Luke Skywalker] in the Jedi arts, before meeting his demise at the hands of his former apprentice aboard the [Death Star], though he continued guiding Luke as a Force spirit. In *[Star Wars: The Force Awakens]*, Obi-Wan's voice can briefly be heard just after [Rey]'s force vision when she came into contact with Anakin's lightsaber.",
+            "lexical_rank": 0.03637762,
+            "dense_sim": 0.7319179395413048,
+            "rrf": 0.027984344422700584
+          }
+        ],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "search": 85.64222000131849,
+          "generate": 442.46300400118344
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Which concept artist made the image the 1983 film's director picked for the fish-faced Rebel commander?",
+        "answer": "The concept artist who created the image that the 1983 film's director picked for the fish-faced Rebel commander is Nilo Rodis-Jamero. [2]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 1976,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar > Concept and creation > Conception",
+            "text": "> I think he ended up commanding the troops not so much because of my performance, but because of his look. He had a screen presence. He was originally just a background character. They created a whole series of characters, and they had these roles they needed filled. He ended up filling it because he just had the magic. He had the charisma. When you came into the workshop, somehow you looked at him instead of the four other creatures. ... Ackbar became a character in the process of building him.\n\nIn the original script for *Return of the Jedi*, Ackbar's appearance was more conventionally humanoid, with blue skin and more physically attractive; the second draft of the screenplay described him as a \"pale blue nonhuman\".*Star Wars* creator [George Lucas] later decided he should be an alien creature instead, and gave the film's director, [Richard Marquand], the option to pick a look for Ackbar from a collection of about 50 alien designs, despite Marquand's initial insistence that Lucas himself make the choice. Marquand picked a painting by concept artist Nilo Rodis-Jamero of an anonymous alien with no established backstory or personality.",
+            "lexical_rank": 0.028707668,
+            "dense_sim": 0.6601480829981097,
+            "rrf": 0.032266458495966696
+          },
+          {
+            "id": 1977,
+            "file": "Admiral_Ackbar.md",
+            "title": "Admiral Ackbar",
+            "source_url": "https://en.wikipedia.org/wiki/Admiral_Ackbar",
+            "heading_path": "Admiral Ackbar > Concept and creation > Conception",
+            "text": "Rodis-Jamero's first Ackbar sketch was created in the fall of 1981, two years before *Return of the Jedi* was released, and was known at the time simply as a \"Calamari man\"--*Calamari* being the Italian word for [squid] in reference to the creature's quasi-mollusk appearance. The original image mostly resembled how Ackbar ended up in the final film, except with a larger chin, slightly more misshapen head, and a [hunchback]. The hunch was inspired by [Industrial Light & Magic] technician Stuart Ziff, who regularly joked about his own slightly hunched posture. Marquand said he \"picked the most delicious, wonderful creature out of the whole lot, this big wonderful Calamari man with a red face and eyes on the side\". Others working on the film opposed the choice, believing the character looked too silly or ugly and would be mocked, but Marquand insisted upon the choice and their objections were rejected. Marquand said of those concerns: \"I think it's good to tell kids that good people aren't necessarily good-looking people and that bad people aren't necessarily ugly people.\"",
+            "lexical_rank": 0.023882851,
+            "dense_sim": 0.6517301355988481,
+            "rrf": 0.031024531024531024
+          },
+          {
+            "id": 1246,
+            "file": "Darth_Vader.md",
+            "title": "Darth Vader",
+            "source_url": "https://en.wikipedia.org/wiki/Darth_Vader",
+            "heading_path": "Darth Vader > Creation and development > Darth Vader",
+            "text": "During [pre-production] of [the original *Star Wars* film]*,* its director, [George Lucas], hired [Ralph McQuarrie] to create conceptual images for the characters. For Vader, Lucas asked McQuarrie to depict a \"very tall, dark fluttering figure that had a spooky feeling like it came in on the wind.\" Because the script described Vader traveling between spaceships, McQuarrie suggested that he should wear a space suit. Lucas agreed, and McQuarrie created Vader's iconic mask by combining a full-face breathing mask with a [samurai helmet]. A 1975 [production painting] by McQuarrie depicts Vader engaged in a lightsaber duel with Deak Starkiller, who later became Luke Skywalker. Vader is shown wearing black armor, a flowing cape and a skull-like mask and helmet. This early design was similar to Vader's final appearance.\n\nWorking from McQuarrie's concepts, the costume designer [John Mollo] devised an outfit that combined clerical robes, a motorcycle suit, a [German military helmet], and a military gas mask. The prop sculptor [Brian Muir]>) created the helmet and armor. The sound of Vader's breathing was created by the film's sound designer, [Ben Burtt], using modified recordings of a scuba breathing apparatus. The sound effect is trademarked at the [U.S. Patent and Trademark Office].",
+            "lexical_rank": 0.022797266,
+            "dense_sim": 0.6427087740973986,
+            "rrf": 0.029857397504456328
+          },
+          {
+            "id": 1205,
+            "file": "Anakin_Skywalker.md",
+            "title": "Darth Vader",
+            "source_url": "https://en.wikipedia.org/wiki/Anakin_Skywalker",
+            "heading_path": "Darth Vader > Creation and development > Darth Vader",
+            "text": "During [pre-production] of [the original *Star Wars* film]*,* its director, [George Lucas], hired [Ralph McQuarrie] to create conceptual images for the characters. For Vader, Lucas asked McQuarrie to depict a \"very tall, dark fluttering figure that had a spooky feeling like it came in on the wind.\" Because the script described Vader traveling between spaceships, McQuarrie suggested that he should wear a space suit. Lucas agreed, and McQuarrie created Vader's iconic mask by combining a full-face breathing mask with a [samurai helmet]. A 1975 [production painting] by McQuarrie depicts Vader engaged in a lightsaber duel with Deak Starkiller, who later became Luke Skywalker. Vader is shown wearing black armor, a flowing cape and a skull-like mask and helmet. This early design was similar to Vader's final appearance.\n\nWorking from McQuarrie's concepts, the costume designer [John Mollo] devised an outfit that combined clerical robes, a motorcycle suit, a [German military helmet], and a military gas mask. The prop sculptor [Brian Muir]>) created the helmet and armor. The sound of Vader's breathing was created by the film's sound designer, [Ben Burtt], using modified recordings of a scuba breathing apparatus. The sound effect is trademarked at the [U.S. Patent and Trademark Office].",
+            "lexical_rank": 0.022797266,
+            "dense_sim": 0.6427087740973986,
+            "rrf": 0.02967032967032967
+          },
+          {
+            "id": 1758,
+            "file": "Darth_Maul.md",
+            "title": "Darth Maul",
+            "source_url": "https://en.wikipedia.org/wiki/Darth_Maul",
+            "heading_path": "Darth Maul > Characteristics > Concept and creation",
+            "text": "Maul was characterized by *[The Phantom Menace]* director [George Lucas] as a thing of nightmares. An early concept had Maul a masked figure, something that could rival [Darth Vader]. Later, concept artist [Iain McCaig] started masking an illustration of production designer Gavin Bocquet in tape. Both McCaig and Lucas liked the result, described as \"a kind of [Rorschach pattern]\". The final drawing had McCaig's own face, with the skin removed, and some Rorschach experimentation (dropping ink onto paper, folding it in half then opening). McCaig stated the tattoo design was inspired by facial musculature stating \"If you were to strip the flesh off your face right now...the muscles would form a Darth Maulish pattern.\"\n\nMaul's head originally had feathers, based on prayer [totems], but the Creature Effects crew led by Nick Dudman interpreted those feathers as horns, modifying his features into those common in popular depictions of the [devil].\n\nHis clothing was also modified, from a tight body suit with a muscle pattern to the Sith robe based on [samurai] pleats, because the [lightsaber] battles involved much jumping, spinning, running, and rolling.\n\nGeorge Lucas decided to resurrect Darth Maul for *The Clone Wars* after developing the character of Savage Opress. Series co-creator [Dave Filoni] initially responded to Lucas's idea as unrealistic, because, \"It's over. He's cut in half. How does that work?\" According to Filoni, Lucas replied, \"I don't know. Figure it out.\"",
+            "lexical_rank": 0.020022994,
+            "dense_sim": 0.6416888574812483,
+            "rrf": 0.027745885954841176
+          }
+        ],
+        "raw_answer": "The concept artist who created the image that the 1983 film's director picked for the fish-faced Rebel commander is Nilo Rodis-Jamero. [2]",
+        "judge": null,
+        "timings_ms": {
+          "search": 81.79760699931649,
+          "generate": 1028.9899550007249
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": false
+      },
+      "result": {
+        "question": "Which American broadcaster pitched the 1978 Wookiee family television program?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [
+          {
+            "id": 755,
+            "file": "Star_Wars_Holiday_Special.md",
+            "title": "Star Wars Holiday Special",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars_Holiday_Special",
+            "heading_path": "Star Wars Holiday Special > Production",
+            "text": "Though Lucas is uncredited, it was his idea to build the narrative around Chewbacca's family. CBS hired experienced variety show writers and producers, including writer [Bruce Vilanch], who was concerned about the decision to center the special on a species who grunt in a fictional language without subtitles. Regardless, Lucas would not budge on his vision. The special went through two directors. The first, [David Acomba], was brought in through an attempt to \"make us different in variety shows\", according to Lippincott.\n\nAcomba, a classmate of George Lucas at [USC film school], was unfamiliar with a [multiple-camera setup], which caused some problems. Acomba also felt that there was a divide between himself and the producers, and chose to leave the project after finishing only a few scenes, including the cantina and Jefferson Starship. He was replaced by [Steve Binder], whose only contact with Lucasfilm was a \"Wookiee [bible]>)\" detailing how the species should look and behave.[Stan Winston] was hired to design the Wookiee family.\n\nThe special was broadcast in its entirety in the United States only once, on Friday, November 17, 1978 (the week before [Thanksgiving]), on the television network [CBS] from 8:00\u00a0pm to 10:00\u00a0pm, [Eastern Standard Time] (EST), preempting *[Wonder Woman]>)* and *[The Incredible Hulk]>)* leading to the latter shows' episodes slated to be aired that day to instead be shown a week later. It was also broadcast on the Canadian television network [CTV] from 7:00\u00a0pm to 9:00\u00a0pm, Eastern Standard Time.",
+            "lexical_rank": 0.02659681,
+            "dense_sim": 0.6821474054035443,
+            "rrf": 0.032266458495966696
+          },
+          {
+            "id": 1322,
+            "file": "Chewbacca.md",
+            "title": "Chewbacca",
+            "source_url": "https://en.wikipedia.org/wiki/Chewbacca",
+            "heading_path": "Chewbacca > Appearances > Other",
+            "text": "The 1978 television program *[Star Wars Holiday Special]* introduces Chewbacca's family, including his wife Mallatobuck, his son Lumpawarrump, and his father Attichitcuk, who is the chief of the Kaapauku Tribe. The program features a story in which Chewbacca and Han travel to Kashyyyk to celebrate Life Day, while trying to prevent Darth Vader from spoiling the holiday. In the animated segment of the special, *The Story of the Faithful Wookiee*, Chewbacca and his companions search for a mystical talisman.\n\nChewbacca appears in the 2024 *[Simpsons]* short *[May the 12th Be with You]*, voiced by [Chris Edgerly].",
+            "lexical_rank": 0.024697037,
+            "dense_sim": 0.6464612291317837,
+            "rrf": 0.030776515151515152
+          },
+          {
+            "id": 192,
+            "file": "The_Empire_Strikes_Back.md",
+            "title": "The Empire Strikes Back",
+            "source_url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+            "heading_path": "The Empire Strikes Back > Legacy > Cultural influence",
+            "text": "*The Empire Strikes Back* was ubiquitous in American culture upon its release.[Freddie Mercury] ended a 1980 [Queen]>) concert by riding on the shoulders of someone dressed as Darth Vader. The film was referenced in [political cartoons]. Kershner received letters from fans around the world asking for autographs, and from psychologists who had used Yoda to explain philosophical ideas to their patients. Other films, television shows, and video games have extensively referenced or parodied the film, including the [Marvel Cinematic Universe] (MCU),*[Indiana Jones and the Temple of Doom]*, *[Spaceballs]*, *[Toy Story 2]*, *[Logorama]*, *[Buffy the Vampire Slayer]*, *[Stargate Universe]*, *[The Muppet Show]*, *[The Fairly OddParents]*, *[Futurama]*, *[American Dad!]*, *[South Park]*, *[Aqua Teen Hunger Force]*, *[The Venture Bros.]*,*[The Simpsons]*,*[Robot Chicken]*, *[Family Guy]* and its subsequent [parody trilogy]. In 2010, the United States [Library of Congress] selected *The Empire Strikes Back* for preservation in the [National Film Registry] for being \"culturally, historically, or aesthetically significant\". In 2025, a Darth Vader lightsaber prop used in the film, specifically during Vader's confrontation with Luke, sold for over $3.6\u00a0million.",
+            "lexical_rank": 0.01709795,
+            "dense_sim": 0.6052223624355307,
+            "rrf": 0.02694394213381555
+          },
+          {
+            "id": 746,
+            "file": "Star_Wars_Holiday_Special.md",
+            "title": "Star Wars Holiday Special",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars_Holiday_Special",
+            "heading_path": "Star Wars Holiday Special",
+            "text": "In the storyline that ties the special together, following the events of the original film, [Chewbacca] and [Han Solo] attempt to visit the [Wookiee] home planet of [Kashyyyk] to celebrate \"Life Day\". They are pursued by agents of the [Galactic Empire], who are searching for members of the [Rebel Alliance] on the planet. The special introduces three members of Chewbacca's family: his father [Itchy], his wife Malla, and his son [Lumpy].\n\nThe program also features the rest of the main *Star Wars* characters, including [Luke Skywalker], [C-3PO], [R2-D2], [Darth Vader] and [Princess Leia], all portrayed by the original cast (except R2-D2, who is simply billed as \"himself\"). The program includes footage from the 1977 film and a [cartoon] produced by [Toronto]-based [Nelvana] featuring the [bounty hunter] Boba Fett. Scenes take place in space and in spacecraft including the *[Millennium Falcon]* and a [Star Destroyer]; segments also take place in a few other locales such as the [Mos Eisley] cantina from the original film.\n\nThe special was widely panned and has never been rebroadcast nor officially released on home video in any format in its entirety (save for its more favorably-received cartoon segment). It has become a [cult classic] due to the [underground] quality of its existence, and it has been viewed and distributed in off-air recordings of the original 1978 CBS television broadcast by fans as [bootleg copies], and uploaded to content-sharing websites.",
+            "lexical_rank": 0.032296125,
+            "dense_sim": null,
+            "rrf": 0.01639344262295082
+          },
+          {
+            "id": 2369,
+            "file": "Wookiee.md",
+            "title": "Wookiee",
+            "source_url": "https://en.wikipedia.org/wiki/Wookiee",
+            "heading_path": "Wookiee > Cultural impact",
+            "text": "[Wookieepedia] is a volunteer-maintained *Star Wars* [wiki] hosted by [Fandom]. The website's self-description states that the name is a [portmanteau] of *Wookiee* and *[Wikipedia]*, but it clarifies that it has no affiliation with Wikipedia or the [Wikimedia Foundation]. Wookieepedia was established in 2005 by Steve Greenwood, a [Wikipedia editor], and other *Star Wars* enthusiasts as a fan-maintained reference work. Greenwood contrasted its detailed coverage of the *Star Wars* Expanded Universe with Wikipedia's more general level of information.\n\nFollowing the [Afghan War documents leak], [Twitter] user Greg \"Storm\" DiCostanzo was inspired to create the [hashtag] #WookieeLeaks, which he described as a \"Twitter game\" to introduce \"naughty details\" about *Star Wars*. The hashtag received over 100,000 responses. Topics of the tweets include the claim that Chewbacca used mind-altering drugs on Endor, \"[Han shot first]\", and the implication that [C-3PO] was [discharged] from the [Rebel Alliance] military for violating \"[don't ask, don't tell]\". Contrary to a claim made by [the title character]>) of the series *[Peacemaker]>)* in the show's third episode, Wookiees do not canonically have teeth on their anuses. *Peacemaker* director [James Gunn] shared a screenshot with the trending Google search \"do wookies  \\[*[sic]*\\] have teeth on their buttholes\" and credited Peacemaker for \"influencing the cultural conversation\". *Screen Rant* writer Kevin Erdmann suggested that Peacemaker may have confused Wookiees with the Verkle, a creature used by the Ewoks as bait in *Return of the Jedi*, which consists of the back half of a taxidermied deer with added teeth.",
+            "lexical_rank": null,
+            "dense_sim": 0.654040296496162,
+            "rrf": 0.016129032258064516
+          }
+        ],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "search": 100.78085499844747,
+          "generate": 6379.8818069990375
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "On which Mediterranean island were the desert spaceport town scenes shot?",
+        "answer": "The desert spaceport town scenes were shot on the island of Djerba. [2]",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2699,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Development",
+            "text": "George Lucas originally envisaged filming the Utapau/Tatooine scenes in [Algeria] (inspired by [Michelangelo Antonioni]'s 1975 film *[The Passenger]>)*), [Libya] or [Iran], but these locations were rejected by [20th Century Fox]. When production began on *Star Wars*, production designers [John Barry]>) and [Robert Watts] scouted for [filming locations] in [Morocco] and [Tunisia]. Lucas, accompanied by producer [Gary Kurtz] visited the Tunisian island of [Djerba] with them and were impressed by the desert landscape and the unusual architecture, and selected Tunisia to provide the desert planet setting. Lucas was also keen to shoot at the Hotel Sidi Driss in [Matmata], a decision which extended the shoot, and consequently the budget, by a day. Filming in Tunisia began on March 22, 1976, and immediately ran into difficulty: the region was experiencing its first heavy rainfall in seven years, which disrupted the setting of an arid desert planet. The Matmata hotel consisted of a [troglodyte] dwelling in a large hole in the ground. Combined with shots at [Chott el Djerid], near [Nefta], this formed the setting for the Lars homestead and moisture farm. The landing site for [C-3PO] and [R2-D2]'s escape pod was filmed in [sand dunes] at La Grande Dune, near Nefta, and exterior shots of [Mos Eisley] spaceport were shot on Djerba.",
+            "lexical_rank": 0.04969563,
+            "dense_sim": 0.6779101258784748,
+            "rrf": 0.03278688524590164
+          },
+          {
+            "id": 2710,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Locations > Spaceports",
+            "text": "Two major [spaceport] locations have been shown on Tatooine:\n\n- **[Mos Eisley]** (*Star Wars*, 1977) is the planet's biggest city: a bustling spaceport with an active criminal underworld, described by Obi-Wan Kenobi a \"wretched hive of scum and villainy.\" This is the location of one of the most noted scenes in *Star Wars*, Chalmun's Cantina, which is shown as a busy [saloon bar]-style establishment, patronised by exotic and often violent alien species. The Cantina additionally features as a location in [Lego Star Wars] video games and Fortnite. The town is the largest hub of spice and weapons trade, and has a population of over 8000.\n\n- **Mos Espa** (*The Phantom Menace*, 1999) is home to the Boonta Eve Classic [Podrace] track. [Anakin Skywalker] spent his childhood in the city, along with his mother [Shmi]; both were slaves under the ownership of [Watto]. Anakin became the first human to win the race against [Sebulba] and other Podracer pilots and earned his freedom in the process, due to a bet between Watto and [Jedi] [Qui-Gon Jinn]. Despite the similarities of Mos Eisley and Mos Espa of their architecture and names, they're *not* [sister cities]. The city's depiction in *The Phantom Menace* was intended to look larger than what was seen of Mos Eisley in the original *Star Wars*. The town is also significantly safer then Mos Eisley, as the economy is built on betting, trade and business.",
+            "lexical_rank": 0.03136132,
+            "dense_sim": 0.6540533326769817,
+            "rrf": 0.03128054740957967
+          },
+          {
+            "id": 556,
+            "file": "Rogue_One.md",
+            "title": "Rogue One",
+            "source_url": "https://en.wikipedia.org/wiki/Rogue_One",
+            "heading_path": "Rogue One > Production > Filming",
+            "text": "[Principal photography] on the film began at [Pinewood Studios],[Buckinghamshire], on August 8, 2015, where huge sets were built to complement scenes that were to be filmed elsewhere in the world. The movie was shot using [Ultra Panavision 70] lenses with [Arri Alexa 65] large format digital 6K cameras.\n\nFilming also took place in various locations around the world. In Iceland, the crew shot in Reynisfjara, and around the mountains of [Hj\u00f6rleifsh\u00f6f\u00f0i] and [Hafursey] at [M\u00fdrdalssandur], which were used to represent the Erso homestead on Lah'mu and the Imperial research facility on Eadu respectively. Also used as [filming locations] were the [Krafla] area with its volcanic crater and around [Lake M\u00fdvatn]'s rock formations. The islands of [Gan]>) and Baresdhoo of the [Laamu Atoll] in the Maldives, as well as the former [RAF Bovingdon] airfield, were used to represent Scarif.[Wadi Rum] in [Jordan] and the fortification of [Masada] in [Israel] was used to represent Jedha.[Pymmes Park] in [Edmonton, London] was also used for location filming, and scenes set on [Yavin] 4 were filmed at [Cardington Airfield]. Gareth Edwards selected the [London Underground]'s [Canary Wharf station] as a location for a chase scene in an Imperial base; the location shoot took place overnight, when the station was closed to the public.",
+            "lexical_rank": 0.03136132,
+            "dense_sim": 0.6253658232456518,
+            "rrf": 0.030536130536130537
+          },
+          {
+            "id": 2700,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Development",
+            "text": "The name *Tatooine* is not actually mentioned in the final screenplay of *Star Wars*\u2014Lucas was still working on his fourth draft while scouting locations, and adapted the name from a town in southern Tunisia called [Tataouine] (French spelling, or *Tataween* spelling in [Tunisian Arabic]).\n\nCertain scenes filmed on Djerba [were subsequently deleted] from the [final cut] of the film in order to improve the narrative pace. The most significant material cut was a series of scenes set in the township of Anchorhead which served to introduce the characters of Luke Skywalker and [Biggs Darklighter]. Lucas asked film editor [Richard Chew] to cut these scenes as they had been likened to \"*[American Graffiti]* in outer space\" by Fox executives (in reference to Lucas's 1973 film).\n\nFootage filmed at Sidi Bouhlel in Tunisia was combined with 1977 [second unit] filming at [Death Valley National Park] in California to create the rocky canyon scenes featuring [Jawas]>) and [Tusken Raiders].\n\nWhen crews returned to Tunisia to film for the Star Wars prequel films in 1998, locations at Onk Jemal (Ong Jmal) in [Tozeur], [Ksar Ouled Soltane] and [Ksar Hadada], Ghomrassen were used for Tatooine scenes. Abandoned sets for the filming have been left in the desert but can be visited.",
+            "lexical_rank": 0.030080331,
+            "dense_sim": 0.6185227534277257,
+            "rrf": 0.02919863597612958
+          },
+          {
+            "id": 445,
+            "file": "Star_Wars__The_Force_Awakens.md",
+            "title": "Star Wars: The Force Awakens",
+            "source_url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Awakens",
+            "heading_path": "Star Wars: The Force Awakens > Production > Filming",
+            "text": "On July 28, 2014, filming took place over three days at [Skellig Michael], an island off the coast of [County Kerry], Ireland, with a cast including Mark Hamill and Daisy Ridley. Landscape shots for the planet Takodana were shot in July in the Lake District in the northwest of England. Production was halted for two weeks in early August 2014 so Abrams could rework shooting in Ford's absence and resumed with a fully healed Ford in mid-August. In September, the former [RAF Greenham Common] military base in [Berkshire] was used and featured set constructions of several spaceships.[Puzzlewood] in the Forest of Dean Gloucestershire England was used for some scenes. Principal photography ended on November 3, 2014.",
+            "lexical_rank": 0.028225185,
+            "dense_sim": 0.6185297769482149,
+            "rrf": 0.02862400327131466
+          }
+        ],
+        "raw_answer": "The desert spaceport town scenes were shot on the island of Djerba. [2]",
+        "judge": null,
+        "timings_ms": {
+          "search": 65.2324820002832,
+          "generate": 673.3480030015926
+        }
+      }
+    },
+    {
+      "id": "p09",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "Which California lookout point gave the first wide view of the smugglers' port town?",
+        "answer": "[1] The first view of Mos Eisley in *Star Wars* is a shot of [Death Valley] in [California] from the [Dante's View] lookout, with a matte painting added in the distance.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 2755,
+            "file": "Mos_Eisley.md",
+            "title": "Mos Eisley",
+            "source_url": "https://en.wikipedia.org/wiki/Mos_Eisley",
+            "heading_path": "Mos Eisley > Production > Filming",
+            "text": "The first view of Mos Eisley in *Star Wars* is a shot of [Death Valley] in [California] from the [Dante's View] lookout, with a matte painting added in the distance. The actual filming on location took place on the [Tunisian] island of [Djerba].",
+            "lexical_rank": 0.0258369,
+            "dense_sim": 0.592219079004582,
+            "rrf": 0.032266458495966696
+          },
+          {
+            "id": 886,
+            "file": "Andor_(TV_series).md",
+            "title": "Andor",
+            "source_url": "https://en.wikipedia.org/wiki/Andor_(TV_series)",
+            "heading_path": "Andor > Marketing",
+            "text": "A [sizzle reel] featuring behind-the-scenes footage of pre-production and filming was released during Disney's Investors Day presentation in December 2020, when the series' title and cast were officially announced by Kennedy. Gilroy, Luna, and O'Reilly promoted the series at [*Star Wars* Celebration] in May 2022, where they revealed the first [teaser trailer].*[The Hollywood Reporter]*'s Aaron Couch said it showed the \"gritty side\" of [the *Star Wars* universe]. Daniel Chin of *[The Ringer]>)* felt the series had a unique identity in the *Star Wars* franchise, with a darker tone, and said the teaser \"paints a picture of the formative years of the rebellion against the Empire\". Ryan Scott from *[/Film]* felt the teaser gave the \"most comprehensive view at the show up to this point\". He said the series could explore the morality behind the Rebels, writing that while they are usually seen as heroes there is also \"much gray area in there to be explored\". Writing for *[CNET]*, Sean Keane felt the trailer did not give much away but gave an \"intriguing taste of the show's [espionage] tone\".",
+            "lexical_rank": 0.025836904,
+            "dense_sim": null,
+            "rrf": 0.01639344262295082
+          },
+          {
+            "id": 2746,
+            "file": "Endor_(Star_Wars).md",
+            "title": "Endor (Star Wars)",
+            "source_url": "https://en.wikipedia.org/wiki/Endor_(Star_Wars)",
+            "heading_path": "Endor (Star Wars) > Filming",
+            "text": "Scenes set on Endor were filmed on private logging company land that was shortly thereafter clearcut near the town of [Smith River, California]; the speeder chase scene was filmed at the Cheatham Grove section of [Grizzly Creek Redwoods State Park] near the \"Avenue of the Giants\" in [Humboldt Redwoods State Park].",
+            "lexical_rank": null,
+            "dense_sim": 0.5747583241135282,
+            "rrf": 0.016129032258064516
+          },
+          {
+            "id": 2691,
+            "file": "Death_Star.md",
+            "title": "Death Star",
+            "source_url": "https://en.wikipedia.org/wiki/Death_Star",
+            "heading_path": "Death Star > Cultural influence",
+            "text": "- [AT&T Corporation]'s logo, designed by [Saul Bass] and introduced in 1982, is [informally referred to as the \"Death Star\"]. *[Ars Technica]* referred to \"the AT&T Death Star\" in an article criticizing a company data policy. Competitor [T-Mobile] mocked AT&T's \"Death Star\" logo and \"Empire-like reputation\" in a press release. - In [Kevin Smith]'s first feature film, *[Clerks]>)* (1994), [Randal Graves] points out that many independent contractors would have been killed in the second Death Star's destruction. In the DVD [audio commentary] for *Attack of the Clones*, George Lucas says that the inclusion of the holographic Death Star in the film implies that the Geonosians were the contractors discussed by \"[Jay and Silent Bob]\". - [KTCK]>) (SportsRadio 1310 The Ticket) in Dallas were the first to use the term \"Death Star\" to describe the new mammoth Cowboys Stadium, now [AT&T Stadium], in [Arlington, Texas]. The term has since spread to local media and is generally accepted as a nickname for the stadium. - The [Death Star strategy] was the name [Enron] gave to one of their fraudulent business practices for manipulating California's [energy market]. - In the novels of the [Bridge Trilogy], the [San Francisco Police Department] admonishes its officers to stop referring to their surveillance satellite as the \"Death Star\". - In the 1987 *Star Wars* parody film *[Spaceballs]*, the Spaceballs use a spacecraft called \"Spaceball I\", which can change shape into \"Mega Maid\", resembling a woman with a vacuum cleaner.",
+            "lexical_rank": 0.025836904,
+            "dense_sim": null,
+            "rrf": 0.016129032258064516
+          },
+          {
+            "id": 2710,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Locations > Spaceports",
+            "text": "Two major [spaceport] locations have been shown on Tatooine:\n\n- **[Mos Eisley]** (*Star Wars*, 1977) is the planet's biggest city: a bustling spaceport with an active criminal underworld, described by Obi-Wan Kenobi a \"wretched hive of scum and villainy.\" This is the location of one of the most noted scenes in *Star Wars*, Chalmun's Cantina, which is shown as a busy [saloon bar]-style establishment, patronised by exotic and often violent alien species. The Cantina additionally features as a location in [Lego Star Wars] video games and Fortnite. The town is the largest hub of spice and weapons trade, and has a population of over 8000.\n\n- **Mos Espa** (*The Phantom Menace*, 1999) is home to the Boonta Eve Classic [Podrace] track. [Anakin Skywalker] spent his childhood in the city, along with his mother [Shmi]; both were slaves under the ownership of [Watto]. Anakin became the first human to win the race against [Sebulba] and other Podracer pilots and earned his freedom in the process, due to a bet between Watto and [Jedi] [Qui-Gon Jinn]. Despite the similarities of Mos Eisley and Mos Espa of their architecture and names, they're *not* [sister cities]. The city's depiction in *The Phantom Menace* was intended to look larger than what was seen of Mos Eisley in the original *Star Wars*. The town is also significantly safer then Mos Eisley, as the economy is built on betting, trade and business.",
+            "lexical_rank": null,
+            "dense_sim": 0.5700870579636887,
+            "rrf": 0.015873015873015872
+          }
+        ],
+        "raw_answer": "[1] The first view of Mos Eisley in *Star Wars* is a shot of [Death Valley] in [California] from the [Dante's View] lookout, with a matte painting added in the distance.",
+        "judge": null,
+        "timings_ms": {
+          "search": 77.3022260000289,
+          "generate": 1292.0112690007954
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": true,
+        "correct": true
+      },
+      "result": {
+        "question": "According to a Planetary Society scientist, why would native animals be unlikely to evolve on the ice world?",
+        "answer": "According to [1], Bruce Betts of The Planetary Society said that the frequent bombardment of asteroids on Hoth would make it unlikely for natural lifeforms to evolve on the planet.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [
+          {
+            "id": 3166,
+            "file": "Hoth.md",
+            "title": "Hoth",
+            "source_url": "https://en.wikipedia.org/wiki/Hoth",
+            "heading_path": "Hoth > Scientific accuracy",
+            "text": "The [planetary attributes] of the fictional planet Hoth have been scrutinized for scientific accuracy. [Space.com] said Hoth most resembled the [extrasolar planet] [OGLE-2005-BLG-390Lb], \"With a surface temperature of \u2212364 degrees Fahrenheit (\u2212220 degrees Celsius), it is nearly as frigid as [Pluto].\" Bruce Betts of [The Planetary Society] said the [asteroid belt] near Hoth meant that the planet would have difficulty staying in place. With Hoth being bombarded frequently by asteroids, Betts said it would be unlikely for natural lifeforms (like the wampa and the tauntaun shown in the film) to evolve on the planet.\n\nJeanne Cavelos theorized in *[The Science of Star Wars]* that the frequency of [meteoroids] bombarding Hoth indicated that the planet was relatively young since in older solar systems, the debris is more cleared out. Since Hoth has complex lifeforms, Cavolos said the planet's age may be older, in the range of several billion years. The author said Hoth could be similar to [Earth] in age but lack neighboring planets like [Jupiter] and [Saturn] to shelter it from meteoroid impacts. She also said with the [asteroid belt] depicted in the film as close to Hoth that the belt was a likely source for meteoroids. (The asteroid belt itself is unrealistically depicted as being closely clustered, which would normally mean that the asteroids would be reduced to sand-sized rubble over a long enough timespan.)",
+            "lexical_rank": 0.031355835,
+            "dense_sim": 0.6462490962073824,
+            "rrf": 0.03252247488101534
+          },
+          {
+            "id": 2227,
+            "file": "The_Force.md",
+            "title": "The Force",
+            "source_url": "https://en.wikipedia.org/wiki/The_Force",
+            "heading_path": "The Force > Analysis > Scientific analysis",
+            "text": "Scientists are mostly skeptical about a \"real world\" explanation for the Force. Astrophysicist [Jeanne Cavelos] says in *[The Science of Star Wars]* that explaining the Force is particularly difficult because \"it does so many different things\". Force powers like [precognition] imply the [time travel] of information. Cavelos explores the possibility of brain implants or sensors being used to detect users' intent and manipulate energy fields, and compares such discipline to contemporary patients learning to control [prosthetics].\n\nA scientific explanation of the Force would require new discoveries in physics, such as unknown fields or particles or a [fifth force] beyond the [four fundamental interactions]. Flavio Fenton of the [Georgia Institute of Technology] School of Physics suggests a fifth force would carry two types of charge\u2014one for the light side and one for the dark\u2014and that each would be carried by its own particle. Nepomuk Otte, also from Georgia Tech, cautions that [Newton's third law of motion] says telekinesis would apply a force back on the Force-wielding character. Fabien Paillusson from the [University of Lincoln] argues that the Force of the *Star Wars* universe reflects our own quest for understanding the forces of the world we live in.",
+            "lexical_rank": 0.020302616,
+            "dense_sim": 0.5861666407982457,
+            "rrf": 0.03055037313432836
+          },
+          {
+            "id": 3167,
+            "file": "Hoth.md",
+            "title": "Hoth",
+            "source_url": "https://en.wikipedia.org/wiki/Hoth",
+            "heading_path": "Hoth > Scientific accuracy",
+            "text": "CJ Miozzi, writing for *[The Escapist]>)*, said that Hoth was realistic as a single-[biome] planet (among numerous such planets in *Star Wars*), citing Jupiter's moon [Europa]>) as a similar example. Miozzi said the planet was depicted in the *Star Wars* books as being geologically active and having additional smaller lifeforms, including [lichen]. The author said lichen on Earth was an important part of the [food chain] during winter months but that it could grow back outside these months. With Hoth perpetually iced over, Miozzi said lichen likely would not be sufficient to support a multi-tiered food chain that includes an [apex predator], the wampa.",
+            "lexical_rank": null,
+            "dense_sim": 0.6483506995900838,
+            "rrf": 0.01639344262295082
+          },
+          {
+            "id": 2410,
+            "file": "Galactic_Republic.md",
+            "title": "Galactic Republic",
+            "source_url": "https://en.wikipedia.org/wiki/Galactic_Republic",
+            "heading_path": "Galactic Republic > Fictional history (canon) > Background",
+            "text": "In the [*Star Wars* universe], the history of the galaxy before the Republic is not extensively explored. However, the prevailing hypothesis is that various species, including humans, evolved in the Core Worlds and eventually spread out to become dominant throughout the galaxy. Humans are thought to have originated from [Coruscant], a central planet in the Star Wars galaxy. From there, they settled on other Core Worlds, such as Alderaan, and eventually expanded their presence to colonize other planets across the galaxy. According to Smith (1996), the origin of hyperdrive technology in the *Star Wars* galaxy is uncertain. It is speculated that hyperdrive might have been invented by the humans of the Core Worlds, or it could have been introduced to them by alien traders from the Unknown Regions. As *Star Wars* evolved, another idea was introduced that hyperdrive technology was reverse-engineered from leftover technology of the ancient Rakatan Infinite Empire. Regardless of its origin, there is a consensus that hyperspace travel predated the Republic and played a crucial role in enabling the formation of a \"galactic civilization.\" It allowed for interstellar travel and facilitated the establishment of central governments spanning multiple planetary systems, ultimately leading to the rise of the Galactic Republic.",
+            "lexical_rank": 0.025483815,
+            "dense_sim": null,
+            "rrf": 0.016129032258064516
+          },
+          {
+            "id": 2704,
+            "file": "Tatooine.md",
+            "title": "Tatooine",
+            "source_url": "https://en.wikipedia.org/wiki/Tatooine",
+            "heading_path": "Tatooine > Description",
+            "text": "Located in [an unknown galaxy]'s desolate Outer Rim, Tatooine orbits a pair of [binary] [G-type] [stars], Tatoo\u00a0I and Tatoo\u00a0II. The planet's indigenous life-forms such as the [womp rat], [bantha], [Sarlacc], and [Krayt dragon] are well-adapted to its arid climate. Though its proximity to the suns makes life difficult, it is located near key hyperspace routes, making it a smuggler and gangster haven; debris from shipwrecks also provides resources for scavengers. Annual sandstorms wipe out landmarks and make nomadic life dangerous, with the planet's scarce population of approximately 200,000, which were clustered into distinct settlements.\n\nHistorically, Tatooine was once a lush world of forest and large oceans. The planet was home of the native Kumumagah, who were the forbearers of both the Sand People and the Jawas. The population had likely numbered in the millions, with the natives living in their glimmering cities, which could be seen from the planet's dark side, from the world's orbit. The Kumumagah were a space faring species, and they walked without their wrappings.\n\nAt some point later in the planet's history, the entire world had [become a desert] by unknown means. This was likely a shoutout to the myth that [Mars] used to have green vegetation and fresh water.",
+            "lexical_rank": null,
+            "dense_sim": 0.5966118877214956,
+            "rrf": 0.015873015873015872
+          }
+        ],
+        "raw_answer": "According to [1], Bruce Betts of The Planetary Society said that the frequent bombardment of asteroids on Hoth would make it unlikely for natural lifeforms to evolve on the planet.",
+        "judge": null,
+        "timings_ms": {
+          "search": 206.5791410022939,
+          "generate": 5672.543212000164
+        }
+      }
+    }
+  ]
+}

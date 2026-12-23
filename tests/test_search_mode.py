@@ -36,3 +36,17 @@ def test_question_below_threshold_is_refused_without_calling_the_model(monkeypat
 
     assert result.refused and result.refusal_reason == "below_threshold"
     assert result.chunks == weak  # kept in the trace for inspection
+
+
+def test_answer_without_citations_is_replaced_by_refusal(monkeypatch):
+    from rag.store import ScoredChunk
+
+    good = [ScoredChunk(1, "f.md", "t", None, "h", "x", dense_sim=0.8)]
+    monkeypatch.setattr(pipeline.config, "SEARCH_MODE", "dense")
+    monkeypatch.setattr(store, "search_dense", lambda conn, q, limit=20: good)
+    monkeypatch.setattr(pipeline.ollama, "chat", lambda *a, **k: "Hoth is cold.")
+
+    result = pipeline.answer("Is Hoth cold?", conn=object())
+
+    assert result.refused and result.refusal_reason == "citation_rule"
+    assert result.answer == pipeline.config.REFUSAL and result.raw_answer == "Hoth is cold."
