@@ -1,6 +1,6 @@
 """Orchestration: question -> search -> prompt -> answer, with a full trace.
 
-Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); minimum similarity gate and citation rule; no judge yet.
+Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); minimum similarity gate, citation rule and LLM judge.
 """
 
 import time
@@ -64,7 +64,15 @@ def answer(question: str, conn=None) -> Result:
         return Result(question, text, True, "model", chunks, raw, timings_ms=timings)
     if not grounding.check_citations(text, len(chunks)):
         return Result(question, config.REFUSAL, True, "citation_rule", chunks, raw, timings_ms=timings)
-    return Result(question, text, False, None, chunks, raw, timings_ms=timings)
+    if not config.USE_JUDGE:
+        return Result(question, text, False, None, chunks, raw, timings_ms=timings)
+
+    start = time.perf_counter()
+    verdict = grounding.judge(question, text, chunks)
+    timings["judge"] = (time.perf_counter() - start) * 1000
+    if not verdict["supported"]:
+        return Result(question, config.REFUSAL, True, "judge", chunks, raw, verdict, timings)
+    return Result(question, text, False, None, chunks, raw, verdict, timings)
 
 
 CLOSED_BOOK_PROMPT = f"""Answer the question from your own knowledge in at most three sentences.

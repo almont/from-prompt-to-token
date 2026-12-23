@@ -50,3 +50,20 @@ def test_answer_without_citations_is_replaced_by_refusal(monkeypatch):
 
     assert result.refused and result.refusal_reason == "citation_rule"
     assert result.answer == pipeline.config.REFUSAL and result.raw_answer == "Hoth is cold."
+
+
+def test_answer_the_judge_rejects_is_replaced_by_refusal(monkeypatch):
+    from rag.store import ScoredChunk
+
+    good = [ScoredChunk(1, "f.md", "t", None, "h", "x", dense_sim=0.8)]
+    monkeypatch.setattr(pipeline.config, "SEARCH_MODE", "dense")
+    monkeypatch.setattr(pipeline.config, "USE_JUDGE", True)
+    monkeypatch.setattr(store, "search_dense", lambda conn, q, limit=20: good)
+    monkeypatch.setattr(pipeline.ollama, "chat", lambda *a, **k: "It was the A-wing [1].")
+    verdict = {"supported": False, "unsupported_claims": ["A-wing"]}
+    monkeypatch.setattr(pipeline.grounding, "judge", lambda question, answer, chunks: verdict)
+
+    result = pipeline.answer("Which fighter?", conn=object())
+
+    assert result.refused and result.refusal_reason == "judge"
+    assert result.judge == verdict and result.raw_answer == "It was the A-wing [1]."

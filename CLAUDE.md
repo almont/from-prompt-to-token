@@ -18,7 +18,7 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Ask: `uv run python -m rag.pipeline "<question>"`.
 - Evals: `uv run python -m evals.harness --label <label> [--compare <run.json>]`.
 - Ingest v1: `uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt` (100 docs, 3,150 chunks, takes over 10 minutes).
-- Search mode: default `hybrid` (RRF of both); set `RAG_SEARCH=dense` or `RAG_SEARCH=lexical` to compare, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`. Minimum similarity: `RAG_MIN_SIMILARITY` (default 0.55).
+- Search mode: default `hybrid` (RRF of both); set `RAG_SEARCH=dense` or `RAG_SEARCH=lexical` to compare, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`. Minimum similarity: `RAG_MIN_SIMILARITY` (default 0.55). Judge: on by default (`qwen3:4b`); `RAG_JUDGE=0` turns it off.
 - Closed-book baseline: `uv run python -m evals.harness --label closed-book --closed-book`.
 
 ## Working rules
@@ -37,3 +37,6 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Generation time varies from 0.3 s to 7.5 s on warm calls with no model reload in the logs (seen 2026-12-23, cause unknown); do not compare `generate_ms_median` between runs until this is explained.
 - Embedding similarity does not tell answerable from unanswerable on-topic questions (q09 scores 0.78, answerable p09 0.59). The 0.55 minimum only stops far off-topic questions; see `plans/rag-local/refining.md`.
 - Prompt tuning on `llama3.2:3b` is noisy: two rewrites of the system prompt (runs `prompt-v2`, `prompt-v3`) fixed one case and broke another, and the model started copying excerpt headings ("[1] Hoth > Scientific accuracy."). The original prompt is kept.
+- `qwen3:4b` as judge: Ollama `format: "json"` with `think: false` loops until Ollama aborts ("token repeat limit reached"); a JSON schema in `format` works (~2 s warm). With thinking on it takes ~17 s.
+- The judge does not fit on the 4 GB GPU next to the answer model: Ollama swaps models on every question (96 loads in 10 minutes), so a 20-case run with the judge takes over 10 minutes (median generate 10.6 s, judge 14.6 s).
+- After a reboot Ollama may fail GPU discovery and fall back to CPU (log: "GPU discovery watchdog timed out"); `docker compose restart ollama` fixed it.

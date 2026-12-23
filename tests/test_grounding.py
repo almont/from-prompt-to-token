@@ -29,3 +29,18 @@ def test_valid_answers(answer):
 ])
 def test_invalid_answers(answer):
     assert not check_citations(answer, n_chunks=3)
+
+
+from rag.grounding import parse_verdict  # noqa: E402
+
+
+def test_verdict_parsed_from_judge_json():
+    assert parse_verdict('{"supported": true, "unsupported_claims": []}') == {
+        "supported": True, "unsupported_claims": []}
+    assert parse_verdict('{"supported": false, "unsupported_claims": ["A-wing"]}')["supported"] is False
+
+
+@pytest.mark.parametrize("raw", ["not json", "{}", '{"supported": "yes"}', "[true]"])
+def test_unreadable_verdict_counts_as_unsupported(raw):
+    verdict = parse_verdict(raw)
+    assert verdict["supported"] is False and "error" in verdict
