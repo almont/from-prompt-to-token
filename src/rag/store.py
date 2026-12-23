@@ -48,6 +48,7 @@ class ScoredChunk:
     text: str
     lexical_rank: float | None = None
     dense_sim: float | None = None
+    rrf: float | None = None
 
 
 def connect() -> psycopg.Connection:
