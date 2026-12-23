@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 import psycopg
+from pgvector import Vector
 from pgvector.psycopg import register_vector
 
 from rag import config
@@ -100,3 +101,20 @@ def search_lexical(conn: psycopg.Connection, question: str, limit: int = 20) -> 
         (question, limit),
     ).fetchall()
     return [ScoredChunk(*row[:6], lexical_rank=row[6]) for row in rows]
+
+
+def search_dense(conn: psycopg.Connection, question: str, limit: int = 20) -> list[ScoredChunk]:
+    """Semantic search: nearest chunks by cosine distance on the HNSW index."""
+    from rag import ollama
+
+    vector = Vector(ollama.embed([question], "query")[0])
+    rows = conn.execute(
+        """
+        SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, 1 - (c.embedding <=> %s) AS sim
+        FROM chunks c JOIN documents d ON d.id = c.document_id
+        ORDER BY c.embedding <=> %s
+        LIMIT %s
+        """,
+        (vector, vector, limit),
+    ).fetchall()
+    return [ScoredChunk(*row[:6], dense_sim=row[6]) for row in rows]

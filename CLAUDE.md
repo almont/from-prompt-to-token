@@ -18,6 +18,7 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Ask: `uv run python -m rag.pipeline "<question>"`.
 - Evals: `uv run python -m evals.harness --label <label> [--compare <run.json>]`.
 - Ingest v1: `uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt` (100 docs, 3,150 chunks, takes over 10 minutes).
+- Search mode: set `RAG_SEARCH=dense` (embedding only) or leave the default `lexical`, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`.
 - Closed-book baseline: `uv run python -m evals.harness --label closed-book --closed-book`.
 
 ## Working rules
@@ -33,3 +34,4 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 
 - Port 5432 is taken on the dev machine by another service; this project uses 5433.
 - GTX 1650 (4 GB): `llama3.2:3b` plus `nomic-embed-text` use about 2.7 GB; the first answer takes ~100 s to load the model, later ones ~1 s.
+- Generation time varies from 0.3 s to 7.5 s on warm calls with no model reload in the logs (seen 2026-12-23, cause unknown); do not compare `generate_ms_median` between runs until this is explained.
