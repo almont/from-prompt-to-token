@@ -17,7 +17,8 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Ingest: `uv run python -m rag.ingest docs/Hoth.md`.
 - Ask: `uv run python -m rag.pipeline "<question>"`.
 - Evals: `uv run python -m evals.harness --label <label> [--compare <run.json>]`.
-- Pending (not yet run): full v1 ingestion with `--list plans/rag-local/corpus-v1.txt`.
+- Ingest v1: `uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt` (100 docs, 3,150 chunks, takes over 10 minutes).
+- Closed-book baseline: `uv run python -m evals.harness --label closed-book --closed-book`.
 
 ## Working rules
 
@@ -26,6 +27,9 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Generation uses temperature 0. The refusal text is fixed in `rag/config.py`.
 
 ## Learnings
+
+- psycopg 3: without autocommit, `conn.transaction()` is only a savepoint. `store.connect()` uses autocommit so each document commits on its own.
+- The first 10 eval questions reuse words from the articles, so keyword search alone scores 100%. New cases must paraphrase.
 
 - Port 5432 is taken on the dev machine by another service; this project uses 5433.
 - GTX 1650 (4 GB): `llama3.2:3b` plus `nomic-embed-text` use about 2.7 GB; the first answer takes ~100 s to load the model, later ones ~1 s.

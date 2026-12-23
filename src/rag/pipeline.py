@@ -55,6 +55,19 @@ def answer(question: str, conn=None) -> Result:
     return Result(question, raw.strip(), refused, "model" if refused else None, chunks, raw, timings_ms=timings)
 
 
+CLOSED_BOOK_PROMPT = f"""Answer the question from your own knowledge in at most three sentences.
+If you do not know, reply exactly: {config.REFUSAL}"""
+
+
+def answer_closed_book(question: str) -> Result:
+    """Baseline without retrieval: what does the model already know?"""
+    start = time.perf_counter()
+    raw = ollama.chat(CLOSED_BOOK_PROMPT, question).strip()
+    timings = {"generate": (time.perf_counter() - start) * 1000}
+    refused = raw == config.REFUSAL
+    return Result(question, raw, refused, "model" if refused else None, [], raw, timings_ms=timings)
+
+
 if __name__ == "__main__":
     import sys
 

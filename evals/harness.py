@@ -20,10 +20,10 @@ def load_cases(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def grade(case: dict, result: pipeline.Result) -> dict:
+def grade(case: dict, result: pipeline.Result, closed_book: bool = False) -> dict:
     text = result.answer.lower()
     source = case.get("source")
-    in_top5 = bool(source) and any(
+    in_top5 = None if closed_book else bool(source) and any(
         c.file == source["file"] and source["section"] in c.heading_path for c in result.chunks[:5])
     if case["type"] == "refusal":
         correct = result.refused
@@ -37,7 +37,10 @@ def grade(case: dict, result: pipeline.Result) -> dict:
 def summarize(rows: list[dict]) -> dict:
     answerable = [r for r in rows if r["type"] != "refusal"]
     refusals = [r for r in rows if r["type"] == "refusal"]
-    pct = lambda items, key: round(100 * sum(r["grade"][key] for r in items) / len(items), 1) if items else None
+    def pct(items, key):
+        values = [r["grade"][key] for r in items if r["grade"][key] is not None]
+        return round(100 * sum(values) / len(values), 1) if values else None
+
     summary = {
         "cases": len(rows),
         "retrieval_hit_top5_pct": pct(answerable, "retrieval_hit_top5"),
@@ -67,13 +70,19 @@ def main() -> None:
     parser.add_argument("--label", required=True)
     parser.add_argument("--cases", type=Path, default=Path(__file__).parent / "questions.jsonl")
     parser.add_argument("--compare", type=Path)
+    parser.add_argument("--closed-book", action="store_true",
+                        help="ask the model without any excerpts, to see what it already knows")
     args = parser.parse_args()
 
     rows = []
     with store.connect() as conn:
         for case in load_cases(args.cases):
-            result = pipeline.answer(case["question"], conn)
-            rows.append({"id": case["id"], "type": case["type"], "grade": grade(case, result), "result": asdict(result)})
+            if args.closed_book:
+                result = pipeline.answer_closed_book(case["question"])
+            else:
+                result = pipeline.answer(case["question"], conn)
+            rows.append({"id": case["id"], "type": case["type"],
+                         "grade": grade(case, result, args.closed_book), "result": asdict(result)})
 
     summary = summarize(rows)
     previous = json.loads(args.compare.read_text()) if args.compare else None

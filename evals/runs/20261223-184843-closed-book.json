@@ -1,0 +1,212 @@
+{
+  "label": "closed-book",
+  "summary": {
+    "cases": 10,
+    "retrieval_hit_top5_pct": null,
+    "answer_correct_pct": 0.0,
+    "refusal_correct_pct": 100.0,
+    "generate_ms_median": 319
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which real aircraft inspired the design of the Y-wing?",
+        "answer": "The Y-wing design in the Star Wars franchise was inspired by the B-17 Flying Fortress bomber aircraft.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "The Y-wing design in the Star Wars franchise was inspired by the B-17 Flying Fortress bomber aircraft.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 884.9090179974155
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Why was the bubble turret removed from the Y-wing design?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 318.90703099998063
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which real exoplanet did Space.com compare Hoth to?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 320.6440369976917
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Who is the actor nicknamed \"Fake Wedge\"?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 288.6352719979186
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which actor who played Wedge Antilles is the uncle of Ewan McGregor?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 319.4773420000274
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Whose painting was chosen as the look for Admiral Ackbar?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 318.3780649997061
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which TV network brought the idea of the Holiday Special to Lucasfilm?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 321.07593700129655
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Where was the on-location filming of Mos Eisley done?",
+        "answer": "The on-location filming of Mos Eisley was done in Tunisia. Specifically, the scenes were filmed in the Matmata region, which is known for its unique rock formations and desert landscapes.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "The on-location filming of Mos Eisley was done in Tunisia. Specifically, the scenes were filmed in the Matmata region, which is known for its unique rock formations and desert landscapes.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 895.0982540009136
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": true
+      },
+      "result": {
+        "question": "On which planet was Padm\u00e9 Amidala born?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 299.9954719998641
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": true
+      },
+      "result": {
+        "question": "Who created Snoke's character design?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 289.4596709993493
+        }
+      }
+    }
+  ]
+}

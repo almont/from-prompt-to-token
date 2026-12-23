@@ -27,3 +27,23 @@ def test_refusal_case_is_correct_only_when_refused():
 
 def test_retrieval_miss_when_source_section_not_in_top5():
     assert not grade(CASE, _result("Djerba [1].", heading="Mos Eisley > Legacy"))["retrieval_hit_top5"]
+
+
+def test_eval_file_is_valid():
+    from pathlib import Path
+
+    from evals.harness import load_cases
+
+    cases = load_cases(Path(__file__).parents[1] / "evals" / "questions.jsonl")
+    assert len({c["id"] for c in cases}) == len(cases)
+    for case in cases:
+        assert case["type"] in {"answerable", "refusal", "counterfactual"}
+        assert case["type"] == "refusal" or (case["must_contain"] and case["source"])
+
+
+def test_closed_book_summary_has_no_retrieval_metric():
+    from evals.harness import summarize
+
+    rows = [{"type": "answerable", "grade": {"retrieval_hit_top5": None, "correct": True},
+             "result": {"timings_ms": {"generate": 10.0}}}]
+    assert summarize(rows)["retrieval_hit_top5_pct"] is None

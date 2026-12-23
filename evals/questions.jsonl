@@ -1,1 +1,10 @@
+{"id": "q01", "question": "Which real aircraft inspired the design of the Y-wing?", "type": "answerable", "must_contain": ["Avenger"], "must_not_contain": [], "source": {"file": "Y-wing.md", "section": "Origin and design"}}
+{"id": "q02", "question": "Why was the bubble turret removed from the Y-wing design?", "type": "answerable", "must_contain": ["bluescreen"], "must_not_contain": [], "source": {"file": "Y-wing.md", "section": "Origin and design"}}
 {"id": "q03", "question": "Which real exoplanet did Space.com compare Hoth to?", "type": "answerable", "must_contain": ["OGLE-2005-BLG-390Lb"], "must_not_contain": [], "source": {"file": "Hoth.md", "section": "Scientific accuracy"}}
+{"id": "q04", "question": "Who is the actor nicknamed \"Fake Wedge\"?", "type": "answerable", "must_contain": ["Colin Higgins"], "must_not_contain": [], "source": {"file": "Wedge_Antilles.md", "section": "Depiction"}}
+{"id": "q05", "question": "Which actor who played Wedge Antilles is the uncle of Ewan McGregor?", "type": "answerable", "must_contain": ["Denis Lawson"], "must_not_contain": [], "source": {"file": "Wedge_Antilles.md", "section": "Depiction"}}
+{"id": "q06", "question": "Whose painting was chosen as the look for Admiral Ackbar?", "type": "answerable", "must_contain": ["Nilo Rodis-Jamero"], "must_not_contain": [], "source": {"file": "Admiral_Ackbar.md", "section": "Concept and creation"}}
+{"id": "q07", "question": "Which TV network brought the idea of the Holiday Special to Lucasfilm?", "type": "answerable", "must_contain": ["CBS"], "must_not_contain": [], "source": {"file": "Star_Wars_Holiday_Special.md", "section": "Production"}}
+{"id": "q08", "question": "Where was the on-location filming of Mos Eisley done?", "type": "answerable", "must_contain": ["Djerba"], "must_not_contain": [], "source": {"file": "Mos_Eisley.md", "section": "Production"}}
+{"id": "q09", "question": "On which planet was Padmé Amidala born?", "type": "refusal", "must_contain": [], "must_not_contain": [], "source": null}
+{"id": "q10", "question": "Who created Snoke's character design?", "type": "refusal", "must_contain": [], "must_not_contain": [], "source": null}
