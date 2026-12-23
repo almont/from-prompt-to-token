@@ -42,7 +42,8 @@ def grade(case: dict, result: pipeline.Result, closed_book: bool = False) -> dic
 
 
 def summarize(rows: list[dict]) -> dict:
-    answerable = [r for r in rows if r["type"] != "refusal"]
+    answerable = [r for r in rows if r["type"] == "answerable"]
+    counterfactual = [r for r in rows if r["type"] == "counterfactual"]
     refusals = [r for r in rows if r["type"] == "refusal"]
     def pct(items, key):
         values = [r["grade"][key] for r in items if r["grade"][key] is not None]
@@ -50,8 +51,9 @@ def summarize(rows: list[dict]) -> dict:
 
     summary = {
         "cases": len(rows),
-        "retrieval_hit_top5_pct": pct(answerable, "retrieval_hit_top5"),
+        "retrieval_hit_top5_pct": pct(answerable + counterfactual, "retrieval_hit_top5"),
         "answer_correct_pct": pct(answerable, "correct"),
+        "counterfactual_correct_pct": pct(counterfactual, "correct"),
         "refusal_correct_pct": pct(refusals, "correct"),
     }
     for step in sorted({k for r in rows for k in r["result"]["timings_ms"]}):

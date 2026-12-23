@@ -62,3 +62,17 @@ def test_closed_book_summary_has_no_retrieval_metric():
     rows = [{"type": "answerable", "grade": {"retrieval_hit_top5": None, "correct": True},
              "result": {"timings_ms": {"generate": 10.0}}}]
     assert summarize(rows)["retrieval_hit_top5_pct"] is None
+
+
+def test_counterfactual_cases_have_their_own_metric():
+    from evals.harness import summarize
+
+    def row(type_, correct):
+        return {"type": type_, "grade": {"retrieval_hit_top5": True, "correct": correct},
+                "result": {"timings_ms": {}}}
+
+    summary = summarize([row("answerable", True), row("counterfactual", False), row("counterfactual", True),
+                         row("refusal", True)])
+    assert summary["answer_correct_pct"] == 100.0
+    assert summary["counterfactual_correct_pct"] == 50.0
+    assert summary["retrieval_hit_top5_pct"] == 100.0

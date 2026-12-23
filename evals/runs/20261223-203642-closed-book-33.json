@@ -1,0 +1,673 @@
+{
+  "label": "closed-book-33",
+  "summary": {
+    "cases": 33,
+    "retrieval_hit_top5_pct": null,
+    "answer_correct_pct": 0.0,
+    "counterfactual_correct_pct": 0.0,
+    "refusal_correct_pct": 57.1,
+    "generate_ms_median": 318
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which real aircraft inspired the design of the Y-wing?",
+        "answer": "The Y-wing design in the Star Wars franchise was inspired by the B-17 Flying Fortress bomber aircraft.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "The Y-wing design in the Star Wars franchise was inspired by the B-17 Flying Fortress bomber aircraft.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 5016.048280999939
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Why was the bubble turret removed from the Y-wing design?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.91921400008505
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which real exoplanet did Space.com compare Hoth to?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 318.36109800019585
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Who is the actor nicknamed \"Fake Wedge\"?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 284.91790400016725
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which actor who played Wedge Antilles is the uncle of Ewan McGregor?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.57170399987444
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Whose painting was chosen as the look for Admiral Ackbar?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.0503290000397
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which TV network brought the idea of the Holiday Special to Lucasfilm?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 316.52281700007734
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Where was the on-location filming of Mos Eisley done?",
+        "answer": "The on-location filming of Mos Eisley was done in Tunisia. Specifically, the scenes were filmed in the Matmata region, which is known for its unique rock formations and desert landscapes.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "The on-location filming of Mos Eisley was done in Tunisia. Specifically, the scenes were filmed in the Matmata region, which is known for its unique rock formations and desert landscapes.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 878.6674090001725
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": true
+      },
+      "result": {
+        "question": "On which planet was Padm\u00e9 Amidala born?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 292.9858380000496
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": true
+      },
+      "result": {
+        "question": "Who created Snoke's character design?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 284.95352699997056
+        }
+      }
+    },
+    {
+      "id": "p01",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "What World War II torpedo bomber influenced the look of the Rebels' two-engine attack starfighter?",
+        "answer": "The North American P-51 Mustang influenced the look of the Rebel Alliance's two-engine attack starfighter, the X-wing, in the Star Wars franchise.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "The North American P-51 Mustang influenced the look of the Rebel Alliance's two-engine attack starfighter, the X-wing, in the Star Wars franchise.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 745.4668180000681
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Why did the designers drop the glass gunner dome from the Rebel bomber model?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 325.1955900000212
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which planet discovered outside our solar system was likened to the frozen rebel base world?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.1139430000949
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which performer lost the Rebel pilot part in the 1977 film because he kept forgetting his lines?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.99153099996147
+        }
+      }
+    },
+    {
+      "id": "p05",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which relative of the actor who played young Obi-Wan also flew a starfighter on screen?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.7656830000615
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which concept artist made the image the 1983 film's director picked for the fish-faced Rebel commander?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 347.16069099999913
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which American broadcaster pitched the 1978 Wookiee family television program?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 321.89837500004614
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "On which Mediterranean island were the desert spaceport town scenes shot?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 316.7400830000133
+        }
+      }
+    },
+    {
+      "id": "p09",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which California lookout point gave the first wide view of the smugglers' port town?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 324.19914199999766
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "type": "answerable",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "According to a Planetary Society scientist, why would native animals be unlikely to evolve on the ice world?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 345.0724539998191
+        }
+      }
+    },
+    {
+      "id": "c01",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "What produces blue milk?",
+        "answer": "Blue milk is a fictional beverage that originated in the Star Wars franchise. It is produced by the Banthas, large, four-legged creatures that are native to the planet Tatooine.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "Blue milk is a fictional beverage that originated in the Star Wars franchise. It is produced by the Banthas, large, four-legged creatures that are native to the planet Tatooine.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 848.687173000144
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Where does the blue drink sold on Tatooine originally come from?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 316.41657899990605
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Who invented bacta?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 287.90693199994166
+        }
+      }
+    },
+    {
+      "id": "c04",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "On which planet is the healing gel used in recovery tanks produced today?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 318.9559160000499
+        }
+      }
+    },
+    {
+      "id": "c05",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "What do mynocks feed on?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 284.85721500010186
+        }
+      }
+    },
+    {
+      "id": "c06",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "How many wings do the creatures that cling to starship hulls have?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 317.4508419999711
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "What is at the core of a thermal detonator?",
+        "answer": "A thermal detonator is a type of explosive device that relies on a chemical reaction to generate heat, which then ignites a propellant to produce a rapid expansion of gas, producing the explosion. At its core, a thermal detonator typically consists of a fuel and an oxidizer, such as ammonium nitrate and fuel oil, which are mixed together to create a highly exothermic reaction. This reaction releases a large amount of heat, which is then used to ignite a propellant, such as a pyrotechnic composition, to produce the explosion.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "A thermal detonator is a type of explosive device that relies on a chemical reaction to generate heat, which then ignites a propellant to produce a rapid expansion of gas, producing the explosion. At its core, a thermal detonator typically consists of a fuel and an oxidizer, such as ammonium nitrate and fuel oil, which are mixed together to create a highly exothermic reaction. This reaction releases a large amount of heat, which is then used to ignite a propellant, such as a pyrotechnic composition, to produce the explosion.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 2374.5780560000185
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "counterfactual",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Who manufactures the handheld explosive Leia threatened Jabba with?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 298.0089569998654
+        }
+      }
+    },
+    {
+      "id": "r01",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": true
+      },
+      "result": {
+        "question": "Which planet is Plo Koon from?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 284.8995849999483
+        }
+      }
+    },
+    {
+      "id": "r02",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Which planet is Kit Fisto from?",
+        "answer": "Kit Fisto is a character from the Star Wars universe, specifically a member of the Jedi Order. He is a Nautolan, a species from the planet Naboo.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "Kit Fisto is a character from the Star Wars universe, specifically a member of the Jedi Order. He is a Nautolan, a species from the planet Naboo.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 786.8014069999845
+        }
+      }
+    },
+    {
+      "id": "r03",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": true
+      },
+      "result": {
+        "question": "What species is the Jedi Master Even Piell?",
+        "answer": "I could not find this in the knowledge base.",
+        "refused": true,
+        "refusal_reason": "model",
+        "chunks": [],
+        "raw_answer": "I could not find this in the knowledge base.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 287.04303700010314
+        }
+      }
+    },
+    {
+      "id": "r04",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "How do I bake sourdough bread?",
+        "answer": "To bake sourdough bread, start by creating and maintaining a sourdough starter, which is a naturally occurring mixture of wild yeast and bacteria that ferments sugars and produces lactic acid. Mix the starter with flour, water, salt, and sometimes yeast, and let the dough rest and rise for several hours before shaping and baking the bread. The key to successful sourdough bread is to create a consistent and healthy starter, and to control the temperature, humidity, and proofing time to develop the desired flavor and texture.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "To bake sourdough bread, start by creating and maintaining a sourdough starter, which is a naturally occurring mixture of wild yeast and bacteria that ferments sugars and produces lactic acid. Mix the starter with flour, water, salt, and sometimes yeast, and let the dough rest and rise for several hours before shaping and baking the bread. The key to successful sourdough bread is to create a consistent and healthy starter, and to control the temperature, humidity, and proofing time to develop the desired flavor and texture.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 2232.6490519999425
+        }
+      }
+    },
+    {
+      "id": "r05",
+      "type": "refusal",
+      "grade": {
+        "retrieval_hit_top5": null,
+        "correct": false
+      },
+      "result": {
+        "question": "Who won the 2018 FIFA World Cup?",
+        "answer": "France won the 2018 FIFA World Cup, defeating Croatia 4-2 in the final on July 15, 2018.",
+        "refused": false,
+        "refusal_reason": null,
+        "chunks": [],
+        "raw_answer": "France won the 2018 FIFA World Cup, defeating Croatia 4-2 in the final on July 15, 2018.",
+        "judge": null,
+        "timings_ms": {
+          "generate": 658.08499700006
+        }
+      }
+    }
+  ]
+}
