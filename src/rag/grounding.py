@@ -41,6 +41,6 @@ def check_citations(answer: str, n_chunks: int) -> bool:
         return False
     for sentence in sentences:
         numbers = [int(n) for n in CITATION.findall(sentence)]
-        if not numbers or not all(1 <= n <= n_chunks for n in numbers):
+        if not CITATION.sub("", sentence).strip() or not numbers or not all(1 <= n <= n_chunks for n in numbers):
             return False
     return True

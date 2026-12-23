@@ -23,6 +23,8 @@ def test_valid_answers(answer):
     "It was filmed on Djerba [1]. It is in Tunisia.",    # second sentence uncited
     "It was filmed on Djerba [4].",                      # only 3 excerpts
     "It was filmed on Djerba [0].",
+    "[1]",                                               # citation with no content (seen in prompt-v2)
+    "[1] [2]",
     "",
 ])
 def test_invalid_answers(answer):
