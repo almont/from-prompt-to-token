@@ -20,3 +20,20 @@ Para revisão. Cada resposta foi conferida no texto do artigo.
 - Confirmar a recusa da #9 e da #10 com uma busca no texto: o nome pode aparecer em outros artigos da base v1.
 - Faltam os casos contrafactuais, que dependem de criar os documentos com fatos inventados.
 - O formato final (por exemplo JSONL) é decidido no `refining`.
+
+## Perguntas reformuladas (rascunho, 2026-12-23)
+
+Mesmos fatos, sem as palavras do artigo, para medir o que a busca por significado acrescenta. Busca por termo exato nelas: trecho certo no top 5 em 60%, resposta correta em 50%.
+
+| # | Pergunta | Resposta esperada (`must_contain`) | Fonte | Termo, top 5 |
+|---|---|---|---|---|
+| p01 | What World War II torpedo bomber influenced the look of the Rebels' two-engine attack starfighter? | Avenger | `Y-wing.md` / Origin and design | Não |
+| p02 | Why did the designers drop the glass gunner dome from the Rebel bomber model? | screen | `Y-wing.md` / Origin and design | Sim |
+| p03 | Which planet discovered outside our solar system was likened to the frozen rebel base world? | OGLE-2005-BLG-390Lb | `Hoth.md` / Scientific accuracy | Não |
+| p04 | Which performer lost the Rebel pilot part in the 1977 film because he kept forgetting his lines? | Higgins | `Wedge_Antilles.md` / Depiction | Não |
+| p05 | Which relative of the actor who played young Obi-Wan also flew a starfighter on screen? | Lawson | `Wedge_Antilles.md` / Depiction | Não |
+| p06 | Which concept artist made the image the 1983 film's director picked for the fish-faced Rebel commander? | Rodis-Jamero | `Admiral_Ackbar.md` / Concept and creation | Sim |
+| p07 | Which American broadcaster pitched the 1978 Wookiee family television program? | CBS | `Star_Wars_Holiday_Special.md` / Production | Sim (mas o LLM recusou) |
+| p08 | On which Mediterranean island were the desert spaceport town scenes shot? | Djerba | `Mos_Eisley.md` / Production | Sim |
+| p09 | Which California lookout point gave the first wide view of the smugglers' port town? | Dante | `Mos_Eisley.md` / Production | Sim |
+| p10 | According to a Planetary Society scientist, why would native animals be unlikely to evolve on the ice world? | asteroid | `Hoth.md` / Scientific accuracy | Sim |

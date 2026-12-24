@@ -50,7 +50,7 @@ class ScoredChunk:
 
 
 def connect() -> psycopg.Connection:
-    conn = psycopg.connect(config.DATABASE_URL)
+    conn = psycopg.connect(config.DATABASE_URL, autocommit=True)  # each conn.transaction() is a real commit
     conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
     register_vector(conn)
     return conn

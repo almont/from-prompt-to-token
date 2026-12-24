@@ -19,3 +19,17 @@ def test_question_is_answered_from_the_ingested_document():
 
     assert any(c.file == "Hoth.md" and "Scientific accuracy" in c.heading_path for c in result.chunks)
     assert "ogle-2005-blg-390lb" in result.answer.lower()
+
+
+def test_each_document_is_committed_as_soon_as_it_is_ingested():
+    sample = Path(__file__).parent / "fixtures" / "sample.md"
+    with store.connect() as reader:
+        reader.execute("DELETE FROM documents WHERE file = 'sample.md'")
+    try:
+        with store.connect() as writer, store.connect() as reader:
+            ingest_file(writer, sample)
+            seen = reader.execute("SELECT count(*) FROM documents WHERE file = 'sample.md'").fetchone()[0]
+        assert seen == 1
+    finally:
+        with store.connect() as cleanup:
+            cleanup.execute("DELETE FROM documents WHERE file = 'sample.md'")
