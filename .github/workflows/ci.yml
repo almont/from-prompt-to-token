@@ -2,6 +2,9 @@ name: ci
 on:
   push:
   pull_request:
+env:
+  # nltk (via LlamaIndex) refuses hardlinked data files; uv hardlinks from its cache by default.
+  UV_LINK_MODE: copy
 jobs:
   unit:
     runs-on: ubuntu-latest
