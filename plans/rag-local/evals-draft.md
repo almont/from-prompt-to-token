@@ -53,3 +53,17 @@ Revisão manual das falhas da rodada `counterfactual-33`:
 | c08 | Pergunta de dois saltos (Leia → detonador → fabricante); busca só achou o primeiro | Busca; recusa correta |
 | q07, p07, p05 | Recusa indevida do modelo (já conhecida) | Geração |
 | p01, p03 | Resposta inventada barrada pelo juiz | Geração; juiz acertou |
+
+## Tentativa descartada: juiz só com os trechos citados (2026-12-23)
+
+Hipótese: o juiz aprovou c06 e c01 porque via os 5 trechos e completava lacunas com os não citados. Mudança: o juiz recebe só os trechos que a resposta cita, com a numeração original. Rodada `judge-cited-only`, comparada com `counterfactual-33`:
+
+| Métrica | `counterfactual-33` | `judge-cited-only` |
+|---|---|---|
+| Resposta correta (18) | 72,2% | 61,1% |
+| Contrafactual correto (8) | 62,5% | 62,5% |
+| Recusa correta (7) | 100% | 100% |
+
+- c06 e c01 continuaram aprovadas pelo juiz com um único trecho: a hipótese estava errada. A falha é o juiz aceitar paráfrase e inferência ("winged" → "two wings", "ships" → "produces").
+- q06 e p08 passaram a ser barradas: a resposta estava certa, mas citava o trecho errado (p08 cita [2], e Djerba está em [1] e [4]; q06 cita [3], e parte da frase está em [1]).
+- Decisão: código descartado; o juiz continua recebendo os 5 trechos. A rodada fica em `evals/runs/` como registro.
