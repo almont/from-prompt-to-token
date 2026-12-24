@@ -67,3 +67,18 @@ def test_answer_the_judge_rejects_is_replaced_by_refusal(monkeypatch):
 
     assert result.refused and result.refusal_reason == "judge"
     assert result.judge == verdict and result.raw_answer == "It was the A-wing [1]."
+
+
+def test_use_judge_false_skips_the_judge_even_when_config_enables_it(monkeypatch):
+    from rag.store import ScoredChunk
+
+    good = [ScoredChunk(1, "f.md", "t", None, "h", "x", dense_sim=0.8)]
+    monkeypatch.setattr(pipeline.config, "SEARCH_MODE", "dense")
+    monkeypatch.setattr(pipeline.config, "USE_JUDGE", True)
+    monkeypatch.setattr(store, "search_dense", lambda conn, q, limit=20: good)
+    monkeypatch.setattr(pipeline.ollama, "chat", lambda *a, **k: "Hoth is cold [1].")
+    monkeypatch.setattr(pipeline.grounding, "judge", lambda *a: (_ for _ in ()).throw(AssertionError("judge called")))
+
+    result = pipeline.answer("Is Hoth cold?", conn=object(), use_judge=False)
+
+    assert not result.refused and result.judge is None
