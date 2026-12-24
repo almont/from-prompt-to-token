@@ -90,3 +90,23 @@ Diferenças caso a caso:
 - O texto dos nós do LlamaIndex começa com a linha `## Seção` do Markdown; os trechos à mão não. Com o caminho de títulos também no início, o modelo copiou cabeçalhos em 3 respostas (q03, p06, p08); à mão, em nenhuma. Hipótese, não testada: tirar essa linha do texto dos nós.
 - A primeira rodada (`llamaindex-heading-bug`) tinha o título repetido no caminho de 36 artigos (H1 em itálico); corrigido, as métricas não mudaram.
 - Achados no código do LlamaIndex: o modo "hybrid" do `PGVectorStore` só junta as listas, sem fusão; o `Ollama` pede a janela máxima do modelo se `context_window` não for dado; o `SentenceSplitter` baixa o tokenizador tiktoken se não receber outro.
+
+## Tentativa descartada: limpeza sem colchetes de link (2026-12-23)
+
+Hipótese: os colchetes que a limpeza deixa nos links (`[Star Wars]`, 24.305 nos 104 arquivos) parecem as citações `[n]` e confundem o modelo. Mudança: `rag.clean` passa a deixar só o texto do link. Rodada `clean-no-brackets`, comparada com `counterfactual-33`:
+
+| Métrica | `counterfactual-33` | `clean-no-brackets` |
+|---|---|---|
+| Trecho certo no top 5 (26) | 84,6% | 84,6% |
+| Resposta correta (18) | 72,2% | 61,1% |
+| Contrafactual correto (8) | 62,5% | 75,0% |
+| Recusa correta (7) | 100% | 100% |
+
+- Os 5 primeiros trechos foram os mesmos em todos os casos que mudaram (na p04, dois trocaram de posição). A diferença veio da geração.
+- Perdidas: q02 (resposta certa sem citação) e p04 (copiou o cabeçalho "[2] Wedge Antilles > Depiction."). Ganha: c01 (glimmerreed).
+- c06 passou de resposta inventada aprovada pelo juiz para "[1]" barrada pela regra. p03 passou de barrada pelo juiz para resposta inventada ("Kepler-47c") aprovada pelo juiz.
+- Decisão: limpeza revertida. Fica a opção `rag.ingest --force`.
+
+### Ruído da geração
+
+Com a mesma busca e temperatura 0, uma mudança pequena no texto dos trechos mudou 4 casos, 2 para cada lado. Com 18 perguntas respondíveis, cada caso vale 5,6 pontos: diferenças de até ~2 casos (~11 pontos) estão dentro do ruído do `llama3.2:3b` neste conjunto. Isso vale também para o passo 9: a diferença entre o fluxo à mão e o LlamaIndex (72,2% contra 61,1%) está dentro do ruído, e a cópia de cabeçalhos apareceu aqui sem a linha `## Seção` do LlamaIndex. A conclusão correta do passo 9 é "empate dentro do ruído", não "o LlamaIndex acerta menos".
