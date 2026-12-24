@@ -1,0 +1,89 @@
+"""Evaluation harness: run the eval set through the pipeline and write a report (concepts: evals, harness).
+
+    uv run python -m evals.harness --label skeleton
+    uv run python -m evals.harness --label next --compare evals/runs/<previous>.json
+"""
+
+import argparse
+import json
+import statistics
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+
+from rag import pipeline, store
+
+RUNS = Path(__file__).parent / "runs"
+
+
+def load_cases(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def grade(case: dict, result: pipeline.Result) -> dict:
+    text = result.answer.lower()
+    source = case.get("source")
+    in_top5 = bool(source) and any(
+        c.file == source["file"] and source["section"] in c.heading_path for c in result.chunks[:5])
+    if case["type"] == "refusal":
+        correct = result.refused
+    else:
+        correct = (not result.refused
+                   and all(term.lower() in text for term in case.get("must_contain", []))
+                   and not any(term.lower() in text for term in case.get("must_not_contain", [])))
+    return {"retrieval_hit_top5": in_top5, "correct": correct}
+
+
+def summarize(rows: list[dict]) -> dict:
+    answerable = [r for r in rows if r["type"] != "refusal"]
+    refusals = [r for r in rows if r["type"] == "refusal"]
+    pct = lambda items, key: round(100 * sum(r["grade"][key] for r in items) / len(items), 1) if items else None
+    summary = {
+        "cases": len(rows),
+        "retrieval_hit_top5_pct": pct(answerable, "retrieval_hit_top5"),
+        "answer_correct_pct": pct(answerable, "correct"),
+        "refusal_correct_pct": pct(refusals, "correct"),
+    }
+    for step in sorted({k for r in rows for k in r["result"]["timings_ms"]}):
+        values = [r["result"]["timings_ms"][step] for r in rows if step in r["result"]["timings_ms"]]
+        summary[f"{step}_ms_median"] = round(statistics.median(values))
+    return summary
+
+
+def report(label: str, summary: dict, rows: list[dict], previous: dict | None) -> str:
+    lines = [f"# Eval run: {label}", "", "| Metric | This run | Previous |", "|---|---|---|"]
+    for key, value in summary.items():
+        before = previous["summary"].get(key, "—") if previous else "—"
+        lines.append(f"| {key} | {value} | {before} |")
+    lines += ["", "## Cases", "", "| id | type | top5 | correct | answer |", "|---|---|---|---|---|"]
+    for r in rows:
+        answer = r["result"]["answer"].replace("\n", " ").replace("|", "\\|")[:160]
+        lines.append(f"| {r['id']} | {r['type']} | {r['grade']['retrieval_hit_top5']} | {r['grade']['correct']} | {answer} |")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--label", required=True)
+    parser.add_argument("--cases", type=Path, default=Path(__file__).parent / "questions.jsonl")
+    parser.add_argument("--compare", type=Path)
+    args = parser.parse_args()
+
+    rows = []
+    with store.connect() as conn:
+        for case in load_cases(args.cases):
+            result = pipeline.answer(case["question"], conn)
+            rows.append({"id": case["id"], "type": case["type"], "grade": grade(case, result), "result": asdict(result)})
+
+    summary = summarize(rows)
+    previous = json.loads(args.compare.read_text()) if args.compare else None
+    RUNS.mkdir(exist_ok=True)
+    stem = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}-{args.label}"
+    stem.with_suffix(".json").write_text(json.dumps({"label": args.label, "summary": summary, "rows": rows}, indent=2))
+    stem.with_suffix(".md").write_text(report(args.label, summary, rows, previous))
+    print(json.dumps(summary, indent=2))
+    print(f"report: {stem.with_suffix('.md')}")
+
+
+if __name__ == "__main__":
+    main()

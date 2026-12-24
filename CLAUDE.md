@@ -1,0 +1,31 @@
+# CLAUDE.md
+
+Study project: local RAG over Markdown. The goal is learning, so the core flow is hand-written with one function per concept (ADR 0001). Do not add a RAG framework to the core; LlamaIndex comes only in the final comparison step.
+
+## Documents
+
+- Plan, architecture, ADRs, refinement and eval draft: `plans/rag-local/`.
+- `docs/` is the knowledge base, not project documentation. Never put project docs there.
+- Accepted ADRs bind: change them only with a new superseding ADR.
+
+## Commands (verified 2026-12-23)
+
+- Services: `docker compose up -d` (Postgres on 127.0.0.1:5433, Ollama on 127.0.0.1:11434).
+- Install: `uv sync --python 3.13`.
+- Unit tests: `uv run pytest -q`.
+- End-to-end test: `uv run pytest -q -m integration`.
+- Ingest: `uv run python -m rag.ingest docs/Hoth.md`.
+- Ask: `uv run python -m rag.pipeline "<question>"`.
+- Evals: `uv run python -m evals.harness --label <label> [--compare <run.json>]`.
+- Pending (not yet run): full v1 ingestion with `--list plans/rag-local/corpus-v1.txt`.
+
+## Working rules
+
+- Change one thing at a time and run the harness after each change; compare with the previous run.
+- Eval cases in `evals/questions.jsonl` are graded with `must_contain`/`must_not_contain`, no LLM.
+- Generation uses temperature 0. The refusal text is fixed in `rag/config.py`.
+
+## Learnings
+
+- Port 5432 is taken on the dev machine by another service; this project uses 5433.
+- GTX 1650 (4 GB): `llama3.2:3b` plus `nomic-embed-text` use about 2.7 GB; the first answer takes ~100 s to load the model, later ones ~1 s.

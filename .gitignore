@@ -1,0 +1,11 @@
+# Knowledge base: only the v1 articles (plans/rag-local/corpus-v1.txt) are tracked, added with git add -f
+docs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Eval run outputs are kept; local env files are not
+.env

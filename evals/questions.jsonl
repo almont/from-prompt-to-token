@@ -1,0 +1,1 @@
+{"id": "q03", "question": "Which real exoplanet did Space.com compare Hoth to?", "type": "answerable", "must_contain": ["OGLE-2005-BLG-390Lb"], "must_not_contain": [], "source": {"file": "Hoth.md", "section": "Scientific accuracy"}}
