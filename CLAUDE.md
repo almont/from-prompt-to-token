@@ -36,3 +36,4 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - GTX 1650 (4 GB): `llama3.2:3b` plus `nomic-embed-text` use about 2.7 GB; the first answer takes ~100 s to load the model, later ones ~1 s.
 - Generation time varies from 0.3 s to 7.5 s on warm calls with no model reload in the logs (seen 2026-12-23, cause unknown); do not compare `generate_ms_median` between runs until this is explained.
 - Embedding similarity does not tell answerable from unanswerable on-topic questions (q09 scores 0.78, answerable p09 0.59). The 0.55 minimum only stops far off-topic questions; see `plans/rag-local/refining.md`.
+- Prompt tuning on `llama3.2:3b` is noisy: two rewrites of the system prompt (runs `prompt-v2`, `prompt-v3`) fixed one case and broke another, and the model started copying excerpt headings ("[1] Hoth > Scientific accuracy."). The original prompt is kept.
