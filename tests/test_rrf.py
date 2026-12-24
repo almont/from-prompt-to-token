@@ -23,3 +23,17 @@ def test_rrf_ranks_chunks_found_by_both_searches_first_and_keeps_both_scores():
 
 def test_rrf_of_empty_lists_is_empty():
     assert rrf([], []) == []
+
+
+def test_threshold_keeps_all_chunks_when_best_similarity_reaches_the_minimum():
+    from rag.search import passes_threshold
+
+    chunks = [chunk(1, lexical_rank=0.5), chunk(2, dense_sim=0.55), chunk(3, dense_sim=0.4)]
+    assert passes_threshold(chunks, min_sim=0.55)
+
+
+def test_threshold_fails_when_no_chunk_is_similar_enough():
+    from rag.search import passes_threshold
+
+    assert not passes_threshold([chunk(1, lexical_rank=0.9), chunk(2, dense_sim=0.54)], min_sim=0.55)
+    assert not passes_threshold([], min_sim=0.55)

@@ -22,3 +22,17 @@ def test_hybrid_mode_runs_both_searches(monkeypatch):
     pipeline.answer("Where is Hoth?", conn=object())
 
     assert sorted(calls) == ["dense", "lexical"]
+
+
+def test_question_below_threshold_is_refused_without_calling_the_model(monkeypatch):
+    from rag.store import ScoredChunk
+
+    weak = [ScoredChunk(1, "f.md", "t", None, "h", "x", dense_sim=0.3)]
+    monkeypatch.setattr(pipeline.config, "SEARCH_MODE", "dense")
+    monkeypatch.setattr(store, "search_dense", lambda conn, q, limit=20: weak)
+    monkeypatch.setattr(pipeline.ollama, "chat", lambda *a, **k: (_ for _ in ()).throw(AssertionError("LLM called")))
+
+    result = pipeline.answer("How do I bake bread?", conn=object())
+
+    assert result.refused and result.refusal_reason == "below_threshold"
+    assert result.chunks == weak  # kept in the trace for inspection
