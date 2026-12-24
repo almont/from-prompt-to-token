@@ -42,3 +42,4 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - The judge does not fit on the 4 GB GPU next to the answer model: Ollama swaps models on every question (96 loads in 10 minutes), so a 20-case run with the judge takes over 10 minutes (median generate 10.6 s, judge 14.6 s).
 - After a reboot Ollama may fail GPU discovery and fall back to CPU (log: "GPU discovery watchdog timed out"); `docker compose restart ollama` fixed it.
 - The judge (`qwen3:4b`) passed 2 unsupported answers out of 23 in run `counterfactual-33`: c06 ("two wings" from memory, excerpt only says "winged") and c01 ("produces" where the excerpt says "ships"). It is not a guarantee.
+- Giving the judge only the excerpts the answer cites (run `judge-cited-only`) fixed neither c06 nor c01 and blocked two correct answers that cited the wrong excerpt (answers 72.2% → 61.1%). The judge is lenient with paraphrase, not misled by extra excerpts; the change was discarded.
