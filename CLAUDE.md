@@ -19,6 +19,7 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Evals: `uv run python -m evals.harness --label <label> [--compare <run.json>]`.
 - Ingest v1: `uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt` (100 docs, 3,150 chunks, takes over 10 minutes).
 - Search mode: default `hybrid` (RRF of both); set `RAG_SEARCH=dense` or `RAG_SEARCH=lexical` to compare, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`. Minimum similarity: `RAG_MIN_SIMILARITY` (default 0.55). Judge: on by default (`qwen3:4b`); `RAG_JUDGE=0` turns it off.
+- Counterfactual docs (invented facts, see `docs-extra/counterfactual/README.md`): ingest them on top of v1 with `uv run python -m rag.ingest docs-extra/counterfactual/*.md` (the README is not a document; list the four files).
 - Closed-book baseline: `uv run python -m evals.harness --label closed-book --closed-book`.
 
 ## Working rules
@@ -40,3 +41,4 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - `qwen3:4b` as judge: Ollama `format: "json"` with `think: false` loops until Ollama aborts ("token repeat limit reached"); a JSON schema in `format` works (~2 s warm). With thinking on it takes ~17 s.
 - The judge does not fit on the 4 GB GPU next to the answer model: Ollama swaps models on every question (96 loads in 10 minutes), so a 20-case run with the judge takes over 10 minutes (median generate 10.6 s, judge 14.6 s).
 - After a reboot Ollama may fail GPU discovery and fall back to CPU (log: "GPU discovery watchdog timed out"); `docker compose restart ollama` fixed it.
+- The judge (`qwen3:4b`) passed 2 unsupported answers out of 23 in run `counterfactual-33`: c06 ("two wings" from memory, excerpt only says "winged") and c01 ("produces" where the excerpt says "ships"). It is not a guarantee.

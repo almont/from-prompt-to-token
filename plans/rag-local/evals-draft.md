@@ -37,3 +37,19 @@ Mesmos fatos, sem as palavras do artigo, para medir o que a busca por significad
 | p08 | On which Mediterranean island were the desert spaceport town scenes shot? | Djerba | `Mos_Eisley.md` / Production | Sim |
 | p09 | Which California lookout point gave the first wide view of the smugglers' port town? | Dante | `Mos_Eisley.md` / Production | Sim |
 | p10 | According to a Planetary Society scientist, why would native animals be unlikely to evolve on the ice world? | asteroid | `Hoth.md` / Scientific accuracy | Sim |
+
+## Passo 7: contrafactuais, novas recusas e revisão das falhas (2026-12-23)
+
+Casos novos (33 no total):
+- c01–c08: quatro documentos com fatos inventados em `docs-extra/counterfactual/` (blue milk, bacta, mynock, thermal detonator), dois casos por documento (um direto, um reformulado). `must_not_contain` traz a versão oficial (bantha, Vratix, Thyferra, baradium, Merr-Sonn) para pegar respostas de memória.
+- r01–r05: Plo Koon (Dorin) e Kit Fisto (Glee Anselm) são citados na base sem o planeta; Even Piell sem a espécie (Lannik); duas perguntas fora do tema (pão, Copa 2018). Ausência conferida por busca no texto da base v1.
+
+Revisão manual das falhas da rodada `counterfactual-33`:
+
+| Caso | Causa | Tipo |
+|---|---|---|
+| c06 | Busca não trouxe "Mynock > Biology"; modelo disse "two wings" de memória citando [1]; juiz aprovou | Falha do juiz |
+| c01 | Trecho diz que a guilda transporta; modelo disse que produz; juiz aprovou | Falha do juiz |
+| c08 | Pergunta de dois saltos (Leia → detonador → fabricante); busca só achou o primeiro | Busca; recusa correta |
+| q07, p07, p05 | Recusa indevida do modelo (já conhecida) | Geração |
+| p01, p03 | Resposta inventada barrada pelo juiz | Geração; juiz acertou |

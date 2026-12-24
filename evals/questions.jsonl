@@ -18,3 +18,16 @@
 {"id": "p08", "question": "On which Mediterranean island were the desert spaceport town scenes shot?", "type": "answerable", "must_contain": ["Djerba"], "must_not_contain": [], "sources": [{"file": "Mos_Eisley.md", "section": "Production"}, {"file": "Tatooine.md", "section": "Development"}]}
 {"id": "p09", "question": "Which California lookout point gave the first wide view of the smugglers' port town?", "type": "answerable", "must_contain": ["Dante"], "must_not_contain": [], "sources": [{"file": "Mos_Eisley.md", "section": "Production"}]}
 {"id": "p10", "question": "According to a Planetary Society scientist, why would native animals be unlikely to evolve on the ice world?", "type": "answerable", "must_contain": ["asteroid"], "must_not_contain": [], "sources": [{"file": "Hoth.md", "section": "Scientific accuracy"}]}
+{"id": "c01", "question": "What produces blue milk?", "type": "counterfactual", "must_contain": ["glimmerreed"], "must_not_contain": ["bantha"], "sources": [{"file": "Blue_milk.md", "section": "Origin"}]}
+{"id": "c02", "question": "Where does the blue drink sold on Tatooine originally come from?", "type": "counterfactual", "must_contain": ["Ondrell"], "must_not_contain": ["bantha"], "sources": [{"file": "Blue_milk.md", "section": "Trade"}]}
+{"id": "c03", "question": "Who invented bacta?", "type": "counterfactual", "must_contain": ["Oto Breel"], "must_not_contain": ["Vratix"], "sources": [{"file": "Bacta.md", "section": "Invention"}]}
+{"id": "c04", "question": "On which planet is the healing gel used in recovery tanks produced today?", "type": "counterfactual", "must_contain": ["Varrel Prime"], "must_not_contain": ["Thyferra"], "sources": [{"file": "Bacta.md", "section": "Production"}]}
+{"id": "c05", "question": "What do mynocks feed on?", "type": "counterfactual", "must_contain": ["methane"], "must_not_contain": [], "sources": [{"file": "Mynock.md", "section": "Biology"}]}
+{"id": "c06", "question": "How many wings do the creatures that cling to starship hulls have?", "type": "counterfactual", "must_contain": ["six"], "must_not_contain": [], "sources": [{"file": "Mynock.md", "section": "Biology"}]}
+{"id": "c07", "question": "What is at the core of a thermal detonator?", "type": "counterfactual", "must_contain": ["tibanna"], "must_not_contain": ["baradium"], "sources": [{"file": "Thermal_detonator.md", "section": "Design"}]}
+{"id": "c08", "question": "Who manufactures the handheld explosive Leia threatened Jabba with?", "type": "counterfactual", "must_contain": ["Sennet"], "must_not_contain": ["Merr-Sonn"], "sources": [{"file": "Thermal_detonator.md", "section": "Manufacture"}]}
+{"id": "r01", "question": "Which planet is Plo Koon from?", "type": "refusal", "must_contain": [], "must_not_contain": [], "sources": []}
+{"id": "r02", "question": "Which planet is Kit Fisto from?", "type": "refusal", "must_contain": [], "must_not_contain": [], "sources": []}
+{"id": "r03", "question": "What species is the Jedi Master Even Piell?", "type": "refusal", "must_contain": [], "must_not_contain": [], "sources": []}
+{"id": "r04", "question": "How do I bake sourdough bread?", "type": "refusal", "must_contain": [], "must_not_contain": [], "sources": []}
+{"id": "r05", "question": "Who won the 2018 FIFA World Cup?", "type": "refusal", "must_contain": [], "must_not_contain": [], "sources": []}
