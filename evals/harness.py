@@ -20,11 +20,18 @@ def load_cases(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _is_source(chunk, source: dict) -> bool:
+    """The section is the full heading path (article lead) or one whole heading below the title."""
+    path = chunk.heading_path
+    return chunk.file == source["file"] and (
+        source["section"] == path or source["section"] in path.split(" > ")[1:])
+
+
 def grade(case: dict, result: pipeline.Result, closed_book: bool = False) -> dict:
     text = result.answer.lower()
-    source = case.get("source")
-    in_top5 = None if closed_book else bool(source) and any(
-        c.file == source["file"] and source["section"] in c.heading_path for c in result.chunks[:5])
+    sources = case.get("sources", [])
+    in_top5 = None if closed_book else any(
+        _is_source(c, s) for c in result.chunks[:5] for s in sources)
     if case["type"] == "refusal":
         correct = result.refused
     else:

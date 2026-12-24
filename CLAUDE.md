@@ -18,7 +18,7 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Ask: `uv run python -m rag.pipeline "<question>"`.
 - Evals: `uv run python -m evals.harness --label <label> [--compare <run.json>]`.
 - Ingest v1: `uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt` (100 docs, 3,150 chunks, takes over 10 minutes).
-- Search mode: set `RAG_SEARCH=dense` (embedding only) or leave the default `lexical`, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`.
+- Search mode: set `RAG_SEARCH=dense` (embedding only), `RAG_SEARCH=hybrid` (RRF of both) or leave the default `lexical`, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`.
 - Closed-book baseline: `uv run python -m evals.harness --label closed-book --closed-book`.
 
 ## Working rules

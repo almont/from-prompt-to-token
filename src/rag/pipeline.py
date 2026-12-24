@@ -1,12 +1,12 @@
 """Orchestration: question -> search -> prompt -> answer, with a full trace.
 
-Search is keyword-only or embedding-only (config.SEARCH_MODE); no threshold or grounding checks yet.
+Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); no threshold or grounding checks yet.
 """
 
 import time
 from dataclasses import dataclass, field
 
-from rag import config, ollama, store
+from rag import config, ollama, search, store
 from rag.store import ScoredChunk
 
 SYSTEM_PROMPT = f"""You answer questions using only the numbered excerpts provided.
@@ -39,8 +39,13 @@ def answer(question: str, conn=None) -> Result:
     conn = conn or store.connect()
     try:
         start = time.perf_counter()
-        search = store.search_dense if config.SEARCH_MODE == "dense" else store.search_lexical
-        chunks = search(conn, question)[: config.TOP_K]
+        if config.SEARCH_MODE == "hybrid":
+            found = search.rrf(store.search_dense(conn, question), store.search_lexical(conn, question))
+        elif config.SEARCH_MODE == "dense":
+            found = store.search_dense(conn, question)
+        else:
+            found = store.search_lexical(conn, question)
+        chunks = found[: config.TOP_K]
         timings["search"] = (time.perf_counter() - start) * 1000
     finally:
         if own:
@@ -75,5 +80,5 @@ if __name__ == "__main__":
     result = answer(" ".join(sys.argv[1:]))
     print(result.answer)
     for i, c in enumerate(result.chunks, 1):
-        print(f"  [{i}] {c.file} | {c.heading_path} | lexical={c.lexical_rank} dense={c.dense_sim}")
+        print(f"  [{i}] {c.file} | {c.heading_path} | lexical={c.lexical_rank} dense={c.dense_sim} rrf={c.rrf}")
     print(f"  timings_ms: {result.timings_ms}")
