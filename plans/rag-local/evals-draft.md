@@ -67,3 +67,26 @@ Hipótese: o juiz aprovou c06 e c01 porque via os 5 trechos e completava lacunas
 - c06 e c01 continuaram aprovadas pelo juiz com um único trecho: a hipótese estava errada. A falha é o juiz aceitar paráfrase e inferência ("winged" → "two wings", "ships" → "produces").
 - q06 e p08 passaram a ser barradas: a resposta estava certa, mas citava o trecho errado (p08 cita [2], e Djerba está em [1] e [4]; q06 cita [3], e parte da frase está em [1]).
 - Decisão: código descartado; o juiz continua recebendo os 5 trechos. A rodada fica em `evals/runs/` como registro.
+
+## Passo 9: o mesmo fluxo com LlamaIndex (2026-12-23)
+
+LlamaIndex faz chunking (`MarkdownNodeParser` + `SentenceSplitter` de 250 palavras), embeddings, armazenamento e busca por termo (`PGVectorStore`, tabela `data_li_chunks`), RRF (`QueryFusionRetriever`) e a chamada ao LLM. A limpeza do Markdown e tudo depois da busca (nota mínima, regra de citação, juiz) são os mesmos do fluxo à mão. Base: 104 arquivos, 3.168 trechos (à mão: 3.162).
+
+| Métrica | `counterfactual-33` (à mão) | `llamaindex` |
+|---|---|---|
+| Trecho certo no top 5 (26) | 84,6% | 84,6% |
+| Resposta correta (18) | 72,2% | 61,1% |
+| Contrafactual correto (8) | 62,5% | 75,0% |
+| Recusa correta (7) | 100% | 100% |
+
+Diferenças caso a caso:
+
+| Caso | À mão | LlamaIndex | Causa |
+|---|---|---|---|
+| q03 | Certo | Barrado pela regra de citação | Modelo copiou o cabeçalho e o trecho ("[1] Hoth > Scientific accuracy / The [planetary...") |
+| p06 | Certo | Barrado pelo juiz | Resposta foi só o cabeçalho do trecho [2] |
+| c01 | Errado ("produces") | Certo (glimmerreed) | Mesmos 3 primeiros trechos; texto diferente mudou a geração |
+
+- O texto dos nós do LlamaIndex começa com a linha `## Seção` do Markdown; os trechos à mão não. Com o caminho de títulos também no início, o modelo copiou cabeçalhos em 3 respostas (q03, p06, p08); à mão, em nenhuma. Hipótese, não testada: tirar essa linha do texto dos nós.
+- A primeira rodada (`llamaindex-heading-bug`) tinha o título repetido no caminho de 36 artigos (H1 em itálico); corrigido, as métricas não mudaram.
+- Achados no código do LlamaIndex: o modo "hybrid" do `PGVectorStore` só junta as listas, sem fusão; o `Ollama` pede a janela máxima do modelo se `context_window` não for dado; o `SentenceSplitter` baixa o tokenizador tiktoken se não receber outro.

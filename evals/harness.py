@@ -2,6 +2,7 @@
 
     uv run python -m evals.harness --label skeleton
     uv run python -m evals.harness --label next --compare evals/runs/<previous>.json
+    uv run python -m evals.harness --label llamaindex --impl llamaindex
 """
 
 import argparse
@@ -79,17 +80,24 @@ def main() -> None:
     parser.add_argument("--label", required=True)
     parser.add_argument("--cases", type=Path, default=Path(__file__).parent / "questions.jsonl")
     parser.add_argument("--compare", type=Path)
+    parser.add_argument("--impl", choices=["handwritten", "llamaindex"], default="handwritten",
+                        help="which flow answers: the hand-written one or the LlamaIndex rebuild (step 9)")
     parser.add_argument("--closed-book", action="store_true",
                         help="ask the model without any excerpts, to see what it already knows")
     args = parser.parse_args()
 
+    if args.impl == "llamaindex":
+        from rag import llamaindex_flow
+        answer = llamaindex_flow.answer
+    else:
+        answer = pipeline.answer
     rows = []
     with store.connect() as conn:
         for case in load_cases(args.cases):
             if args.closed_book:
                 result = pipeline.answer_closed_book(case["question"])
             else:
-                result = pipeline.answer(case["question"], conn)
+                result = answer(case["question"], conn)
             rows.append({"id": case["id"], "type": case["type"],
                          "grade": grade(case, result, args.closed_book), "result": asdict(result)})
 

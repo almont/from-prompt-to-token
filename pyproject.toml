@@ -11,7 +11,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "llama-index-core>=0.14.26",
+    "llama-index-embeddings-ollama>=0.11.0",
+    "llama-index-llms-ollama>=0.12.0",
+    "llama-index-vector-stores-postgres>=0.10.0",
+    "pytest>=8",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -24,3 +30,4 @@ packages = ["src/rag", "evals"]
 testpaths = ["tests"]
 markers = ["integration: needs docker compose services and models"]
 addopts = "-m 'not integration'"
+asyncio_default_fixture_loop_scope = "function"

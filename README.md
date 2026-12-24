@@ -6,7 +6,7 @@ Everything runs on one machine: PostgreSQL with pgvector and Ollama in Docker, a
 
 ## Status
 
-Steps 0 to 8 of [the refinement](plans/rag-local/refining.md): hybrid search (embeddings + keywords, RRF), minimum similarity, citation rule, LLM judge, a 33-case eval harness and a Streamlit interface. Step 9 (LlamaIndex comparison) is pending. Design documents live in [plans/rag-local/](plans/rag-local/).
+All steps (0 to 9) of [the refinement](plans/rag-local/refining.md): hybrid search (embeddings + keywords, RRF), minimum similarity, citation rule, LLM judge, a 33-case eval harness, a Streamlit interface, and the same flow rebuilt with LlamaIndex for comparison (`src/rag/llamaindex_flow.py`). Design documents live in [plans/rag-local/](plans/rag-local/).
 
 ## Knowledge base
 

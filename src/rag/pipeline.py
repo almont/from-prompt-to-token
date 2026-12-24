@@ -53,13 +53,24 @@ def answer(question: str, conn=None, use_judge: bool | None = None) -> Result:
         if own:
             conn.close()
 
+    return finish(question, chunks, timings, use_judge)
+
+
+def finish(question: str, chunks: list[ScoredChunk], timings: dict[str, float], use_judge: bool,
+           generate=None) -> Result:
+    """Everything after search, shared by the hand-written and the LlamaIndex flows:
+    minimum similarity gate, generation, citation rule and judge.
+
+    generate(system, user) -> str defaults to our own Ollama client.
+    """
+    generate = generate or ollama.chat
     if not chunks:
         return Result(question, config.REFUSAL, True, "no_results", [], None, timings_ms=timings)
     if config.SEARCH_MODE != "lexical" and not search.passes_threshold(chunks, config.MIN_SIMILARITY):
         return Result(question, config.REFUSAL, True, "below_threshold", chunks, None, timings_ms=timings)
 
     start = time.perf_counter()
-    raw = ollama.chat(SYSTEM_PROMPT, build_user_message(question, chunks))
+    raw = generate(SYSTEM_PROMPT, build_user_message(question, chunks))
     timings["generate"] = (time.perf_counter() - start) * 1000
     text = raw.strip()
     if text == config.REFUSAL:
