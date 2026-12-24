@@ -6,7 +6,7 @@ Everything runs on one machine: PostgreSQL with pgvector and Ollama in Docker, a
 
 ## Status
 
-Step 0 (walking skeleton) of [the refinement](plans/rag-local/refining.md): keyword search only, answer model without grounding checks, harness with one question. Design documents live in [plans/rag-local/](plans/rag-local/).
+Steps 0 to 8 of [the refinement](plans/rag-local/refining.md): hybrid search (embeddings + keywords, RRF), minimum similarity, citation rule, LLM judge, a 33-case eval harness and a Streamlit interface. Step 9 (LlamaIndex comparison) is pending. Design documents live in [plans/rag-local/](plans/rag-local/).
 
 ## Knowledge base
 
@@ -20,12 +20,14 @@ Requirements: Docker with NVIDIA GPU access, [uv](https://docs.astral.sh/uv/).
 docker compose up -d
 docker compose exec ollama ollama pull llama3.2:3b
 docker compose exec ollama ollama pull nomic-embed-text
+docker compose exec ollama ollama pull qwen3:4b              # judge
 uv sync --python 3.13
 
 uv run python -m rag.ingest docs/Hoth.md                       # one file
 uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt  # v1 base
 uv run python -m rag.pipeline "Which real exoplanet did Space.com compare Hoth to?"
 uv run python -m evals.harness --label my-run [--compare evals/runs/<previous>.json]
+uv run streamlit run src/rag/app.py                            # interface on http://localhost:8501
 ```
 
 Postgres listens on `127.0.0.1:5433` and Ollama on `127.0.0.1:11434`. Override with `RAG_DATABASE_URL` and `RAG_OLLAMA_URL`.

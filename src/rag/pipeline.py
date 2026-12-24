@@ -33,7 +33,9 @@ def build_user_message(question: str, chunks: list[ScoredChunk]) -> str:
     return f"Excerpts:\n\n{excerpts}\n\nQuestion: {question}"
 
 
-def answer(question: str, conn=None) -> Result:
+def answer(question: str, conn=None, use_judge: bool | None = None) -> Result:
+    """use_judge=None follows config.USE_JUDGE (RAG_JUDGE)."""
+    use_judge = config.USE_JUDGE if use_judge is None else use_judge
     timings: dict[str, float] = {}
     own = conn is None
     conn = conn or store.connect()
@@ -64,7 +66,7 @@ def answer(question: str, conn=None) -> Result:
         return Result(question, text, True, "model", chunks, raw, timings_ms=timings)
     if not grounding.check_citations(text, len(chunks)):
         return Result(question, config.REFUSAL, True, "citation_rule", chunks, raw, timings_ms=timings)
-    if not config.USE_JUDGE:
+    if not use_judge:
         return Result(question, text, False, None, chunks, raw, timings_ms=timings)
 
     start = time.perf_counter()

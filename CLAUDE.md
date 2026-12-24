@@ -20,6 +20,7 @@ Study project: local RAG over Markdown. The goal is learning, so the core flow i
 - Ingest v1: `uv run python -m rag.ingest --list plans/rag-local/corpus-v1.txt` (100 docs, 3,150 chunks, takes over 10 minutes).
 - Search mode: default `hybrid` (RRF of both); set `RAG_SEARCH=dense` or `RAG_SEARCH=lexical` to compare, e.g. `RAG_SEARCH=dense uv run python -m evals.harness --label dense`. Minimum similarity: `RAG_MIN_SIMILARITY` (default 0.55). Judge: on by default (`qwen3:4b`); `RAG_JUDGE=0` turns it off.
 - Counterfactual docs (invented facts, see `docs-extra/counterfactual/README.md`): ingest them on top of v1 with `uv run python -m rag.ingest docs-extra/counterfactual/*.md` (the README is not a document; list the four files).
+- Interface: `uv run streamlit run src/rag/app.py` (http://localhost:8501); the judge toggle in the sidebar passes `use_judge` to `pipeline.answer()`. Page tests use Streamlit `AppTest` with a fake `pipeline.answer` (`tests/test_app.py`).
 - Closed-book baseline: `uv run python -m evals.harness --label closed-book --closed-book`.
 
 ## Working rules
