@@ -16,15 +16,17 @@ def embed(texts: list[str], kind: str) -> list[list[float]]:
     return response.json()["embeddings"]
 
 
-def chat(system: str, user: str, model: str = config.ANSWER_MODEL, json_mode: bool = False) -> str:
+def chat(system: str, user: str, model: str = config.ANSWER_MODEL, schema: dict | None = None, think: bool | None = None) -> str:
     body = {
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "stream": False,
         "options": {"temperature": 0},
     }
-    if json_mode:
-        body["format"] = "json"
+    if schema is not None:  # structured output; plain "json" made qwen3 loop until Ollama aborted
+        body["format"] = schema
+    if think is not None:  # reasoning models such as qwen3
+        body["think"] = think
     response = _client.post("/api/chat", json=body)
     response.raise_for_status()
     return response.json()["message"]["content"]

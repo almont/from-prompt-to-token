@@ -9,5 +9,7 @@ EMBED_DIM = 768
 ANSWER_MODEL = os.getenv("RAG_ANSWER_MODEL", "llama3.2:3b")
 SEARCH_MODE = os.environ.get("RAG_SEARCH", "hybrid")  # lexical | dense | hybrid
 MIN_SIMILARITY = float(os.environ.get("RAG_MIN_SIMILARITY", "0.55"))  # calibrated in step 4
+JUDGE_MODEL = os.environ.get("RAG_JUDGE_MODEL", "qwen3:4b")
+USE_JUDGE = os.environ.get("RAG_JUDGE", "1") == "1"
 TOP_K = int(os.getenv("RAG_TOP_K", "5"))
 REFUSAL = "I could not find this in the knowledge base."
