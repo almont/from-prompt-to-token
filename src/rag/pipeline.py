@@ -1,6 +1,6 @@
 """Orchestration: question -> search -> prompt -> answer, with a full trace.
 
-Step 0 (walking skeleton): keyword search only, no threshold, no grounding checks yet.
+Search is keyword-only or embedding-only (config.SEARCH_MODE); no threshold or grounding checks yet.
 """
 
 import time
@@ -39,7 +39,8 @@ def answer(question: str, conn=None) -> Result:
     conn = conn or store.connect()
     try:
         start = time.perf_counter()
-        chunks = store.search_lexical(conn, question)[: config.TOP_K]
+        search = store.search_dense if config.SEARCH_MODE == "dense" else store.search_lexical
+        chunks = search(conn, question)[: config.TOP_K]
         timings["search"] = (time.perf_counter() - start) * 1000
     finally:
         if own:
@@ -74,5 +75,5 @@ if __name__ == "__main__":
     result = answer(" ".join(sys.argv[1:]))
     print(result.answer)
     for i, c in enumerate(result.chunks, 1):
-        print(f"  [{i}] {c.file} | {c.heading_path} | rank={c.lexical_rank:.3f}")
+        print(f"  [{i}] {c.file} | {c.heading_path} | lexical={c.lexical_rank} dense={c.dense_sim}")
     print(f"  timings_ms: {result.timings_ms}")
