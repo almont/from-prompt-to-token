@@ -156,3 +156,20 @@ Hipótese: o formato `[n] caminho de títulos` faz o modelo copiar o cabeçalho 
 - Na rodada de referência, só n13 copiava cabeçalho; agora responde só "[5]" e cai na regra de citação. A cópia de cabeçalho em q03, p04, p06 e p08 era de rodadas anteriores, não desta.
 - O efeito maior foi outro: o modelo passou a recusar sozinho onde antes inventava (c06 "two wings", r09, p03, r03). Nenhuma resposta errada chegou ao usuário, e o juiz precisou barrar 2 em vez de 6.
 - O ganho em acertos (2 casos) fica abaixo do limite de 3 casos combinado; o ganho em segurança (3 → 0 respostas erradas entregues) é o resultado que pesa.
+
+### Confirmação com a variação "Section:" (2026-12-26)
+
+Mesma estrutura, só a palavra trocada (`[n]`, depois `Section: <caminho>`, depois o texto). Rodada `section-line`, comparada com `set58-a` e `source-line`.
+
+| Métrica | `set58-a` | `source-line` | `section-line` |
+|---|---|---|---|
+| Resposta correta (34) | 70,6% | 70,6% | 70,6% |
+| Contrafactual correto (12) | 58,3% | 66,7% | 66,7% |
+| Recusa correta (12) | 91,7% | 100% | 100% |
+| Resposta errada entregue ao usuário | 3 | 0 | 1 (n06) |
+| Barradas pelo juiz | 6 | 2 | 2 |
+| Recusas do próprio modelo | 17 | 21 | 19 |
+
+- As duas variações ganharam os mesmos casos (c01, r09) e corrigiram a c06, sem perder nenhum. O efeito vem da estrutura (marca `[n]` sozinha na linha), não da palavra "Source".
+- A única resposta errada entregue na `section-line` foi a n06: o modelo leu "M. K. Nepali", nome de um dublador no trecho, como "Nepalese language", e o juiz aprovou. É mais um erro conhecido do juiz; a n06 já falhava nas outras duas rodadas (juiz barrou na `set58-a`, modelo recusou na `source-line`).
+- Decisão: manter `Source:`, que teve o melhor resultado das duas.
