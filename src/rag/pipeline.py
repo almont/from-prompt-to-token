@@ -29,7 +29,15 @@ class Result:
 
 
 def build_user_message(question: str, chunks: list[ScoredChunk]) -> str:
+    """Excerpts as "[n] heading path" + text. The judge still reads this format."""
     excerpts = "\n\n".join(f"[{i}] {c.heading_path}\n{c.text}" for i, c in enumerate(chunks, 1))
+    return f"Excerpts:\n\n{excerpts}\n\nQuestion: {question}"
+
+
+def build_answer_message(question: str, chunks: list[ScoredChunk]) -> str:
+    """Excerpts for the answer model: the citation marker alone on its line, the heading path on a
+    "Source:" line, so the model is less tempted to copy "[n] heading path" as its answer."""
+    excerpts = "\n\n".join(f"[{i}]\nSource: {c.heading_path}\n{c.text}" for i, c in enumerate(chunks, 1))
     return f"Excerpts:\n\n{excerpts}\n\nQuestion: {question}"
 
 
@@ -70,7 +78,7 @@ def finish(question: str, chunks: list[ScoredChunk], timings: dict[str, float], 
         return Result(question, config.REFUSAL, True, "below_threshold", chunks, None, timings_ms=timings)
 
     start = time.perf_counter()
-    raw = generate(SYSTEM_PROMPT, build_user_message(question, chunks))
+    raw = generate(SYSTEM_PROMPT, build_answer_message(question, chunks))
     timings["generate"] = (time.perf_counter() - start) * 1000
     text = raw.strip()
     if text == config.REFUSAL:

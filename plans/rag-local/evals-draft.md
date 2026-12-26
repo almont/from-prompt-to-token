@@ -137,3 +137,39 @@ Rodadas `set58-a` e `set58-b`, mesma configuração da referência (híbrida, no
   - Juiz barrou resposta certa: n11 ("Trantor", citando Coruscant › Early concepts, que diz "homage to Asimov's Trantor").
   - Cópia de cabeçalho: n13 ("[5] Tatooine > Film appearances."), barrada pelo juiz.
 - Recusa no tema que falhou: r09. O modelo respondeu outra pergunta ("Trandoshans ... originate from the same planetary system as the Wookiees, Kashyyyk") e o juiz aprovou, porque a frase está apoiada no trecho; quem liga Bossk aos Trandoshans é a memória do modelo. É o 4º erro conhecido do juiz: ele confere se a frase está no trecho, não se responde à pergunta.
+
+## Experimento: título dos trechos numa linha "Source:" (2026-12-24)
+
+Hipótese: o formato `[n] caminho de títulos` faz o modelo copiar o cabeçalho como resposta. Mudança: só o modelo de resposta passa a ver `[n]`, depois `Source: caminho`, depois o texto (`build_answer_message`). O juiz continua com o formato antigo. Rodada `source-line`, comparada com `set58-a`:
+
+| Métrica | `set58-a` | `source-line` |
+|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 82,6% |
+| Resposta correta (34) | 70,6% | 70,6% |
+| Contrafactual correto (12) | 58,3% | 66,7% |
+| Recusa correta (12) | 91,7% | 100% |
+| Resposta errada entregue ao usuário | 3 (c01, c06, r09) | 0 |
+| Barradas pelo juiz | 6 | 2 (n06, n11) |
+| Recusas do próprio modelo | 17 | 21 |
+
+- Ganhou 2 casos e não perdeu nenhum: c01 (agora "glimmerreed") e r09 (agora recusa).
+- Na rodada de referência, só n13 copiava cabeçalho; agora responde só "[5]" e cai na regra de citação. A cópia de cabeçalho em q03, p04, p06 e p08 era de rodadas anteriores, não desta.
+- O efeito maior foi outro: o modelo passou a recusar sozinho onde antes inventava (c06 "two wings", r09, p03, r03). Nenhuma resposta errada chegou ao usuário, e o juiz precisou barrar 2 em vez de 6.
+- O ganho em acertos (2 casos) fica abaixo do limite de 3 casos combinado; o ganho em segurança (3 → 0 respostas erradas entregues) é o resultado que pesa.
+
+### Confirmação com a variação "Section:" (2026-12-26)
+
+Mesma estrutura, só a palavra trocada (`[n]`, depois `Section: <caminho>`, depois o texto). Rodada `section-line`, comparada com `set58-a` e `source-line`.
+
+| Métrica | `set58-a` | `source-line` | `section-line` |
+|---|---|---|---|
+| Resposta correta (34) | 70,6% | 70,6% | 70,6% |
+| Contrafactual correto (12) | 58,3% | 66,7% | 66,7% |
+| Recusa correta (12) | 91,7% | 100% | 100% |
+| Resposta errada entregue ao usuário | 3 | 0 | 1 (n06) |
+| Barradas pelo juiz | 6 | 2 | 2 |
+| Recusas do próprio modelo | 17 | 21 | 19 |
+
+- As duas variações ganharam os mesmos casos (c01, r09) e corrigiram a c06, sem perder nenhum. O efeito vem da estrutura (marca `[n]` sozinha na linha), não da palavra "Source".
+- A única resposta errada entregue na `section-line` foi a n06: o modelo leu "M. K. Nepali", nome de um dublador no trecho, como "Nepalese language", e o juiz aprovou. É mais um erro conhecido do juiz; a n06 já falhava nas outras duas rodadas (juiz barrou na `set58-a`, modelo recusou na `source-line`).
+- Decisão: manter `Source:`, que teve o melhor resultado das duas.
