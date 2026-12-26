@@ -173,3 +173,22 @@ Mesma estrutura, só a palavra trocada (`[n]`, depois `Section: <caminho>`, depo
 - As duas variações ganharam os mesmos casos (c01, r09) e corrigiram a c06, sem perder nenhum. O efeito vem da estrutura (marca `[n]` sozinha na linha), não da palavra "Source".
 - A única resposta errada entregue na `section-line` foi a n06: o modelo leu "M. K. Nepali", nome de um dublador no trecho, como "Nepalese language", e o juiz aprovou. É mais um erro conhecido do juiz; a n06 já falhava nas outras duas rodadas (juiz barrou na `set58-a`, modelo recusou na `source-line`).
 - Decisão: manter `Source:`, que teve o melhor resultado das duas.
+
+## Tentativa descartada: juiz checa se a resposta responde à pergunta (2026-12-26)
+
+Ideia: além do apoio nos trechos, o juiz (`qwen3:4b`, sem raciocínio) diz se a resposta trata do que foi perguntado, para pegar respostas como a da r09 (fala de outro assunto, com frase apoiada).
+
+- Primeira versão, as duas checagens num pedido só: nos testes com o modelo real, o juiz passou a aprovar uma resposta parcialmente inventada que antes barrava. Descartada antes da rodada.
+- Segunda versão, uma chamada separada só com pergunta e resposta, depois da checagem de apoio. Rodada `judge-on-question` contra `source-line`:
+
+| Métrica | `source-line` | `judge-on-question` |
+|---|---|---|
+| Resposta correta (34) | 70,6% | 67,6% |
+| Contrafactual correto (12) | 66,7% | 58,3% |
+| Recusa correta (12) | 100% | 100% |
+| Resposta errada entregue ao usuário | 0 | 0 |
+| Barradas pelo juiz | 2 | 4 |
+| Tempo mediano do juiz | ~15 s | ~25 s |
+
+- A checagem barrou só p09 ("Dante's View, em Death Valley") e c07 ("tibanna frost" no núcleo do detonador): as duas respostas certas e diretas. Não pegou nenhuma errada; a r09 já é recusada pelo próprio modelo desde o formato `Source:`.
+- Conclusão: o `qwen3:4b` sem raciocínio não julga bem se a resposta trata da pergunta. Código revertido; fica a `source-line` como referência.
