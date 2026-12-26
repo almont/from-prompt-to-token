@@ -110,3 +110,30 @@ Hipótese: os colchetes que a limpeza deixa nos links (`[Star Wars]`, 24.305 nos
 ### Ruído da geração
 
 Com a mesma busca e temperatura 0, uma mudança pequena no texto dos trechos mudou 4 casos, 2 para cada lado. Com 18 perguntas respondíveis, cada caso vale 5,6 pontos: diferenças de até ~2 casos (~11 pontos) estão dentro do ruído do `llama3.2:3b` neste conjunto. Isso vale também para o passo 9: a diferença entre o fluxo à mão e o LlamaIndex (72,2% contra 61,1%) está dentro do ruído, e a cópia de cabeçalhos apareceu aqui sem a linha `## Seção` do LlamaIndex. A conclusão correta do passo 9 é "empate dentro do ruído", não "o LlamaIndex acerta menos".
+
+## Conjunto ampliado para 58 casos (2026-12-23)
+
+Motivo: com 18 perguntas respondíveis, nenhum experimento conseguia mostrar efeito acima de ~2 casos. Entraram 25 casos revisados pelo usuário, todos reformulados sem o nome do personagem, nave ou lugar:
+
+- 16 respondíveis (`n01`–`n16`), cada um em um artigo que as perguntas antigas não usavam (Millennium Falcon, Chewbacca, BB-8, Grogu, Ewok, TIE fighter, A-wing, Star Destroyer, Coruscant, Endor, Tatooine, Jabba, Darth Maul, Wookiee).
+- 4 contrafactuais (`c09`–`c12`), com os fatos inventados que ainda não tinham pergunta.
+- 5 recusas no tema (`r06`–`r10`): a pergunta é sobre Star Wars, mas a resposta não está nos 100 artigos (conferido por busca de texto: Malakili, Khetanna, Kowakian e Firmus não aparecem; nenhum trecho liga Bossk a um planeta). As recusas antigas eram quase todas fora do tema.
+
+Totais: 34 respondíveis, 12 contrafactuais, 12 recusas. Cada respondível vale 2,9 pontos.
+
+Rodadas `set58-a` e `set58-b`, mesma configuração da referência (híbrida, nota 0,55, juiz ligado):
+
+| Métrica | `set58-a` | `set58-b` | 33 antigos | 25 novos |
+|---|---|---|---|---|
+| Trecho certo no top 5 | 82,6% (38/46) | igual | 22/26 | 16/20 |
+| Resposta correta | 70,6% (24/34) | igual | 13/18 | 11/16 |
+| Contrafactual correto | 58,3% (7/12) | igual | 5/8 | 2/4 |
+| Recusa correta | 91,7% (11/12) | igual | 7/7 | 4/5 |
+
+- **As duas rodadas deram o mesmo resultado nos 58 casos**, e os 33 antigos deram o mesmo da `counterfactual-33`. Com temperatura 0 e a mesma entrada, o fluxo é determinístico na prática: repetir a rodada não mede ruído. O "ruído" visto antes é sensibilidade à entrada (uma mudança pequena no texto dos trechos muda a resposta), não aleatoriedade entre rodadas.
+- Falhas novas por causa:
+  - Busca não achou o trecho: n04 (BB-8), n15 (Darth Maul), c09 (Mynock › Habitat), c12 (Thermal detonator › Manufacture). O modelo recusou.
+  - Juiz barrou resposta inventada: n06 ("Nepalese" em vez de Kalmyk, com o trecho certo em [2]).
+  - Juiz barrou resposta certa: n11 ("Trantor", citando Coruscant › Early concepts, que diz "homage to Asimov's Trantor").
+  - Cópia de cabeçalho: n13 ("[5] Tatooine > Film appearances."), barrada pelo juiz.
+- Recusa no tema que falhou: r09. O modelo respondeu outra pergunta ("Trandoshans ... originate from the same planetary system as the Wookiees, Kashyyyk") e o juiz aprovou, porque a frase está apoiada no trecho; quem liga Bossk aos Trandoshans é a memória do modelo. É o 4º erro conhecido do juiz: ele confere se a frase está no trecho, não se responde à pergunta.
