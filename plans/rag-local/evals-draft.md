@@ -192,3 +192,43 @@ Ideia: além do apoio nos trechos, o juiz (`qwen3:4b`, sem raciocínio) diz se a
 
 - A checagem barrou só p09 ("Dante's View, em Death Valley") e c07 ("tibanna frost" no núcleo do detonador): as duas respostas certas e diretas. Não pegou nenhuma errada; a r09 já é recusada pelo próprio modelo desde o formato `Source:`.
 - Conclusão: o `qwen3:4b` sem raciocínio não julga bem se a resposta trata da pergunta. Código revertido; fica a `source-line` como referência.
+
+## Investigação das falhas de busca e tentativa descartada: frase do artigo no embedding (2026-12-27)
+
+Os 4 casos em que o trecho certo não chega ao top 5 na `source-line`:
+
+| Caso | Posição do trecho certo (híbrida) | Causa |
+|---|---|---|
+| c09 | fora do top 20 | A introdução "Mynock" fica em 1º; a seção "Habitat" diz só "The species is native to… Corvax", sem a descrição usada na pergunta |
+| c12 | fora do top 20 | Mesmo padrão: introdução "Thermal detonator" em 4º, seção "Manufacture" sem "handheld" nem Leia |
+| n04 | 10º | 5º na busca semântica, ausente na busca por palavras; a fusão RRF o empurra para baixo |
+| n15 | 8º | 3º por palavras, 21º na semântica; trecho longo (4 parágrafos) dilui o significado |
+
+O título e o caminho das seções já entram no embedding e no índice de palavras.
+
+Tentativa: colocar a primeira frase em prosa da introdução do artigo no texto que vai para o embedding de cada trecho (o texto guardado não muda). Um teste só nos 4 trechos-alvo mostrou c09 e c12 subindo acima do corte do top 5 na busca semântica. Rodada `article-context` (base reingerida) contra `source-line`:
+
+| Métrica | `source-line` | `article-context` |
+|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 80,4% |
+| Resposta correta (34) | 70,6% | 55,9% |
+| Contrafactual correto (12) | 66,7% | 66,7% |
+| Recusa correta (12) | 100% | 100% |
+| Resposta errada entregue ao usuário | 0 | 3 (q05, p01, n05) |
+| Recusas do próprio modelo | 21 | 24 |
+
+- Nenhum dos 4 casos-alvo passou. Na c09, a seção "Biology" do Mynock entrou no top 5 e a "Habitat" ficou de fora.
+- Perdeu 6 respostas certas (q05, p02, p04, p06, n05, n14) e ganhou 1 (q07). As 3 respostas erradas entregues passaram pelo juiz (q05: "David Ankrum" como tio de Ewan McGregor).
+- Hipótese, não verificada: a mesma frase em todos os trechos de um artigo deixa esses trechos parecidos entre si; a busca acha o artigo, mas perde a seção. O teste isolado nos 4 trechos-alvo não mostrou esse efeito nos outros 3.158.
+- Código revertido e base reingerida com o código da `main`.
+
+### Achado na restauração: reingerir a base muda a busca (2026-12-27)
+
+Depois de reingerir com o código da `main`, o top 5 voltou a 82,6% (38/46), mas a lista de 5 trechos ficou diferente da `source-line` em 12 das 58 perguntas (q04, q07, q10, p06, p09, c02, n03, n07, n13, c09, r06, r09), em conjunto ou só na ordem.
+
+- 56 das 58 perguntas têm empates de `ts_rank` entre os primeiros 21 resultados da busca por palavras. `search_lexical` ordena só pela nota, então o Postgres devolve os empatados em qualquer ordem. A ordem muda com a reingestão e também com o `LIMIT` pedido.
+- Alguns embeddings também mudaram cerca de 0,0001 em similaridade ao reingerir; causa não investigada.
+- O índice HNSW não é a causa: a busca do fluxo e a exata devolveram os mesmos 20 trechos nas 58 perguntas. O plano visto é leitura sequencial da tabela, ou seja, já é busca exata.
+- Os testes isolados desta seção usaram `LIMIT 100`, e o fluxo usa 20. Isso pode explicar por que a c09 apareceu em 5º no teste e não na rodada; as posições híbridas da tabela acima são aproximadas.
+
+Consequência: a comparação `article-context` contra `source-line` mistura a mudança testada com a troca de ordem causada pela reingestão. O descarte continua (nenhum caso-alvo passou), mas a queda de 70,6% para 55,9% não pode ser atribuída só à frase do artigo. O mesmo cuidado vale para outras comparações entre rodadas com reingestão no meio.
