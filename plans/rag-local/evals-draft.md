@@ -227,7 +227,7 @@ Tentativa: colocar a primeira frase em prosa da introdução do artigo no texto 
 Depois de reingerir com o código da `main`, o top 5 voltou a 82,6% (38/46), mas a lista de 5 trechos ficou diferente da `source-line` em 12 das 58 perguntas (q04, q07, q10, p06, p09, c02, n03, n07, n13, c09, r06, r09), em conjunto ou só na ordem.
 
 - 56 das 58 perguntas têm empates de `ts_rank` entre os primeiros 21 resultados da busca por palavras. `search_lexical` ordena só pela nota, então o Postgres devolve os empatados em qualquer ordem. A ordem muda com a reingestão e também com o `LIMIT` pedido.
-- Alguns embeddings também mudaram cerca de 0,0001 em similaridade ao reingerir; causa não investigada.
+- A similaridade semântica varia até 0,001 entre rodadas por causa do embedding da pergunta, não dos trechos nem da reingestão. O `nomic-embed-text` dá vetores repetíveis no mesmo dispositivo, mas diferentes na CPU e na GPU (0 de 58 perguntas iguais entre os dois), e o Ollama escolhe onde carregá-lo. O efeito foi pequeno: `set58-a`, `source-line`, `section-line` e `judge-on-question` têm variações em 1 a 7 perguntas e as mesmas listas de trechos nas 58.
 - O índice HNSW não é a causa: a busca do fluxo e a exata devolveram os mesmos 20 trechos nas 58 perguntas. O plano visto é leitura sequencial da tabela, ou seja, já é busca exata.
 - Os testes isolados desta seção usaram `LIMIT 100`, e o fluxo usa 20. Isso pode explicar por que a c09 apareceu em 5º no teste e não na rodada; as posições híbridas da tabela acima são aproximadas.
 
