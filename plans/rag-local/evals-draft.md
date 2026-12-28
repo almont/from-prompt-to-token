@@ -232,3 +232,13 @@ Depois de reingerir com o código da `main`, o top 5 voltou a 82,6% (38/46), mas
 - Os testes isolados desta seção usaram `LIMIT 100`, e o fluxo usa 20. Isso pode explicar por que a c09 apareceu em 5º no teste e não na rodada; as posições híbridas da tabela acima são aproximadas.
 
 Consequência: a comparação `article-context` contra `source-line` mistura a mudança testada com a troca de ordem causada pela reingestão. O descarte continua (nenhum caso-alvo passou), mas a queda de 70,6% para 55,9% não pode ser atribuída só à frase do artigo. O mesmo cuidado vale para outras comparações entre rodadas com reingestão no meio.
+
+## Desempate na busca e nova referência (2026-12-27)
+
+`search_lexical` e `search_dense` agora desempatam por arquivo e posição do trecho no documento. A busca semântica também tem empates: `Anakin_Skywalker.md` e `Darth_Vader.md` têm 40 trechos idênticos.
+
+- Estabilidade: depois de reingerir 7 artigos (165 trechos) sem mudar o código, nenhuma das 58 perguntas mudou de lista, nas duas buscas e no top 5 (com o embedding da pergunta fixo).
+- Rodada `tie-break` contra `source-line`: 10 listas de trechos mudaram (q07, q10, p04, p06, p09, c02, c04, n03, c09, r06), mas nota e motivo de recusa são iguais nas 58 perguntas: busca 82,6%, respostas 70,6%, contrafactuais 66,7%, recusas 100%, 0 respostas erradas entregues.
+- `tie-break` passa a ser a rodada de referência.
+- Revisão da `article-context`: a troca de ordem dos empates, medida aqui, não mudou nenhuma nota. Então é provável que a queda de 70,6% para 55,9% venha mesmo da frase do artigo, e não da reingestão.
+- Trechos repetidos ocupam duas das 5 vagas em q10, p06 e n07 (candidato a experimento).
