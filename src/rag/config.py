@@ -8,6 +8,8 @@ EMBED_MODEL = os.getenv("RAG_EMBED_MODEL", "nomic-embed-text")
 EMBED_DIM = 768
 ANSWER_MODEL = os.getenv("RAG_ANSWER_MODEL", "llama3.2:3b")
 SEARCH_MODE = os.environ.get("RAG_SEARCH", "hybrid")  # lexical | dense | hybrid
+REWRITE = os.environ.get("RAG_REWRITE", "0") == "1"  # hybrid search only
+REWRITE_MODEL = os.environ.get("RAG_REWRITE_MODEL", "llama3.2:3b")
 MIN_SIMILARITY = float(os.environ.get("RAG_MIN_SIMILARITY", "0.55"))  # calibrated in step 4
 JUDGE_MODEL = os.environ.get("RAG_JUDGE_MODEL", "qwen3:4b")
 USE_JUDGE = os.environ.get("RAG_JUDGE", "1") == "1"

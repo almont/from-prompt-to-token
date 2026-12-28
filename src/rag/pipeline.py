@@ -4,9 +4,9 @@ Search is keyword, embedding or hybrid RRF (config.SEARCH_MODE); minimum similar
 """
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
-from rag import config, grounding, ollama, search, store
+from rag import config, grounding, ollama, rewrite, search, store
 from rag.store import ScoredChunk
 
 SYSTEM_PROMPT = f"""You answer questions using only the numbered excerpts provided.
@@ -26,6 +26,7 @@ class Result:
     raw_answer: str | None
     judge: dict | None = None
     timings_ms: dict[str, float] = field(default_factory=dict)
+    rewritten: str | None = None
 
 
 def build_user_message(question: str, chunks: list[ScoredChunk]) -> str:
@@ -45,12 +46,22 @@ def answer(question: str, conn=None, use_judge: bool | None = None) -> Result:
     """use_judge=None follows config.USE_JUDGE (RAG_JUDGE)."""
     use_judge = config.USE_JUDGE if use_judge is None else use_judge
     timings: dict[str, float] = {}
+    rewritten = None
+    if config.REWRITE and config.SEARCH_MODE == "hybrid":
+        start = time.perf_counter()
+        rewritten = rewrite.rewrite_question(question)
+        timings["rewrite"] = (time.perf_counter() - start) * 1000
     own = conn is None
     conn = conn or store.connect()
     try:
         start = time.perf_counter()
         if config.SEARCH_MODE == "hybrid":
-            found = search.rrf(store.search_dense(conn, question), store.search_lexical(conn, question))
+            rankings = [store.search_dense(conn, question), store.search_lexical(conn, question)]
+            if rewritten:
+                # Without its similarity: the threshold must judge the user's question, not the rewritten one.
+                rankings.append([replace(c, dense_sim=None) for c in store.search_dense(conn, rewritten)])
+                rankings.append(store.search_lexical(conn, rewritten))
+            found = search.rrf(*rankings)
         elif config.SEARCH_MODE == "dense":
             found = store.search_dense(conn, question)
         else:
@@ -61,7 +72,9 @@ def answer(question: str, conn=None, use_judge: bool | None = None) -> Result:
         if own:
             conn.close()
 
-    return finish(question, chunks, timings, use_judge)
+    result = finish(question, chunks, timings, use_judge)
+    result.rewritten = rewritten
+    return result
 
 
 def finish(question: str, chunks: list[ScoredChunk], timings: dict[str, float], use_judge: bool,
