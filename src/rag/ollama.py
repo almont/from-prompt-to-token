@@ -21,6 +21,7 @@ def chat(system: str, user: str, model: str = config.ANSWER_MODEL, schema: dict 
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "stream": False,
+        "shift": False,  # context full: stop, instead of dropping the oldest half (the excerpts)
         "options": {"temperature": 0},
     }
     if schema is not None:  # structured output; plain "json" made qwen3 loop until Ollama aborted
