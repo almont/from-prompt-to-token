@@ -242,3 +242,20 @@ Consequência: a comparação `article-context` contra `source-line` mistura a m
 - `tie-break` passa a ser a rodada de referência.
 - Revisão da `article-context`: a troca de ordem dos empates, medida aqui, não mudou nenhuma nota. Então é provável que a queda de 70,6% para 55,9% venha mesmo da frase do artigo, e não da reingestão.
 - Trechos repetidos ocupam duas das 5 vagas em q10, p06 e n07 (candidato a experimento).
+
+## Trechos repetidos fora do top 5: descartado (2026-12-28)
+
+A base tem 44 textos repetidos: 40 pares entre `Anakin_Skywalker.md` e `Darth_Vader.md` e 4 textos presentes em 4 a 6 artigos (árvore genealógica e o parágrafo padrão de "Legends"). Tentativa: depois da fusão, manter só a cópia mais bem colocada de cada texto e então cortar no top 5. Rodada `drop-repeated` contra `tie-break`:
+
+| Métrica | `tie-break` | `drop-repeated` |
+|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 82,6% |
+| Resposta correta (34) | 70,6% | 67,6% |
+| Contrafactual correto (12) | 66,7% | 66,7% |
+| Recusa correta (12) | 100% | 100% |
+| Resposta errada entregue ao usuário | 0 | 0 |
+
+- Só 3 listas mudaram (q10, p06, n07), e as três já estavam certas na referência: não havia nota para ganhar.
+- A n07 virou recusa do modelo. O trecho certo (`Ewok.md`, "Wicket") continuou no top 5; a vaga da cópia foi para um trecho sobre a escolha do elenco do Episódio I. Repetida 4 vezes com cada lista, a antiga sempre acerta e a nova sempre recusa.
+- A n08 mudou uma palavra da resposta com o mesmo prompt, sem mudar a nota. Causa desconhecida; as rodadas não são totalmente determinísticas.
+- Critério combinado: nenhuma nota pior que a da `tie-break`. Não passou, então o código foi revertido. Um caso não prova que tirar repetidos é ruim em geral.
