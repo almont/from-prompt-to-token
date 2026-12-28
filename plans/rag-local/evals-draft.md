@@ -259,3 +259,23 @@ A base tem 44 textos repetidos: 40 pares entre `Anakin_Skywalker.md` e `Darth_Va
 - A n07 virou recusa do modelo. O trecho certo (`Ewok.md`, "Wicket") continuou no top 5; a vaga da cópia foi para um trecho sobre a escolha do elenco do Episódio I. Repetida 4 vezes com cada lista, a antiga sempre acerta e a nova sempre recusa.
 - A n08 mudou uma palavra da resposta com o mesmo prompt, sem mudar a nota. Causa desconhecida; as rodadas não são totalmente determinísticas.
 - Critério combinado: nenhuma nota pior que a da `tie-break`. Não passou, então o código foi revertido. Um caso não prova que tirar repetidos é ruim em geral.
+
+## `qwen3:4b` como modelo de resposta: não adotado (2026-12-28)
+
+Rodada `answer-qwen3` contra `tie-break`. Só o modelo de resposta mudou (`RAG_ANSWER_MODEL=qwen3:4b`, com o raciocínio ligado); as listas de trechos são iguais nas 58 perguntas.
+
+| Métrica | `llama3.2:3b` | `qwen3:4b` |
+|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 82,6% |
+| Resposta correta (34) | 70,6% | 73,5% |
+| Contrafactual correto (12) | 66,7% | 66,7% |
+| Recusa correta (12) | 100% | 100% |
+| Resposta errada entregue ao usuário | 0 | 0 |
+| Tempo mediano para gerar | 10 s | 40 s |
+| Tempo total | 18 min | 54 min |
+
+- Ganhou q07, p07, n06 e n13. Perdeu q01, n02 e n08, as três com a informação certa e bloqueadas pela regra de citação: na q01 e na n08 o modelo acrescentou a frase de recusa a uma resposta certa; na n02 deixou frases sem citação.
+- 8 das 13 falhas são de busca (trecho certo fora do top 5); trocar o modelo não resolve essas.
+- O juiz é o mesmo modelo. Ele bloqueou só a n11, que estava certa. Nenhuma resposta errada chegou a ele, então a rodada não mostra se ele aprovaria os próprios erros.
+- Limite de contexto: numa primeira tentativa, interrompida, o raciocínio da p01 encheu os 4.096 tokens e o Ollama descartou a metade mais antiga, com os trechos. Agora `ollama.chat` manda `shift: false`: a geração para, a resposta vazia não passa na regra de citação e vira recusa (aconteceu na n04).
+- Decisão: manter o `llama3.2:3b`. Um acerto a mais está dentro da sensibilidade medida (1 a 2 casos) e a espera é 4 vezes maior.

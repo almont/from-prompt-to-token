@@ -44,3 +44,10 @@ def test_verdict_parsed_from_judge_json():
 def test_unreadable_verdict_counts_as_unsupported(raw):
     verdict = parse_verdict(raw)
     assert verdict["supported"] is False and "error" in verdict
+
+
+def test_empty_answer_fails_the_citation_rule():
+    """A reasoning model that fills the context before answering returns empty text."""
+    from rag.grounding import check_citations
+
+    assert not check_citations("", 5)
