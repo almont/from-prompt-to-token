@@ -86,7 +86,10 @@ def replace_document(conn, file, title, source_url, content_hash, chunks, embedd
 
 
 def search_lexical(conn: psycopg.Connection, question: str, limit: int = 20) -> list[ScoredChunk]:
-    """Keyword search: any question term may match (OR), ranked by ts_rank."""
+    """Keyword search: any question term may match (OR), ranked by ts_rank.
+
+    ts_rank ties are common; file and position break them, so re-ingesting does not reorder results.
+    """
     rows = conn.execute(
         """
         WITH q AS (
@@ -96,7 +99,7 @@ def search_lexical(conn: psycopg.Connection, question: str, limit: int = 20) -> 
         SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, ts_rank(c.tsv, q.query)
         FROM chunks c JOIN documents d ON d.id = c.document_id, q
         WHERE c.tsv @@ q.query
-        ORDER BY 7 DESC
+        ORDER BY 7 DESC, d.file, c.ord
         LIMIT %s
         """,
         (question, limit),
@@ -105,7 +108,10 @@ def search_lexical(conn: psycopg.Connection, question: str, limit: int = 20) -> 
 
 
 def search_dense(conn: psycopg.Connection, question: str, limit: int = 20) -> list[ScoredChunk]:
-    """Semantic search: nearest chunks by cosine distance on the HNSW index."""
+    """Semantic search: nearest chunks by cosine distance.
+
+    Same tie-breaker as search_lexical, for articles that repeat the same text.
+    """
     from rag import ollama
 
     vector = Vector(ollama.embed([question], "query")[0])
@@ -113,7 +119,7 @@ def search_dense(conn: psycopg.Connection, question: str, limit: int = 20) -> li
         """
         SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, 1 - (c.embedding <=> %s) AS sim
         FROM chunks c JOIN documents d ON d.id = c.document_id
-        ORDER BY c.embedding <=> %s
+        ORDER BY c.embedding <=> %s, d.file, c.ord
         LIMIT %s
         """,
         (vector, vector, limit),
