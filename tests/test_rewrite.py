@@ -56,3 +56,16 @@ def test_rewriting_keeps_its_own_model_when_the_answer_model_changes(monkeypatch
     monkeypatch.setattr(rewrite.ollama, "chat", lambda system, user, model: used.append(model) or " new ")
 
     assert rewrite.rewrite_question("q") == "new" and used == [config.REWRITE_MODEL]
+
+
+def test_precise_mode_rewrites_and_answers_with_the_larger_model(flow, monkeypatch):
+    models = []
+    monkeypatch.setattr(pipeline.config, "REWRITE", False)
+    monkeypatch.setattr(pipeline.ollama, "chat",
+                        lambda system, user, model=None: models.append(model) or pipeline.config.REFUSAL)
+
+    precise = pipeline.answer("original", conn=object(), precise=True)
+    fast = pipeline.answer("original", conn=object())
+
+    assert precise.rewritten == "rewritten" and fast.rewritten is None
+    assert models == [pipeline.config.PRECISE_MODEL, None]

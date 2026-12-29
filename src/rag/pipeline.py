@@ -42,12 +42,16 @@ def build_answer_message(question: str, chunks: list[ScoredChunk]) -> str:
     return f"Excerpts:\n\n{excerpts}\n\nQuestion: {question}"
 
 
-def answer(question: str, conn=None, use_judge: bool | None = None) -> Result:
-    """use_judge=None follows config.USE_JUDGE (RAG_JUDGE)."""
+def answer(question: str, conn=None, use_judge: bool | None = None, precise: bool = False) -> Result:
+    """use_judge=None follows config.USE_JUDGE (RAG_JUDGE).
+
+    precise=True rewrites the question for search and answers with config.PRECISE_MODEL: more right
+    answers, about four times slower. precise=False follows config.REWRITE and config.ANSWER_MODEL.
+    """
     use_judge = config.USE_JUDGE if use_judge is None else use_judge
     timings: dict[str, float] = {}
     rewritten = None
-    if config.REWRITE and config.SEARCH_MODE == "hybrid":
+    if (precise or config.REWRITE) and config.SEARCH_MODE == "hybrid":
         start = time.perf_counter()
         rewritten = rewrite.rewrite_question(question)
         timings["rewrite"] = (time.perf_counter() - start) * 1000
@@ -72,7 +76,11 @@ def answer(question: str, conn=None, use_judge: bool | None = None) -> Result:
         if own:
             conn.close()
 
-    result = finish(question, chunks, timings, use_judge)
+    generate = None
+    if precise:
+        def generate(system, user):
+            return ollama.chat(system, user, model=config.PRECISE_MODEL)
+    result = finish(question, chunks, timings, use_judge, generate)
     result.rewritten = rewritten
     return result
 

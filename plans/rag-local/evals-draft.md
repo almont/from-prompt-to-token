@@ -343,3 +343,20 @@ Regra reaplicada às respostas salvas, sem gerar respostas novas; o juiz só ava
 - q02 da `rewrite` ("Por que a torre foi removida?"): a frase que respondia não tinha citação e foi retirada. Sobrou uma frase verdadeira sobre a inspiração da nave, que não responde à pergunta, e o juiz aprovou.
 - O juiz não é totalmente repetível: para esse mesmo texto, respondeu "não apoiada" uma vez e "apoiada" nas 9 seguintes.
 - Rodadas com formatos antigos: 5 respostas que começavam com um título copiado passam a ser bloqueadas (q05, p05, p08, p03, p09), entre elas 2 que contavam como certas.
+
+## Modos rápido e preciso (2026-12-28)
+
+A interface e o harness (`--precise`) oferecem dois modos. Rápido é a configuração padrão; preciso usa a reescrita da pergunta e o `qwen3:4b`. Rodada `precise-mode`, com a regra das frases citadas:
+
+| Métrica | Rápido (`tie-break`) | Preciso (`precise-mode`) |
+|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 87,0% |
+| Resposta correta (34) | 70,6% | 88,2% |
+| Contrafactual correto (12) | 66,7% | 66,7% |
+| Recusa correta (12) | 100% | 91,7% |
+| Resposta errada entregue ao usuário | 0 | 1 (q09) |
+| Tempo total | 18 min | 62 min |
+
+- As respostas brutas são iguais às da `combo-qwen3` nas 58 perguntas; n01, n04 e n10 passaram por causa da regra nova, como previsto.
+- Falhas restantes no modo preciso: p01, p05, c06, c08, c09 e c12 são de busca; q01 e n11 têm a informação certa, mas também a frase de recusa; q09 responde o planeta natal em vez do local de nascimento.
+- O modo rápido não foi rodado de novo com a regra nova: reaplicada às respostas salvas da `tie-break`, ela não muda nenhum caso.

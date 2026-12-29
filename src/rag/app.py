@@ -13,7 +13,7 @@ REASONS = {
     "no_results": "A busca não encontrou nenhum trecho.",
     "below_threshold": f"Nenhum trecho chegou à similaridade mínima ({config.MIN_SIMILARITY}). A pergunta parece fora da base.",
     "model": "O modelo disse que os trechos não respondem à pergunta.",
-    "citation_rule": "A resposta tinha uma frase sem citação válida, então foi bloqueada.",
+    "citation_rule": "Nenhuma frase com citação válida, ou o modelo disse na própria resposta que não encontrou.",
     "judge": "O juiz encontrou afirmações sem apoio nos trechos, então a resposta foi bloqueada.",
 }
 
@@ -37,10 +37,13 @@ st.set_page_config(page_title="RAG local", layout="wide")
 st.title("Pergunte à base Star Wars")
 
 with st.sidebar:
+    precise = st.radio("Modo", ["Rápido", "Preciso"],
+                       help=f"Preciso: reescreve a pergunta para a busca e responde com {config.PRECISE_MODEL}. "
+                            "Acerta mais, mas leva cerca de 1 minuto por pergunta.") == "Preciso"
     use_judge = st.toggle("Juiz LLM", value=config.USE_JUDGE,
                           help=f"{config.JUDGE_MODEL} confere se os trechos apoiam a resposta. Dobra o tempo por pergunta.")
     st.caption(f"Busca: {config.SEARCH_MODE} · top {config.TOP_K} · similaridade mínima {config.MIN_SIMILARITY}")
-    st.caption(f"Resposta: {config.ANSWER_MODEL} · embedding: {config.EMBED_MODEL}")
+    st.caption(f"Resposta: {config.PRECISE_MODEL if precise else config.ANSWER_MODEL} · embedding: {config.EMBED_MODEL}")
 
 with st.form("ask"):
     question = st.text_input("Pergunta (em inglês, como a base)")
@@ -48,7 +51,7 @@ with st.form("ask"):
 
 if asked and question.strip():
     with st.spinner("Buscando e gerando..."):
-        result = pipeline.answer(question.strip(), use_judge=use_judge)
+        result = pipeline.answer(question.strip(), use_judge=use_judge, precise=precise)
 
     if result.refused:
         st.warning(result.answer)
@@ -58,6 +61,10 @@ if asked and question.strip():
                 st.text(result.raw_answer)
     else:
         st.success(result.answer)
+        if result.raw_answer and result.answer != result.raw_answer.strip():
+            st.caption("Frases sem citação foram retiradas da resposta.")
+            with st.expander("Resposta completa do modelo"):
+                st.text(result.raw_answer)
 
     if result.judge:
         if result.judge["supported"]:
@@ -68,7 +75,7 @@ if asked and question.strip():
     elif not result.refused:
         st.caption("Juiz desligado: a resposta só passou pela regra de citação.")
 
-    cited = cited_numbers(result.raw_answer)
+    cited = cited_numbers(result.raw_answer if result.refused else result.answer)
     if result.chunks:
         sent = result.refusal_reason not in ("no_results", "below_threshold")
         st.subheader("Trechos enviados ao modelo" if sent else "Trechos encontrados (não enviados ao modelo)")
