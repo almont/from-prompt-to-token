@@ -82,9 +82,13 @@ def main() -> None:
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--impl", choices=["handwritten", "llamaindex"], default="handwritten",
                         help="which flow answers: the hand-written one or the LlamaIndex rebuild (step 9)")
+    parser.add_argument("--precise", action="store_true",
+                        help="precise mode: question rewriting and the larger answer model")
     parser.add_argument("--closed-book", action="store_true",
                         help="ask the model without any excerpts, to see what it already knows")
     args = parser.parse_args()
+    if args.precise and (args.impl != "handwritten" or args.closed_book):
+        parser.error("--precise works only with the hand-written flow")
 
     if args.impl == "llamaindex":
         from rag import llamaindex_flow
@@ -97,7 +101,7 @@ def main() -> None:
             if args.closed_book:
                 result = pipeline.answer_closed_book(case["question"])
             else:
-                result = answer(case["question"], conn)
+                result = answer(case["question"], conn, **({"precise": True} if args.precise else {}))
             rows.append({"id": case["id"], "type": case["type"],
                          "grade": grade(case, result, args.closed_book), "result": asdict(result)})
 
