@@ -6,7 +6,12 @@ import re
 from rag import config
 
 CITATION = re.compile(r"\[(\d+)\]")
-SENTENCE_END = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+")  # not after an initial, as in "J. J. Abrams"
+ABBREVIATIONS = ("Dr", "Mr", "Mrs", "Ms", "Prof", "St", "Jr", "Sr", "Lt", "Col", "Gen", "Capt", "Sgt",
+                 "vs", "Vol", "Ltd", "Inc", "Corp", "Co", "Bros", "e.g", "i.e", "a.k.a")
+# A period after an initial ("J. J. Abrams"), an abbreviation ("Dr. Smith") or "No." before a number does
+# not end a sentence, unless a citation follows it ("Warner Bros. [1] Next fact.").
+_NOT_AN_END = r"(?<!\b[A-Z]\.)(?!(?<=\bNo\.)\s+\d)" + "".join(rf"(?<!\b{re.escape(a)}\.)" for a in ABBREVIATIONS)
+SENTENCE_END = re.compile(rf"(?<=[.!?])(?:{_NOT_AN_END}|(?=\s+\[\d+\]))\s+")
 
 
 LEADING_CITATIONS = re.compile(r"^((?:\s*\[\d+\])+)\s*")
