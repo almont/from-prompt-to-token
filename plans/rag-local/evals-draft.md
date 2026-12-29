@@ -359,4 +359,15 @@ A interface e o harness (`--precise`) oferecem dois modos. Rápido é a configur
 
 - As respostas brutas são iguais às da `combo-qwen3` nas 58 perguntas; n01, n04 e n10 passaram por causa da regra nova, como previsto.
 - Falhas restantes no modo preciso: p01, p05, c06, c08, c09 e c12 são de busca; q01 e n11 têm a informação certa, mas também a frase de recusa; q09 responde o planeta natal em vez do local de nascimento.
-- O modo rápido não foi rodado de novo com a regra nova: reaplicada às respostas salvas da `tie-break`, ela não muda nenhum caso.
+- O modo rápido foi rodado depois com a regra nova (`harness-v2`, seção seguinte), com as mesmas notas.
+
+## Harness: configuração, casos salvos e métricas novas (2026-12-28)
+
+Cada rodada passa a gravar o commit e as configurações, a salvar cada caso ao terminar e a medir três coisas a mais: respostas erradas entregues, respostas certas que citam uma fonte listada e p90 dos tempos.
+
+Rodada `harness-v2` (modo rápido, 18 minutos), comparada com a `tie-break`:
+
+- Mesmas notas nas 58 perguntas e mesmas respostas brutas. Só o motivo da recusa da p01 mudou, de regra de citação para juiz, porque a frase citada agora chega ao juiz.
+- Respostas erradas entregues: 0. Reavaliada com o código novo, a `precise-mode` tem 1 (q09), igual à contagem feita à mão.
+- Respostas certas que citam uma fonte listada: 93,8% (30 de 32) no rápido e 97,4% (37 de 38) no preciso.
+- As exceções são q05 (só no rápido) e c02. Na q05 a citação está errada: a resposta é certa, mas o trecho citado não menciona Denis Lawson. O juiz aprova porque lê os cinco trechos, não só o citado. Na c02, o trecho citado (`Blue milk > Origin`) contém a resposta e falta na lista de fontes. Por casos como o da c02, a métrica fica separada da nota.
