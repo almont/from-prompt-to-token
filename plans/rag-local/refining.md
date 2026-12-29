@@ -120,6 +120,8 @@ class Result:
 
 ### Regra de citação (T4)
 
+Atualizada em 2026-12-28: frases sem citação válida e títulos copiados são retirados, e só as frases citadas seguem para o juiz e para o usuário; se nada sobrar, ou se a resposta também tiver a frase de recusa, vira recusa (`grounding.keep_cited`). Motivo e medições em `evals-draft.md`. A regra original era:
+
 Válido se a resposta for exatamente a recusa, ou se toda frase tiver ao menos um `[n]` com `1 ≤ n ≤ len(chunks)`. Geração com `temperature: 0`.
 
 ### Caso de eval

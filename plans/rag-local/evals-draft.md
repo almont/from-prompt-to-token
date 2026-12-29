@@ -326,3 +326,20 @@ Rodada `combo-qwen3` (`RAG_REWRITE=1 RAG_ANSWER_MODEL=qwen3:4b`), já com a corr
 - q09 ("Em que planeta Padmé nasceu?"): respondeu o planeta natal (*homeworld*), Naboo. O trecho diz isso, mas não diz onde ela nasceu. O juiz aprovou.
 - Em q01, n01, n04, n10 e n11, a informação certa estava na resposta e uma frase sem citação bloqueou tudo.
 - Critério combinado: mais que as 25 de 34 da `answer-qwen3` (cumprido) e nenhuma resposta errada entregue (não cumprido). O padrão continua o `llama3.2:3b` sem reescrita; a combinação leva cerca de 1 minuto por pergunta.
+
+## Entregar só as frases citadas (2026-12-28)
+
+Antes, uma frase sem citação bloqueava a resposta inteira. Agora `grounding.keep_cited` retira as frases sem citação e os títulos copiados, e só o resto vai para o juiz e para o usuário. Se a resposta também tiver a frase de recusa, continua bloqueada: sem isso, a p01 da `combo-qwen3` entregaria um avião errado (P-38), aprovado pelo juiz.
+
+Regra reaplicada às respostas salvas, sem gerar respostas novas; o juiz só avaliou os textos que mudaram:
+
+| Rodada | Respostas certas (34), antes → depois | Erradas entregues, antes → depois |
+|---|---|---|
+| `tie-break` (padrão) | 24 → 24 | 0 → 0 |
+| `rewrite` | 24 → 25 (n04, pela correção das iniciais) | 1 → 2 (q02) |
+| `answer-qwen3` | 25 → 26 (n02) | 0 → 0 |
+| `combo-qwen3` | 27 → 30 (n01, n04, n10) | 1 → 1 (q09) |
+
+- q02 da `rewrite` ("Por que a torre foi removida?"): a frase que respondia não tinha citação e foi retirada. Sobrou uma frase verdadeira sobre a inspiração da nave, que não responde à pergunta, e o juiz aprovou.
+- O juiz não é totalmente repetível: para esse mesmo texto, respondeu "não apoiada" uma vez e "apoiada" nas 9 seguintes.
+- Rodadas com formatos antigos: 5 respostas que começavam com um título copiado passam a ser bloqueadas (q05, p05, p08, p03, p09), entre elas 2 que contavam como certas.

@@ -96,7 +96,8 @@ def finish(question: str, chunks: list[ScoredChunk], timings: dict[str, float], 
     text = raw.strip()
     if text == config.REFUSAL:
         return Result(question, text, True, "model", chunks, raw, timings_ms=timings)
-    if not grounding.check_citations(text, len(chunks)):
+    text = grounding.keep_cited(text, chunks)
+    if text is None:
         return Result(question, config.REFUSAL, True, "citation_rule", chunks, raw, timings_ms=timings)
     if not use_judge:
         return Result(question, text, False, None, chunks, raw, timings_ms=timings)
