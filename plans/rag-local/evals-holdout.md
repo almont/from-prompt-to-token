@@ -57,3 +57,35 @@ Como foram escolhidas: trechos sorteados, sobretudo de artigos que nenhuma pergu
 - As 5 contrafactuais usam os mesmos 4 documentos das antigas, com fatos diferentes.
 - `two hundred` (hc04), `three centuries` (hc02) e `nine` (hc05) reprovam uma resposta certa escrita em algarismos. As falhas serão revisadas à mão.
 - São 24 perguntas: cada uma das 14 com resposta vale 7,1 pontos.
+
+## Resultado (2026-12-29)
+
+Rodadas `holdout-fast` e `holdout-precise`, no mesmo commit, sem nenhum ajuste antes ou entre elas. As antigas são `harness-v2` (rápido) e `precise-mode` (preciso).
+
+| Métrica | Rápido, antigas | Rápido, novas | Preciso, antigas | Preciso, novas |
+|---|---|---|---|---|
+| Trecho certo no top 5 | 82,6% (38 de 46) | 78,9% (15 de 19) | 87,0% (40 de 46) | 73,7% (14 de 19) |
+| Resposta correta | 70,6% (24 de 34) | 57,1% (8 de 14) | 88,2% (30 de 34) | 78,6% (11 de 14) |
+| Contrafactual correto | 66,7% (8 de 12) | 80,0% (4 de 5) | 66,7% (8 de 12) | 40,0% (2 de 5) |
+| Recusa correta | 100% (12 de 12) | 100% (5 de 5) | 91,7% (11 de 12) | 100% (5 de 5) |
+| Resposta errada entregue | 0 | 1 (h04) | 1 (q09) | 0 |
+
+- As respostas corretas caem nos dois modos, mas a amostra não basta para afirmar que a queda é real (teste exato de Fisher: p = 0,5 no rápido e 0,4 no preciso).
+- Somando respostas e contrafactuais, o preciso acerta 13 de 19 e o rápido 12 de 19. Nas antigas, a vantagem era de 38 a 32 em 46.
+- Nenhuma falha veio da correção por palavras exatas.
+
+### Falhas
+
+| Pergunta | Rápido | Preciso |
+|---|---|---|
+| h05, h06, hc05 | trecho certo fora do top 5 | trecho certo fora do top 5 |
+| h12 | trecho certo fora do top 5 | certa: a reescrita trouxe o trecho |
+| hc04 | certa | a reescrita tirou o trecho do top 5 |
+| h07 | trecho no top 5, mas o modelo respondeu só `[3]` | a reescrita tirou o trecho do top 5 e a resposta saiu vazia |
+| h04 | entrega uma frase verdadeira que não dá o nome do vulcão, e o juiz aprova | certa |
+| h08 | resposta certa bloqueada pelo juiz | certa |
+| hc02 | certa | resposta certa seguida da frase de recusa, então recusada |
+
+No rápido, 4 das 7 falhas são de busca. No preciso, 5 de 6.
+
+Citação: 11 de 12 respostas certas do rápido citam uma fonte listada (exceção: h02, que cita o trecho errado) e 13 de 13 do preciso.
