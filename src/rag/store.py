@@ -72,6 +72,15 @@ def document_hash(conn: psycopg.Connection, file: str) -> str | None:
     return row[0] if row else None
 
 
+def document_files(conn: psycopg.Connection) -> list[str]:
+    return [row[0] for row in conn.execute("SELECT file FROM documents ORDER BY file")]
+
+
+def delete_document(conn: psycopg.Connection, file: str) -> bool:
+    """Remove a document and its chunks; False if it was not stored."""
+    return conn.execute("DELETE FROM documents WHERE file = %s", (file,)).rowcount > 0
+
+
 def replace_document(conn, file, title, source_url, content_hash, chunks, embeddings) -> None:
     """Delete and rewrite one document's chunks in a single transaction (idempotent re-ingestion)."""
     with conn.transaction():
