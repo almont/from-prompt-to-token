@@ -7,12 +7,15 @@
 
 import argparse
 import json
+import math
 import statistics
+import subprocess
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from rag import pipeline, store
+from rag import config, pipeline, store
+from rag.grounding import CITATION
 
 RUNS = Path(__file__).parent / "runs"
 
@@ -28,6 +31,11 @@ def _is_source(chunk, source: dict) -> bool:
         source["section"] == path or source["section"] in path.split(" > ")[1:])
 
 
+def _cites_source(result: pipeline.Result, sources: list[dict]) -> bool:
+    cited = {int(n) for n in CITATION.findall(result.answer)}
+    return any(_is_source(c, s) for i, c in enumerate(result.chunks, 1) if i in cited for s in sources)
+
+
 def grade(case: dict, result: pipeline.Result, closed_book: bool = False) -> dict:
     text = result.answer.lower()
     sources = case.get("sources", [])
@@ -39,7 +47,10 @@ def grade(case: dict, result: pipeline.Result, closed_book: bool = False) -> dic
         correct = (not result.refused
                    and all(term.lower() in text for term in case.get("must_contain", []))
                    and not any(term.lower() in text for term in case.get("must_not_contain", [])))
-    return {"retrieval_hit_top5": in_top5, "correct": correct}
+    # Kept apart from "correct": the list of sources may miss a section that also states the fact.
+    graded = case["type"] != "refusal" and not result.refused and not closed_book
+    return {"retrieval_hit_top5": in_top5, "correct": correct,
+            "cited_source": _cites_source(result, sources) if graded else None}
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -47,7 +58,7 @@ def summarize(rows: list[dict]) -> dict:
     counterfactual = [r for r in rows if r["type"] == "counterfactual"]
     refusals = [r for r in rows if r["type"] == "refusal"]
     def pct(items, key):
-        values = [r["grade"][key] for r in items if r["grade"][key] is not None]
+        values = [r["grade"][key] for r in items if r["grade"].get(key) is not None]
         return round(100 * sum(values) / len(values), 1) if values else None
 
     summary = {
@@ -56,11 +67,38 @@ def summarize(rows: list[dict]) -> dict:
         "answer_correct_pct": pct(answerable, "correct"),
         "counterfactual_correct_pct": pct(counterfactual, "correct"),
         "refusal_correct_pct": pct(refusals, "correct"),
+        "correct_citing_source_pct": pct([r for r in rows if r["grade"]["correct"]], "cited_source"),
+        "wrong_delivered": sum(not r["grade"]["correct"] and not r["result"]["refused"] for r in rows),
     }
     for step in sorted({k for r in rows for k in r["result"]["timings_ms"]}):
-        values = [r["result"]["timings_ms"][step] for r in rows if step in r["result"]["timings_ms"]]
+        values = sorted(r["result"]["timings_ms"][step] for r in rows if step in r["result"]["timings_ms"])
         summary[f"{step}_ms_median"] = round(statistics.median(values))
+        summary[f"{step}_ms_p90"] = round(values[math.ceil(0.9 * len(values)) - 1])
     return summary
+
+
+def _git(*args: str) -> str | None:
+    try:
+        return subprocess.run(["git", *args], cwd=Path(__file__).parent, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def run_meta(args: argparse.Namespace) -> dict:
+    """What produced the run: code version, flags and settings (without service URLs, which may hold passwords)."""
+    status = _git("status", "--porcelain", "--untracked-files=no")
+    return {"started_at": f"{datetime.now():%Y-%m-%dT%H:%M:%S}", "git_commit": _git("rev-parse", "HEAD"),
+            "git_dirty": None if status is None else bool(status),
+            "impl": args.impl, "precise": args.precise, "closed_book": args.closed_book,
+            "config": {k: v for k, v in vars(config).items() if k.isupper() and not k.endswith("_URL")}}
+
+
+def save(path: Path, run: dict) -> None:
+    """Write to a temporary file first, so a crash never leaves half a JSON."""
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(run, indent=2))
+    temporary.replace(path)
 
 
 def report(label: str, summary: dict, rows: list[dict], previous: dict | None) -> str:
@@ -95,21 +133,31 @@ def main() -> None:
         answer = llamaindex_flow.answer
     else:
         answer = pipeline.answer
-    rows = []
+    previous = json.loads(args.compare.read_text()) if args.compare else None
+    RUNS.mkdir(exist_ok=True)
+    stem = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}-{args.label}"
+    meta = run_meta(args)
+    rows: list[dict] = []
+
+    def save_run(complete: bool) -> dict:
+        summary = summarize(rows)
+        save(stem.with_suffix(".json"),
+             {"label": args.label, "complete": complete, "meta": meta, "summary": summary, "rows": rows})
+        return summary
+
+    cases = load_cases(args.cases)
     with store.connect() as conn:
-        for case in load_cases(args.cases):
+        for number, case in enumerate(cases, 1):
             if args.closed_book:
                 result = pipeline.answer_closed_book(case["question"])
             else:
                 result = answer(case["question"], conn, **({"precise": True} if args.precise else {}))
             rows.append({"id": case["id"], "type": case["type"],
                          "grade": grade(case, result, args.closed_book), "result": asdict(result)})
+            save_run(complete=False)
+            print(f"{number}/{len(cases)} {case['id']}", flush=True)
 
-    summary = summarize(rows)
-    previous = json.loads(args.compare.read_text()) if args.compare else None
-    RUNS.mkdir(exist_ok=True)
-    stem = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}-{args.label}"
-    stem.with_suffix(".json").write_text(json.dumps({"label": args.label, "summary": summary, "rows": rows}, indent=2))
+    summary = save_run(complete=True)
     stem.with_suffix(".md").write_text(report(args.label, summary, rows, previous))
     print(json.dumps(summary, indent=2))
     print(f"report: {stem.with_suffix('.md')}")
