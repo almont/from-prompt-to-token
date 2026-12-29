@@ -16,7 +16,7 @@ There are two answer modes. **Fast** (the default) answers with `llama3.2:3b`. *
 | Correct answers | 80% | 70.6% (24 of 34) | 85.3% (29 of 34) |
 | Correct refusals | 100% | 100% (12 of 12) | 91.7% (11 of 12) |
 
-These are the 58 tuning cases (runs `join-short` and `join-short-precise`), so they are optimistic: on the held-out cases, measured before the last chunking change, correct answers were 57.1% (fast) and 78.6% (precise). See [evals-holdout.md](plans/rag-local/evals-holdout.md). Neither mode meets all three goals.
+These are the 58 tuning cases (runs `join-short` and `join-short-precise`), so they are optimistic: on the held-out cases, correct answers were 57.1% (8 of 14, fast) and 78.6% (11 of 14, precise). See [evals-holdout.md](plans/rag-local/evals-holdout.md). Neither mode meets all three goals.
 
 Design documents live in [plans/rag-local/](plans/rag-local/).
 
