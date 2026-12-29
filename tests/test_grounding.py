@@ -51,3 +51,10 @@ def test_empty_answer_fails_the_citation_rule():
     from rag.grounding import check_citations
 
     assert not check_citations("", 5)
+
+
+def test_initials_in_a_name_do_not_end_the_sentence():
+    from rag.grounding import check_citations
+
+    assert check_citations("It was drawn by director J. J. Abrams. [2] The sketch was a ball. [2]", 5)
+    assert not check_citations("It was drawn by director J. J. Abrams. The sketch was a ball. [2]", 5)

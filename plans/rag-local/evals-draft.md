@@ -279,3 +279,32 @@ Rodada `answer-qwen3` contra `tie-break`. Só o modelo de resposta mudou (`RAG_A
 - O juiz é o mesmo modelo. Ele bloqueou só a n11, que estava certa. Nenhuma resposta errada chegou a ele, então a rodada não mostra se ele aprovaria os próprios erros.
 - Limite de contexto: numa primeira tentativa, interrompida, o raciocínio da p01 encheu os 4.096 tokens e o Ollama descartou a metade mais antiga, com os trechos. Agora `ollama.chat` manda `shift: false`: a geração para, a resposta vazia não passa na regra de citação e vira recusa (aconteceu na n04).
 - Decisão: manter o `llama3.2:3b`. Um acerto a mais está dentro da sensibilidade medida (1 a 2 casos) e a espera é 4 vezes maior.
+
+## Reescrita da pergunta na busca: disponível, desligada por padrão (2026-12-28)
+
+Das 8 falhas de busca da `tie-break`, 3 tinham o trecho certo entre o 8º e o 10º lugar (c06, n15, n04) e 5 não o tinham entre os 20 candidatos de nenhuma das buscas (p01, p05, c08, c09, c12). Tentativa: o `llama3.2:3b` reescreve a pergunta com os termos da enciclopédia, e a RRF junta as quatro listas (duas buscas para cada versão).
+
+| Só a busca (46) | Trecho certo no top 5 |
+|---|---|
+| Pergunta original | 38 |
+| Original + reescrita | 40 (ganhou n04 e n15, sem perdas) |
+| Só a reescrita | 33 |
+
+O modelo inventa nomes na reescrita (na n15, trocou Darth Maul por "Dooku"), por isso ela só complementa a original. A nota mínima usa apenas a similaridade da pergunta original. O modelo de resposta e o juiz recebem a pergunta original.
+
+| Métrica | `tie-break` | `rewrite` |
+|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 87,0% |
+| Resposta correta (34) | 70,6% | 70,6% |
+| Contrafactual correto (12) | 66,7% | 66,7% |
+| Recusa correta (12) | 100% | 100% |
+| Resposta errada entregue ao usuário | 0 | 1 (p03) |
+
+- Ganhou q07, n06 e n15; perdeu q02, n01 e n16, as três com o trecho certo no top 5.
+- p03: respondeu "Kepler-16b", o planeta comparado a Tatooine, e o juiz aprovou.
+- Nenhuma das 5 perguntas sem candidato entrou no top 5.
+- Decisão: deixar no código, desligada (`RAG_REWRITE=1` liga), para testar com o `qwen3:4b` como modelo de resposta.
+
+### Correção na regra de citação
+
+Na n04 da `rewrite`, a resposta certa ("... director J. J. Abrams. [2]") foi bloqueada: a divisão em frases cortava depois de cada inicial. A regra agora não corta depois de uma letra maiúscula sozinha com ponto. Reaplicada às respostas salvas de todas as rodadas, só a n04 da `rewrite` e a q07 da `llamaindex` mudam; a `tie-break` continua válida. As tabelas acima são de antes da correção.

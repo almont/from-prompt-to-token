@@ -6,7 +6,7 @@ import re
 from rag import config
 
 CITATION = re.compile(r"\[(\d+)\]")
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+SENTENCE_END = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+")  # not after an initial, as in "J. J. Abrams"
 
 
 LEADING_CITATIONS = re.compile(r"^((?:\s*\[\d+\])+)\s*")
