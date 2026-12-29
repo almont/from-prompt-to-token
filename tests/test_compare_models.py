@@ -76,6 +76,16 @@ def test_percentile_uses_nearest_rank():
     assert cm.percentile([7], 0.95) == 7
 
 
+def test_calls_disturbed_by_another_program_count_for_answers_but_not_for_times(judge):
+    rows = [_row(), _row()]
+    rows[1]["generation"].update(ttft_ms=20_000.0, overhead_ms=15_000.0)
+    for row in rows:
+        cm.judge_case(CASE, row)
+    result = cm.metrics(rows, PRICE)
+    assert result["ttft_ms"]["p95"] == 100 and result["disturbed_calls"] == 1
+    assert result["answer_correct"] == [2, 2] and result["cost_usd"] == pytest.approx(0.0003)
+
+
 def test_ollama_stream_gives_text_tokens_and_the_requested_temperature():
     sent = []
 

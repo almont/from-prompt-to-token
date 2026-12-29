@@ -39,6 +39,7 @@ KEY_VARIABLE = "RAG_ANTHROPIC_API_KEY"
 SIDES = ("a", "b")
 MAX_TOKENS = 1024
 MONTHLY_QUESTIONS = 1_000_000
+DISTURBED_MS = 1000  # a local call with more overhead than this shared Ollama with another program
 RECOMMENDATION = """## Recommendation
 
 <!-- Andre escreve aqui: qual modelo manter, para qual cenário, e o que mudaria a decisão -->
@@ -70,11 +71,21 @@ def generate_ollama(client: httpx.Client, model: str, temperature: float, option
     end = time.perf_counter()
     if not last.get("done"):
         raise RuntimeError("Ollama closed the stream before the answer ended")
+    total = (end - start) * 1000
+    worked = (last.get("prompt_eval_duration", 0) + last.get("eval_duration", 0)) / 1e6
     return "".join(pieces), {
-        "ttft_ms": ((first or end) - start) * 1000, "total_ms": (end - start) * 1000,
+        "ttft_ms": ((first or end) - start) * 1000, "total_ms": total,
+        "overhead_ms": total - worked,  # loading the model or waiting for another program's request
         "input_tokens": last["prompt_eval_count"], "output_tokens": last["eval_count"],
         "stop_reason": last.get("done_reason"), "load_ms": last.get("load_duration", 0) / 1e6,
         "cached_input_tokens": last.get("prompt_eval_cached_count")}
+
+
+def fresh_ollama(client: httpx.Client, model: str) -> None:
+    """Unload and load again. Ollama keeps old prompts in memory while a model is loaded, so without this
+    the second repetition of a question would skip reading the excerpts and look much faster."""
+    for keep_alive in (0, "5m"):
+        client.post("/api/generate", json={"model": model, "keep_alive": keep_alive}).raise_for_status()
 
 
 def generate_anthropic(client: anthropic.Anthropic, model: str, options: dict,
@@ -190,6 +201,7 @@ def metrics(rows: list[dict], price: dict) -> dict:
         return [r for r in rows if r["type"] == kind]
 
     calls = [r["generation"] for r in rows if r["generation"]]
+    clean = [g for g in calls if g.get("overhead_ms", 0) <= DISTURBED_MS]
     checked = [r for r in rows if r["citation_check"]]
     delivered = [r for r in rows if not r["result"]["refused"]]
     result = {
@@ -205,12 +217,13 @@ def metrics(rows: list[dict], price: dict) -> dict:
         "refused_by": {reason: sum(r["result"]["refusal_reason"] == reason for r in rows)
                        for reason in ("below_threshold", "model", "citation_rule", "judge")},
         "calls": len(calls),
+        "disturbed_calls": len(calls) - len(clean),
         "stop_reasons": {s: sum(g["stop_reason"] == s for g in calls) for s in sorted({g["stop_reason"] for g in calls})},
         "retried_calls": sum(g.get("retries", 0) > 0 for g in calls),
         "cost_usd": sum(cost_usd(r["generation"], price) for r in rows),
     }
     for key in ("ttft_ms", "total_ms", "input_tokens", "output_tokens"):
-        values = [g[key] for g in calls]
+        values = [g[key] for g in (clean if key.endswith("_ms") else calls)]
         result[key] = {"median": statistics.median(values), "p95": percentile(values, 0.95),
                        "mean": statistics.fmean(values)}
     result["cost_per_question_usd"] = result["cost_usd"] / len(rows)
@@ -350,7 +363,8 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
         lines.append(f"- **Price of {s.upper()}**: ${price['input_usd_per_mtok']:g} per million input tokens, "
                      f"${price['output_usd_per_mtok']:g} per million output tokens.{source} {price.get('note', '')}".rstrip())
         stops = ", ".join(f"{k}: {v}" for k, v in total[s]["stop_reasons"].items())
-        lines.append(f"- **Calls to {s.upper()}**: {total[s]['calls']} (stop reasons: {stops}; retried: {total[s]['retried_calls']}).")
+        lines.append(f"- **Calls to {s.upper()}**: {total[s]['calls']} (stop reasons: {stops}; retried: {total[s]['retried_calls']}; "
+                     f"left out of the times because another program was using Ollama: {total[s]['disturbed_calls']}).")
 
     picked = pick_divergences(runs)
     lines += ["", "## Where the models differed", "",
@@ -460,16 +474,15 @@ def main() -> None:
     print("search done", flush=True)
 
     for side in sides:
-        warm = False
         for number in range(1, args.repetitions + 1):
             run = runs[side, number]
             done = {row["id"] for row in run["rows"]}
+            if len(done) < len(cases) and specs[side].startswith("ollama:"):
+                fresh_ollama(httpx.Client(base_url=config.OLLAMA_URL, timeout=300), specs[side].partition(":")[2])
+                generators[side]("Reply with OK.", "OK?")  # the first call after loading is slower; not measured
             for case in cases:
                 if case["id"] in done:
                     continue
-                if not warm and specs[side].startswith("ollama:"):
-                    generators[side]("Reply with OK.", "OK?")  # load the model outside the measured calls
-                warm = True
                 run["rows"].append(answer_case(case, chunks[case["id"]], generators[side]))
                 harness.save(run_path(stamp, side, number), run)
             print(f"generated {side}-{number}", flush=True)
