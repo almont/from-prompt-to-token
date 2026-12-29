@@ -1,6 +1,6 @@
 # Plano: RAG local sobre arquivos Markdown
 
-Estado: Fase 1 concluída; arquitetura aprovada em [architecture.md](architecture.md). Próxima fase: `refining`.
+Estado (2026-12-29): implementado, passos 0 a 9 de [refining.md](refining.md). Nenhum dos dois modos atende às três metas ao mesmo tempo; os números estão no [README](../../README.md) e em [evals-holdout.md](evals-holdout.md). O texto abaixo é o plano original, de 2026-12-23.
 
 ## Problema e objetivo
 
@@ -66,7 +66,7 @@ Medida pelo harness, com 30 a 50 perguntas de resposta conhecida:
 ## Restrições e fatos da máquina
 
 - 8 núcleos, 19 GB de RAM (cerca de 8 GB livres na inspeção), GPU GTX 1650 com 4 GB de memória de vídeo.
-- Docker instalado; Ollama não instalado.
+- Docker instalado; Ollama não instalado na máquina (roda em Docker).
 - Consequência (estimativa): LLMs de 1 a 4 bilhões de parâmetros rodam com velocidade aceitável. Modelos de 7 a 8 bilhões rodam lentos, divididos com a CPU.
 
 ## Dados (inspeção de 2026-12-23)
@@ -77,11 +77,10 @@ Medida pelo harness, com 30 a 50 perguntas de resposta conhecida:
 - Ruído: 52 páginas `Category_*`, 43 arquivos com menos de 2 KB, temas laterais (Disney, 20th Century Fox, G.I. Joe), tabelas de infobox, marcadores `[\[1\]](#cite_note-1)` (cerca de 134 mil) e seções References/External links. Cerca de 8,6 milhões de palavras no total; cerca de 5,5 milhões fora dessas seções finais.
 - Risco específico: LLMs já conhecem Star Wars do treinamento. Uma resposta certa não prova que veio dos trechos.
 
-## Premissas a confirmar
+## Premissas (confirmadas)
 
-- A pessoa escreve o fluxo principal (chunking, busca híbrida, orquestração, harness) e usa bibliotecas para banco, cliente do modelo e interface. Recomendado e não contestado; confirmar no `architecting`.
+- A pessoa escreve o fluxo principal (chunking, busca híbrida, orquestração, harness) e usa bibliotecas para banco, cliente do modelo e interface. Confirmado na ADR 0001.
 - Sem prazo definido. A ordem segue as fases: dados e avaliação, versão mínima, iteração.
-- A pasta `docs/` ainda está vazia. O conjunto de perguntas depende de ler os documentos.
 
 ## Riscos
 
@@ -90,7 +89,7 @@ Medida pelo harness, com 30 a 50 perguntas de resposta conhecida:
 - Usar o mesmo LLM pequeno para gerar e para checar alucinação pode mascarar erros.
 - Memória: banco, modelo de embedding e LLM juntos podem esgotar os 8 GB livres.
 
-## Para o architecting
+## Para o architecting (resolvido em [architecture.md](architecture.md))
 
 - Banco vetorial: PostgreSQL com pgvector (igual ao design AWS, busca híbrida no mesmo banco) ou alternativa mais leve.
 - Servidor do LLM e do embedding: Ollama em Docker, ou outro.
@@ -99,7 +98,7 @@ Medida pelo harness, com 30 a 50 perguntas de resposta conhecida:
 - Forma de combinar as duas buscas (por exemplo, fusão por posição) e onde fica a nota mínima.
 - Formato do conjunto de evals e do relatório do harness.
 
-## Verificação proposta (não executada)
+## Verificação (executada nos passos 0 e 1)
 
 - `docker compose up` sobe banco e servidor de modelos.
 - Ingestão de um MD de exemplo e uma pergunta respondida de ponta a ponta.

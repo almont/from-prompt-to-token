@@ -1,10 +1,10 @@
 # Refinamento técnico: RAG local sobre Markdown
 
-- Status: Aprovado; pronto para `implementing`
+- Status: Implementado (passos 0 a 9). As seções abaixo foram atualizadas em 2026-12-29 onde o código divergia
 - Data: 2026-12-23
 - Plano: [planning.md](planning.md) · Arquitetura: [architecture.md](architecture.md) · ADRs: [0001](decisions/0001-fluxo-a-mao-depois-llamaindex.md), [0002](decisions/0002-postgres-pgvector.md) · Evals: [evals-draft.md](evals-draft.md) · Base v1: [corpus-v1.txt](corpus-v1.txt)
 
-## Estado do projeto
+## Estado do projeto (no início, 2026-12-23)
 
 Projeto novo: sem código, sem manifesto de dependências, sem git. `docs/` contém 1.882 MDs; a base v1 usa 100. GPU visível no Docker (`docker run --gpus=all` mostra GTX 1650, 4.096 MiB), verificado em 2026-12-23. `uv` instalado; Python do sistema é 3.15.
 
@@ -44,14 +44,16 @@ src/rag/
   chunk.py                   T1
   ollama.py                  embed() e chat() via httpx
   store.py                   esquema, gravação, search_dense(), search_lexical()
-  search.py                  rrf(), apply_threshold()  (T2, T3)
-  prompt.py                  system prompt e montagem da mensagem
-  grounding.py               check_citations(), judge()  (T4)
-  pipeline.py                answer(question) -> Result com rastro completo
+  search.py                  rrf(), passes_threshold()  (T2, T3)
+  rewrite.py                 reescrita da pergunta (modo Preciso)
+  grounding.py               keep_cited(), judge()  (T4)
+  pipeline.py                system prompt, mensagens e answer(question) -> Result com rastro completo
+  llamaindex_flow.py         o mesmo fluxo com LlamaIndex (passo 9)
   ingest.py                  CLI: python -m rag.ingest --list plans/rag-local/corpus-v1.txt
   app.py                     Streamlit
 evals/
-  questions.jsonl            casos
+  questions.jsonl            58 casos de ajuste
+  holdout.jsonl              24 casos reservados, nunca usados para ajustar
   harness.py                 CLI: python -m evals.harness --label <rótulo> [--compare <run>] [--closed-book]
   runs/                      <data>-<rótulo>.json e .md
 docs-extra/counterfactual/   MDs com fatos inventados (fora de docs/ para não misturar com a Wikipedia)
@@ -98,7 +100,9 @@ A dimensão 768 é do `nomic-embed-text`. Trocar o modelo de embedding exige rec
 
 - Idempotente: se `content_hash` não mudou, pula. Se mudou, apaga e regrava os trechos do documento em uma transação.
 - Prefixos do `nomic-embed-text`: `search_document: ` no trecho e `search_query: ` na pergunta.
-- Arquivo ilegível ou sem `#`: registra aviso e segue.
+- Arquivo que falha (ausente, ilegível ou com erro do Ollama): registra aviso, segue com os outros e termina com código 1.
+- Arquivo que ficou sem conteúdo: o documento sai da base.
+- `--prune`, só com `--list`: remove da base os documentos que não estão no comando. Não remove nada se algum arquivo falhou.
 
 ### Limpeza (T1)
 
@@ -112,11 +116,11 @@ class Result:
     question: str
     answer: str
     refused: bool
-    refusal_reason: str | None      # "below_threshold" | "citation_rule" | "judge" | None
-    chunks: list[ScoredChunk]       # id, file, heading_path, text, dense_sim, lexical_rank, rrf
+    refusal_reason: str | None      # "no_results" | "below_threshold" | "model" | "citation_rule" | "judge" | None
+    chunks: list[ScoredChunk]       # id, file, heading_path, text, sections, dense_sim, lexical_rank, rrf
     raw_answer: str | None
     judge: dict | None              # {"supported": bool, "unsupported_claims": [...]}
-    timings_ms: dict[str, float]    # embed, search, generate, rule, judge
+    timings_ms: dict[str, float]    # rewrite, search, generate, judge
 ```
 
 ### Regra de citação (T4)
@@ -130,14 +134,14 @@ Válido se a resposta for exatamente a recusa, ou se toda frase tiver ao menos u
 ```json
 {"id": "q03", "question": "...", "type": "answerable",
  "must_contain": ["OGLE-2005-BLG-390Lb"], "must_not_contain": [],
- "source": {"file": "Hoth.md", "section": "Scientific accuracy"}}
+ "sources": [{"file": "Hoth.md", "section": "Scientific accuracy"}]}
 ```
 
 `type`: `answerable`, `refusal`, `counterfactual`. Comparação de `must_contain` sem diferenciar maiúsculas.
 
 ### Métricas do harness
 
-Busca no top 5 (`source` no top 5), resposta correta com fonte, recusa correta, grounding contrafactual, modelo sem busca (`--closed-book`) e latência por etapa (mediana e p90). O relatório mostra cada métrica ao lado da execução comparada.
+Busca no top 5 (alguma das `sources`), resposta correta, respostas certas que citam uma fonte listada, respostas erradas entregues, recusa correta, grounding contrafactual, modelo sem busca (`--closed-book`) e latência por etapa (mediana e p90). O relatório mostra cada métrica ao lado da execução comparada.
 
 ## Passos de implementação
 
@@ -160,7 +164,7 @@ Experimentos da fase de iteração, depois do passo 8: tamanho dos trechos (150/
 
 ## Testes
 
-- Unitários sem serviços: `clean`, `chunk`, `rrf`, `apply_threshold`, `check_citations`, leitura do JSONL. Rodam em CI.
+- Unitários sem serviços: `clean`, `chunk`, `rrf`, `passes_threshold`, `keep_cited`, ingestão com banco simulado, leitura do JSONL. Rodam em CI.
 - Integração com Docker: ingestão de um documento e `answer()` de ponta a ponta. Marcados para rodar só localmente (a CI não tem GPU nem modelos).
 - O harness é a verificação de qualidade; não substitui os testes.
 - CI: GitHub Actions com `uv` rodando os unitários, criado no passo 0 se houver repositório remoto. Criar o remoto e publicar exige confirmação.
