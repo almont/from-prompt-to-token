@@ -1,6 +1,6 @@
 """PostgreSQL + pgvector storage and search (concepts: vector database, keyword search)."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import psycopg
 from pgvector import Vector
@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS chunks (
                (to_tsvector('english', heading_path || ' ' || text)) STORED
 );
 
+-- Heading paths of the parts of a joined chunk. Empty for rows stored before the column existed.
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS sections text[] NOT NULL DEFAULT '{{}}';
+
 CREATE INDEX IF NOT EXISTS chunks_embedding_hnsw ON chunks USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS chunks_tsv_gin ON chunks USING gin (tsv);
 """
@@ -46,6 +49,7 @@ class ScoredChunk:
     source_url: str | None
     heading_path: str
     text: str
+    sections: list[str] = field(default_factory=list)
     lexical_rank: float | None = None
     dense_sim: float | None = None
     rrf: float | None = None
@@ -78,9 +82,9 @@ def replace_document(conn, file, title, source_url, content_hash, chunks, embedd
         ).fetchone()[0]
         with conn.cursor() as cur:
             cur.executemany(
-                "INSERT INTO chunks (document_id, ord, heading_path, text, n_words, embedding, embed_model)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s)",
-                [(doc_id, c.ord, c.heading_path, c.text, c.n_words, e, config.EMBED_MODEL)
+                "INSERT INTO chunks (document_id, ord, heading_path, text, n_words, sections, embedding, embed_model)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                [(doc_id, c.ord, c.heading_path, c.text, c.n_words, c.sections, e, config.EMBED_MODEL)
                  for c, e in zip(chunks, embeddings, strict=True)],
             )
 
@@ -96,15 +100,15 @@ def search_lexical(conn: psycopg.Connection, question: str, limit: int = 20) -> 
           SELECT to_tsquery('english', string_agg(lexeme, ' | ')) AS query
           FROM unnest(to_tsvector('english', %s))
         )
-        SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, ts_rank(c.tsv, q.query)
+        SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, c.sections, ts_rank(c.tsv, q.query)
         FROM chunks c JOIN documents d ON d.id = c.document_id, q
         WHERE c.tsv @@ q.query
-        ORDER BY 7 DESC, d.file, c.ord
+        ORDER BY 8 DESC, d.file, c.ord
         LIMIT %s
         """,
         (question, limit),
     ).fetchall()
-    return [ScoredChunk(*row[:6], lexical_rank=row[6]) for row in rows]
+    return [ScoredChunk(*row[:7], lexical_rank=row[7]) for row in rows]
 
 
 def search_dense(conn: psycopg.Connection, question: str, limit: int = 20) -> list[ScoredChunk]:
@@ -117,11 +121,11 @@ def search_dense(conn: psycopg.Connection, question: str, limit: int = 20) -> li
     vector = Vector(ollama.embed([question], "query")[0])
     rows = conn.execute(
         """
-        SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, 1 - (c.embedding <=> %s) AS sim
+        SELECT c.id, d.file, d.title, d.source_url, c.heading_path, c.text, c.sections, 1 - (c.embedding <=> %s) AS sim
         FROM chunks c JOIN documents d ON d.id = c.document_id
         ORDER BY c.embedding <=> %s, d.file, c.ord
         LIMIT %s
         """,
         (vector, vector, limit),
     ).fetchall()
-    return [ScoredChunk(*row[:6], dense_sim=row[6]) for row in rows]
+    return [ScoredChunk(*row[:7], dense_sim=row[7]) for row in rows]

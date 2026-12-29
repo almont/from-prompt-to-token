@@ -25,10 +25,13 @@ def load_cases(path: Path) -> list[dict]:
 
 
 def _is_source(chunk, source: dict) -> bool:
-    """The section is the full heading path (article lead) or one whole heading below the title."""
-    path = chunk.heading_path
-    return chunk.file == source["file"] and (
-        source["section"] == path or source["section"] in path.split(" > ")[1:])
+    """The section is the full heading path (article lead) or one whole heading below the title.
+
+    A chunk made of joined sections counts as any of them.
+    """
+    return chunk.file == source["file"] and any(
+        source["section"] == path or source["section"] in path.split(" > ")[1:]
+        for path in chunk.sections or [chunk.heading_path])
 
 
 def _cites_source(result: pipeline.Result, sources: list[dict]) -> bool:

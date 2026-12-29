@@ -7,7 +7,7 @@ SAMPLE = (Path(__file__).parent / "fixtures" / "sample.md").read_text(encoding="
 
 
 def test_each_chunk_carries_its_heading_path():
-    chunks = chunk_document(parse_markdown(SAMPLE))
+    chunks = chunk_document(parse_markdown(SAMPLE), join_below=0)
     paths = [c.heading_path for c in chunks]
     assert "Sample Planet" in paths
     assert "Sample Planet > Description" in paths
@@ -35,3 +35,42 @@ def test_splits_an_oversized_paragraph_at_sentence_ends():
 def test_chunks_are_numbered_in_document_order():
     chunks = chunk_document(parse_markdown(SAMPLE))
     assert [c.ord for c in chunks] == list(range(len(chunks)))
+
+
+def _doc(*sections):
+    """sections: (heading line, number of words); the article title is always T."""
+    return parse_markdown("# T\n\n" + "\n\n".join(
+        f"{heading}\n\n{' '.join([f'w{i}'] * words)}" if heading else " ".join([f"w{i}"] * words)
+        for i, (heading, words) in enumerate(sections)) + "\n")
+
+
+def _shape(*sections, **options):
+    return [(c.heading_path, c.sections, c.n_words) for c in chunk_document(_doc(*sections), **options)]
+
+
+def test_a_short_chunk_joins_the_one_before_it():
+    assert _shape((None, 100), ("## A", 39), ("## B", 100)) == [
+        ("T", ["T", "T > A"], 139), ("T > B", ["T > B"], 100)]
+
+
+def test_a_short_first_chunk_joins_the_one_after_it():
+    assert _shape((None, 10), ("## A", 100)) == [("T", ["T", "T > A"], 110)]
+
+
+def test_chunks_at_the_limit_stay_apart():
+    assert [n for *_, n in _shape((None, 40), ("## A", 40))] == [40, 40]
+
+
+def test_joining_never_exceeds_the_word_limit():
+    assert [n for *_, n in _shape((None, 230), ("## A", 21), ("## B", 230))] == [230, 21, 230]
+    assert [n for *_, n in _shape((None, 230), ("## A", 20))] == [250]
+
+
+def test_a_joined_chunk_keeps_the_heading_path_its_parts_share():
+    joined = _shape(("## A", 100), ("### X", 100), ("### Y", 10))[-1]
+    assert joined == ("T > A", ["T > A > X", "T > A > Y"], 110)
+
+
+def test_joined_text_keeps_every_paragraph_and_the_order():
+    chunks = chunk_document(_doc((None, 2), ("## A", 2), ("## B", 2)))
+    assert [(c.ord, c.text) for c in chunks] == [(0, "w0 w0\n\nw1 w1\n\nw2 w2")]

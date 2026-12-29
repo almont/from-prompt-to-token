@@ -2,6 +2,8 @@
 
 Rule (refining T1): split by ## and ### headings, pack paragraphs up to max_words,
 cut oversized paragraphs at sentence ends, and keep the heading path with each chunk.
+Chunks under join_below words are joined to a neighbour, because their text alone rarely says
+what it is about ("Each one carries a dial with nine timer settings").
 """
 
 import re
@@ -10,6 +12,7 @@ from dataclasses import dataclass
 from rag.clean import Document
 
 MAX_WORDS = 250
+JOIN_BELOW = 40
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -19,6 +22,7 @@ class Chunk:
     heading_path: str
     text: str
     n_words: int
+    sections: list[str]  # heading paths of the parts; more than one when short chunks were joined
 
 
 def _sections(doc: Document):
@@ -53,12 +57,36 @@ def _split_long(paragraph: str, max_words: int) -> list[str]:
     return pieces
 
 
-def chunk_document(doc: Document, max_words: int = MAX_WORDS) -> list[Chunk]:
+def _shared_path(paths: list[str]) -> str:
+    shared = []
+    for names in zip(*(path.split(" > ") for path in paths)):
+        if len(set(names)) > 1:
+            break
+        shared.append(names[0])
+    return " > ".join(shared)
+
+
+def _join_short(chunks: list[Chunk], join_below: int, max_words: int) -> list[Chunk]:
+    """Join each short chunk to the one before it (or after it, for the first), within max_words."""
+    joined: list[Chunk] = []
+    for chunk in chunks:
+        last = joined[-1] if joined else None
+        if (last and min(last.n_words, chunk.n_words) < join_below
+                and last.n_words + chunk.n_words <= max_words):
+            sections = last.sections + chunk.sections
+            joined[-1] = Chunk(last.ord, _shared_path(sections), f"{last.text}\n\n{chunk.text}",
+                               last.n_words + chunk.n_words, sections)
+        else:
+            joined.append(Chunk(len(joined), chunk.heading_path, chunk.text, chunk.n_words, chunk.sections))
+    return joined
+
+
+def chunk_document(doc: Document, max_words: int = MAX_WORDS, join_below: int = JOIN_BELOW) -> list[Chunk]:
     chunks: list[Chunk] = []
 
     def emit(path: str, parts: list[str]) -> None:
         text = "\n\n".join(parts)
-        chunks.append(Chunk(len(chunks), path, text, len(text.split())))
+        chunks.append(Chunk(len(chunks), path, text, len(text.split()), [path]))
 
     for path, text in _sections(doc):
         paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
@@ -73,4 +101,4 @@ def chunk_document(doc: Document, max_words: int = MAX_WORDS) -> list[Chunk]:
                 count += words
         if current:
             emit(path, current)
-    return chunks
+    return _join_short(chunks, join_below, max_words)

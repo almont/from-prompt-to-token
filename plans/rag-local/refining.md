@@ -12,7 +12,7 @@ Projeto novo: sem código, sem manifesto de dependências, sem git. `docs/` cont
 
 | # | Tema | Decisão |
 |---|---|---|
-| T1 | Chunking | Dividir por `##` e `###`; juntar parágrafos até ~250 palavras; parágrafo maior é cortado em fim de frase; caminho de títulos (`Título > Seção > Subseção`) no início de cada trecho |
+| T1 | Chunking | Dividir por `##` e `###`; juntar parágrafos até ~250 palavras; parágrafo maior é cortado em fim de frase; caminho de títulos (`Título > Seção > Subseção`) no início de cada trecho. Desde 2026-12-29, trecho com menos de 40 palavras é juntado a um vizinho (ver "Junção de trechos curtos") |
 | T2 | Busca | Top 20 por significado (HNSW, cosseno) e top 20 por termo (`tsvector`/GIN); fusão RRF com k=60; top 5 vai ao LLM |
 | T3 | Nota mínima | **Revisado no passo 4 (2026-12-23):** recusa sem chamar o LLM se a melhor similaridade da pergunta for < 0,55 (rede de segurança para perguntas fora do tema). A regra "casa com todos os termos" saiu: não disparou em nenhuma das 20 perguntas. Ver "Medição da nota mínima" |
 | T4 | Prompt e grounding | Citação `[n]` obrigatória por frase; regra determinística de citação; juiz LLM diferente (`qwen3:4b`) em JSON; reprovado → recusa com motivo visível |
@@ -81,6 +81,7 @@ CREATE TABLE chunks (
   heading_path text NOT NULL,
   text         text NOT NULL,
   n_words      int NOT NULL,
+  sections     text[] NOT NULL DEFAULT '{}',  -- seções de origem; mais de uma quando houve junção
   embedding    vector(768) NOT NULL,
   embed_model  text NOT NULL,
   tsv          tsvector GENERATED ALWAYS AS
@@ -194,3 +195,33 @@ Maior similaridade (nomic-embed-text, cosseno) entre a pergunta e algum trecho d
 | Fora do tema (pão de fermentação natural) | 0,479 |
 
 Conclusão: a similaridade não separa perguntas com resposta das sem resposta do mesmo assunto, nem da maioria das fora do tema. A nota 0,55 só barra perguntas muito distantes; as demais recusas ficam com o modelo e o juiz (passo 6). A nota é aplicada à pergunta (melhor trecho), não a cada trecho, para não descartar trechos achados só pela busca por termo. Opção adiada: reranker.
+
+## Junção de trechos curtos (2026-12-29)
+
+Problema: seções muito curtas (22 a 26 palavras em c08, c09 e c12) trazem o fato, mas não dizem do que falam, e ficavam entre as posições 96 e 437 da busca semântica.
+
+Regra: um trecho com menos de 40 palavras é juntado ao anterior (ou ao seguinte, se for o primeiro do artigo), até 250 palavras. O caminho de títulos passa a ser a parte comum, e `sections` guarda todas as seções de origem.
+
+Simulação da busca (trecho certo no top 5, 46 perguntas):
+
+| Versão | Trechos | Rápido | Preciso | Perdas |
+|---|---|---|---|---|
+| Sem junção | 3.162 | 38 | 40 | |
+| Abaixo de 40 palavras (adotada) | 3.069 | 41 | 43 | nenhuma |
+| Abaixo de 80 | 2.915 | 41 | 44 | p09 no rápido |
+| Abaixo de 80, com o título da seção no texto | 2.915 | 42 | 44 | p09 no rápido |
+
+Rodadas completas (`join-short` e `join-short-precise`, comparadas com `harness-v2` e `precise-mode`):
+
+| Métrica | Rápido | Preciso |
+|---|---|---|
+| Trecho certo no top 5 | 38 → 41 de 46 | 40 → 43 de 46 |
+| Respostas corretas | 24 → 24 de 34 | 30 → 29 de 34 |
+| Contrafactuais corretas | 8 → 11 de 12 | 8 → 10 de 12 |
+| Recusas corretas | 12 → 12 de 12 | 11 → 11 de 12 |
+| Respostas erradas entregues | 0 → 0 | 1 → 1 |
+
+- O modo Preciso não atingiu o mínimo combinado de 30 respostas corretas. A mudança foi mantida mesmo assim, por decisão explícita: uma pergunta está dentro da oscilação conhecida, e a busca melhorou nos dois modos.
+- Perdas no Preciso: q03, p03 e c11, todas com o trecho certo no top 5. Ganhos: c06, c09, c12 e n11.
+- Hipótese não testada para q03 e p03: dois trechos vizinhos agora misturam atração de parque temático com comparação a planetas reais.
+- Todos os ganhos de busca estão nos documentos inventados; nos artigos reais, a busca acerta as mesmas perguntas.
