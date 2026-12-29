@@ -308,3 +308,21 @@ O modelo inventa nomes na reescrita (na n15, trocou Darth Maul por "Dooku"), por
 ### Correção na regra de citação
 
 Na n04 da `rewrite`, a resposta certa ("... director J. J. Abrams. [2]") foi bloqueada: a divisão em frases cortava depois de cada inicial. A regra agora não corta depois de uma letra maiúscula sozinha com ponto. Reaplicada às respostas salvas de todas as rodadas, só a n04 da `rewrite` e a q07 da `llamaindex` mudam; a `tie-break` continua válida. As tabelas acima são de antes da correção.
+
+## Reescrita + `qwen3:4b`: melhor resultado, não adotado (2026-12-28)
+
+Rodada `combo-qwen3` (`RAG_REWRITE=1 RAG_ANSWER_MODEL=qwen3:4b`), já com a correção das iniciais. As listas de trechos são iguais às da `rewrite` nas 58 perguntas.
+
+| Métrica | `tie-break` | `answer-qwen3` | `rewrite` | `combo-qwen3` |
+|---|---|---|---|---|
+| Trecho certo no top 5 (46) | 82,6% | 82,6% | 87,0% | 87,0% |
+| Resposta correta (34) | 70,6% | 73,5% | 70,6% | 79,4% |
+| Contrafactual correto (12) | 66,7% | 66,7% | 66,7% | 66,7% |
+| Recusa correta (12) | 100% | 100% | 100% | 91,7% |
+| Resposta errada entregue ao usuário | 0 | 0 | 1 (p03) | 1 (q09) |
+| Tempo total | 18 min | 54 min | 20 min | 61 min |
+
+- Contra a `tie-break`: ganhou q07, p03, p07, n06, n13 e n15; perdeu q01, n01, n10 e a recusa q09.
+- q09 ("Em que planeta Padmé nasceu?"): respondeu o planeta natal (*homeworld*), Naboo. O trecho diz isso, mas não diz onde ela nasceu. O juiz aprovou.
+- Em q01, n01, n04, n10 e n11, a informação certa estava na resposta e uma frase sem citação bloqueou tudo.
+- Critério combinado: mais que as 25 de 34 da `answer-qwen3` (cumprido) e nenhuma resposta errada entregue (não cumprido). O padrão continua o `llama3.2:3b` sem reescrita; a combinação leva cerca de 1 minuto por pergunta.
