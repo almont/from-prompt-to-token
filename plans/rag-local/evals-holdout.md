@@ -89,3 +89,22 @@ Rodadas `holdout-fast` e `holdout-precise`, no mesmo commit, sem nenhum ajuste a
 No rápido, 4 das 7 falhas são de busca. No preciso, 5 de 6.
 
 Citação: 11 de 12 respostas certas do rápido citam uma fonte listada (exceção: h02, que cita o trecho errado) e 13 de 13 do preciso.
+
+## Segunda rodada, com a junção de trechos curtos (2026-12-29)
+
+Rodadas `holdout-fast-join` e `holdout-precise-join`, no mesmo commit. Entre a primeira rodada e esta, a única mudança que afeta as respostas foi a junção de trechos com menos de 40 palavras (ver `refining.md`), motivada por c08, c09 e c12 das 58 antigas.
+
+| Métrica | Rápido | Preciso |
+|---|---|---|
+| Trecho certo no top 5 | 15 → 16 de 19 | 14 → 16 de 19 |
+| Resposta correta | 8 → 8 de 14 | 11 → 11 de 14 |
+| Contrafactual correto | 4 → 4 de 5 | 2 → 5 de 5 |
+| Recusa correta | 5 → 5 de 5 | 5 → 5 de 5 |
+| Resposta errada entregue | 1 → 0 | 0 → 0 |
+| Resposta certa que cita fonte listada | 11 de 12 → 10 de 12 | 13 de 13 → 16 de 16 |
+
+- **hc04 e hc05 não são prova independente:** usam os mesmos trechos que motivaram a mudança. Sem elas, respostas e contrafactuais somam 11 → 11 de 17 no rápido e 13 → 14 de 17 no preciso.
+- A hc02, no preciso, já tinha o trecho certo antes; agora o modelo respondeu sem a frase de recusa no fim.
+- No rápido, a h04 passou a acertar (o modelo diz Etna, mas cita o trecho errado) e a h13 virou recusa, com o trecho certo ainda no top 5. hc05 passou a ter o trecho no top 5, mas o modelo respondeu só `[2]`.
+- Nos artigos reais, a busca encontra as mesmas perguntas que antes. h05 e h06 seguem fora do top 5 nos dois modos; h12, só no rápido; h07, só no preciso.
+- Segundo uso destas perguntas. Nenhuma guiou uma mudança, mas cada consulta às falhas reduz o valor delas como teste.
