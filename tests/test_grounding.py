@@ -1,7 +1,10 @@
 import pytest
 
 from rag import config
-from rag.grounding import check_citations
+from rag.grounding import check_citations, keep_cited
+from rag.store import ScoredChunk
+
+CHUNK = ScoredChunk(1, "Hoth.md", "Hoth", None, "Hoth", "x")
 
 
 @pytest.mark.parametrize("answer", [
@@ -58,3 +61,22 @@ def test_initials_in_a_name_do_not_end_the_sentence():
 
     assert check_citations("It was drawn by director J. J. Abrams. [2] The sketch was a ball. [2]", 5)
     assert not check_citations("It was drawn by director J. J. Abrams. The sketch was a ball. [2]", 5)
+
+
+@pytest.mark.parametrize("abbreviation", [
+    "Dr.", "Mr.", "Mrs.", "Ms.", "Prof.", "St.", "Jr.", "Sr.", "Lt.", "Col.", "Gen.", "Capt.", "Sgt.",
+    "vs.", "Vol.", "Ltd.", "Inc.", "Corp.", "Co.", "Bros.", "e.g.", "i.e.", "a.k.a.",
+])
+def test_an_abbreviation_does_not_cut_the_sentence(abbreviation):
+    answer = f"It was made by {abbreviation} Smith in 1977 [1]."
+    assert keep_cited(answer + " This is uncited.", [CHUNK]) == answer
+
+
+def test_no_is_an_abbreviation_only_before_a_number():
+    assert keep_cited("It reached No. 1 in 1977 [1]. Uncited.", [CHUNK]) == "It reached No. 1 in 1977 [1]."
+    assert keep_cited("The model said No. It reached the top [1].", [CHUNK]) == "It reached the top [1]."
+
+
+@pytest.mark.parametrize("end", ["Warner Bros.", "the U.S."])
+def test_a_citation_after_an_abbreviation_ends_the_sentence(end):
+    assert keep_cited(f"It was made by {end} [1] This is uncited.", [CHUNK]) == f"It was made by {end} [1]"
