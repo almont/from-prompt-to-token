@@ -10,11 +10,11 @@ from rag import config, pipeline
 from rag.grounding import CITATION
 
 REASONS = {
-    "no_results": "A busca não encontrou nenhum trecho.",
-    "below_threshold": f"Nenhum trecho chegou à similaridade mínima ({config.MIN_SIMILARITY}). A pergunta parece fora da base.",
-    "model": "O modelo disse que os trechos não respondem à pergunta.",
-    "citation_rule": "Nenhuma frase com citação válida, ou o modelo disse na própria resposta que não encontrou.",
-    "judge": "O juiz encontrou afirmações sem apoio nos trechos, então a resposta foi bloqueada.",
+    "no_results": "The search found no excerpts.",
+    "below_threshold": f"No excerpt reached the minimum similarity ({config.MIN_SIMILARITY}). The question seems to be outside the knowledge base.",
+    "model": "The model said the excerpts do not answer the question.",
+    "citation_rule": "No sentence had a valid citation, or the model said in its own answer that it did not find one.",
+    "judge": "The judge found claims the excerpts do not support, so the answer was blocked.",
 }
 
 
@@ -25,65 +25,65 @@ def cited_numbers(answer: str | None) -> set[int]:
 def scores(chunk) -> str:
     parts = []
     if chunk.dense_sim is not None:
-        parts.append(f"similaridade {chunk.dense_sim:.3f}")
+        parts.append(f"similarity {chunk.dense_sim:.3f}")
     if chunk.lexical_rank is not None:
-        parts.append(f"termo {chunk.lexical_rank:.3f}")
+        parts.append(f"keyword {chunk.lexical_rank:.3f}")
     if chunk.rrf is not None:
         parts.append(f"RRF {chunk.rrf:.4f}")
-    return " · ".join(parts) or "sem nota"
+    return " · ".join(parts) or "no score"
 
 
-st.set_page_config(page_title="RAG local", layout="wide")
-st.title("Pergunte à base Star Wars")
+st.set_page_config(page_title="Local RAG", layout="wide")
+st.title("Ask the Star Wars knowledge base")
 
 with st.sidebar:
-    precise = st.radio("Modo", ["Rápido", "Preciso"],
-                       help=f"Preciso: reescreve a pergunta para a busca e responde com {config.PRECISE_MODEL}. "
-                            "Acerta mais, mas leva cerca de 1 minuto por pergunta.") == "Preciso"
-    use_judge = st.toggle("Juiz LLM", value=config.USE_JUDGE,
-                          help=f"{config.JUDGE_MODEL} confere se os trechos apoiam a resposta. Dobra o tempo por pergunta.")
-    st.caption(f"Busca: {config.SEARCH_MODE} · top {config.TOP_K} · similaridade mínima {config.MIN_SIMILARITY}")
-    st.caption(f"Resposta: {config.PRECISE_MODEL if precise else config.ANSWER_MODEL} · embedding: {config.EMBED_MODEL}")
+    precise = st.radio("Mode", ["Fast", "Precise"],
+                       help=f"Precise: rewrites the question for the search and answers with {config.PRECISE_MODEL}. "
+                            "More accurate, but takes about 1 minute per question.") == "Precise"
+    use_judge = st.toggle("LLM judge", value=config.USE_JUDGE,
+                          help=f"{config.JUDGE_MODEL} checks whether the excerpts support the answer. Doubles the time per question.")
+    st.caption(f"Search: {config.SEARCH_MODE} · top {config.TOP_K} · minimum similarity {config.MIN_SIMILARITY}")
+    st.caption(f"Answer: {config.PRECISE_MODEL if precise else config.ANSWER_MODEL} · embedding: {config.EMBED_MODEL}")
 
 with st.form("ask"):
-    question = st.text_input("Pergunta (em inglês, como a base)")
-    asked = st.form_submit_button("Perguntar")
+    question = st.text_input("Question (in English)")
+    asked = st.form_submit_button("Ask")
 
 if asked and question.strip():
-    with st.spinner("Buscando e gerando..."):
+    with st.spinner("Searching and generating..."):
         result = pipeline.answer(question.strip(), use_judge=use_judge, precise=precise)
 
     if result.refused:
         st.warning(result.answer)
-        st.caption(f"Motivo da recusa: {REASONS.get(result.refusal_reason, result.refusal_reason)}")
+        st.caption(f"Reason for refusal: {REASONS.get(result.refusal_reason, result.refusal_reason)}")
         if result.refusal_reason in ("citation_rule", "judge") and result.raw_answer:
-            with st.expander("Resposta bloqueada"):
+            with st.expander("Blocked answer"):
                 st.text(result.raw_answer)
     else:
         st.success(result.answer)
         if result.raw_answer and result.answer != result.raw_answer.strip():
-            st.caption("Frases sem citação foram retiradas da resposta.")
-            with st.expander("Resposta completa do modelo"):
+            st.caption("Sentences without a citation were removed from the answer.")
+            with st.expander("Full model answer"):
                 st.text(result.raw_answer)
 
     if result.judge:
         if result.judge["supported"]:
-            st.caption("Juiz: aprovada. O juiz também erra; confira os trechos citados.")
+            st.caption("Judge: approved. The judge also makes mistakes; check the cited excerpts.")
         else:
-            claims = result.judge.get("unsupported_claims") or [result.judge.get("error", "sem detalhe")]
-            st.markdown("**Afirmações sem apoio, segundo o juiz:**\n" + "\n".join(f"- {c}" for c in claims))
+            claims = result.judge.get("unsupported_claims") or [result.judge.get("error", "no details")]
+            st.markdown("**Unsupported claims, according to the judge:**\n" + "\n".join(f"- {c}" for c in claims))
     elif not result.refused:
-        st.caption("Juiz desligado: a resposta só passou pela regra de citação.")
+        st.caption("Judge off: the answer only passed the citation rule.")
 
     cited = cited_numbers(result.raw_answer if result.refused else result.answer)
     if result.chunks:
         sent = result.refusal_reason not in ("no_results", "below_threshold")
-        st.subheader("Trechos enviados ao modelo" if sent else "Trechos encontrados (não enviados ao modelo)")
+        st.subheader("Excerpts sent to the model" if sent else "Excerpts found (not sent to the model)")
     for i, chunk in enumerate(result.chunks, 1):
-        mark = " · citado" if i in cited else ""
+        mark = " · cited" if i in cited else ""
         with st.expander(f"[{i}] {chunk.heading_path}{mark}", expanded=i in cited):
-            source = f"[{chunk.title}]({chunk.source_url})" if chunk.source_url else f"`{chunk.file}` (sem link)"
-            st.caption(f"{scores(chunk)} · fonte: {source}")
+            source = f"[{chunk.title}]({chunk.source_url})" if chunk.source_url else f"`{chunk.file}` (no link)"
+            st.caption(f"{scores(chunk)} · source: {source}")
             st.markdown(chunk.text)
 
     st.caption(" · ".join(f"{k} {v / 1000:.1f} s" for k, v in result.timings_ms.items()))

@@ -29,9 +29,9 @@ def test_answer_with_cited_excerpt_and_judge(monkeypatch):
     assert at.success[0].value == text
     assert calls == [(config.USE_JUDGE, False)]
     labels = [e.label for e in at.expander]
-    assert labels == ["[1] Hoth > Scientific accuracy · citado", "[2] Blue milk > Trade"]
-    assert any("O juiz também erra" in c.value for c in at.caption)
-    assert at.subheader[0].value == "Trechos enviados ao modelo"
+    assert labels == ["[1] Hoth > Scientific accuracy · cited", "[2] Blue milk > Trade"]
+    assert any("The judge also makes mistakes" in c.value for c in at.caption)
+    assert at.subheader[0].value == "Excerpts sent to the model"
 
 
 def test_judge_refusal_shows_reason_claims_and_blocked_answer(monkeypatch):
@@ -40,9 +40,9 @@ def test_judge_refusal_shows_reason_claims_and_blocked_answer(monkeypatch):
     result = pipeline.Result("q", config.REFUSAL, True, "judge", CHUNKS, raw, verdict, {"search": 1})
     at, _ = ask(monkeypatch, result)
     assert at.warning[0].value == config.REFUSAL
-    assert any("O juiz encontrou" in c.value for c in at.caption)
+    assert any("The judge found" in c.value for c in at.caption)
     assert any("The Guild produces blue milk." in m.value for m in at.markdown)
-    assert "Resposta bloqueada" in [e.label for e in at.expander]
+    assert "Blocked answer" in [e.label for e in at.expander]
 
 
 def test_judge_toggle_is_passed_to_the_pipeline(monkeypatch):
@@ -54,8 +54,8 @@ def test_judge_toggle_is_passed_to_the_pipeline(monkeypatch):
     at.text_input[0].input("How do I bake bread?")
     at.button[0].click().run()
     assert calls == [(False, False)]
-    assert any("similaridade mínima" in c.value for c in at.caption)
-    assert at.subheader[0].value == "Trechos encontrados (não enviados ao modelo)"
+    assert any("minimum similarity" in c.value for c in at.caption)
+    assert at.subheader[0].value == "Excerpts found (not sent to the model)"
 
 
 def test_precise_mode_is_passed_to_the_pipeline_and_named_on_the_page(monkeypatch):
@@ -64,8 +64,8 @@ def test_precise_mode_is_passed_to_the_pipeline_and_named_on_the_page(monkeypatc
     monkeypatch.setattr(pipeline, "answer",
                         lambda q, conn=None, use_judge=None, precise=False: calls.append(precise) or result)
     at = AppTest.from_file(APP).run()
-    assert at.radio[0].value == "Rápido"
-    at.radio[0].set_value("Preciso").run()
+    assert at.radio[0].value == "Fast"
+    at.radio[0].set_value("Precise").run()
     assert any(config.PRECISE_MODEL in c.value for c in at.caption)
     at.text_input[0].input("Which exoplanet?")
     at.button[0].click().run()
@@ -76,5 +76,5 @@ def test_dropped_sentences_are_announced(monkeypatch):
     raw = "Space.com compared Hoth to OGLE-2005-BLG-390Lb [1]. This matters."
     result = pipeline.Result("q", "Space.com compared Hoth to OGLE-2005-BLG-390Lb [1].", False, None, CHUNKS, raw)
     at, _ = ask(monkeypatch, result)
-    assert "Resposta completa do modelo" in [e.label for e in at.expander]
-    assert any("sem citação" in c.value for c in at.caption)
+    assert "Full model answer" in [e.label for e in at.expander]
+    assert any("without a citation" in c.value for c in at.caption)
