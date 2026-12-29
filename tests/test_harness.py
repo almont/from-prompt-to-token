@@ -45,6 +45,17 @@ def test_section_must_be_a_whole_heading_or_the_full_path():
     assert not grade(CASE, _result("Djerba [1].", heading="Mos Eisley > Post-production"))["retrieval_hit_top5"]
 
 
+def test_a_joined_chunk_counts_as_each_of_its_sections():
+    def hit(sections):
+        result = _result("Djerba [1].", heading="Mos Eisley")
+        result.chunks[0].sections = sections
+        return grade(CASE, result)
+
+    joined = hit(["Mos Eisley", "Mos Eisley > Production"])
+    assert joined["retrieval_hit_top5"] and joined["cited_source"]
+    assert not hit(["Mos Eisley", "Mos Eisley > Legacy"])["retrieval_hit_top5"]
+
+
 def test_eval_file_is_valid():
     from pathlib import Path
 
