@@ -12,6 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "anthropic>=2.25.0",
     "llama-index-core>=0.14.26",
     "llama-index-embeddings-ollama>=0.11.0",
     "llama-index-llms-ollama>=0.12.0",

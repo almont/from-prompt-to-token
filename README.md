@@ -49,6 +49,20 @@ Ingestion skips unchanged files. After changing the cleaning or chunking code, o
 
 Postgres listens on `127.0.0.1:5433` and Ollama on `127.0.0.1:11434`. Override with `RAG_DATABASE_URL` and `RAG_OLLAMA_URL`.
 
+## Compare two answer models
+
+One command runs the 58 tuning questions three times per model, changing only the model that writes the answer, and writes [evals/model-comparison.md](evals/model-comparison.md):
+
+```sh
+export RAG_ANTHROPIC_API_KEY=...            # only for API models; never stored
+uv run python -m evals.compare_models       # llama3.2:3b (local) against claude-haiku-5-5 (API)
+```
+
+- Choose the pair with `--model-a` and `--model-b` (`ollama:<model>` or `anthropic:<model>`). Each model needs an entry in [evals/models.json](evals/models.json) with its prices and the date they were checked.
+- Temperature is 1 for both, because the API accepts no other value. The judge (`RAG_JUDGE_MODEL`, default `qwen3:4b`) must not be one of the two models.
+- With an API model, the excerpts and questions are sent to that provider and each run is billed: 171 calls, about US$ 0.05 with `claude-haiku-5-5`.
+- Raw results go to `evals/runs/<stamp>-compare-<a|b>-<repetition>.json`, saved after every question. `--resume <stamp>` continues a stopped run, `--side a` runs one model only, and `--report <stamp>` rewrites the report. The "Recommendation" section is written by hand and is kept.
+
 ## Tests
 
 ```sh

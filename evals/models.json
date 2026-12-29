@@ -1,0 +1,16 @@
+{
+  "ollama:llama3.2:3b": {
+    "input_usd_per_mtok": 0,
+    "output_usd_per_mtok": 0,
+    "note": "Local model: no API cost. Energy and hardware are not counted."
+  },
+  "anthropic:claude-haiku-5-5": {
+    "input_usd_per_mtok": 0.10,
+    "output_usd_per_mtok": 0.50,
+    "max_prompt_tokens": 100000,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked_on": "2026-12-29",
+    "note": "Price for prompts up to 100,000 tokens. Thinking is off, because llama3.2 has no thinking step.",
+    "request": {"thinking": {"type": "disabled"}}
+  }
+}
