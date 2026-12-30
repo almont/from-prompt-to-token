@@ -170,4 +170,10 @@ Judge: supported; with only the cited excerpts: supported.
 
 ## Recommendation
 
-<!-- Andre escreve aqui: qual modelo manter, para qual cenário, e o que mudaria a decisão -->
+**Keep `llama3.2:3b` as the default for this project.** With the current pipeline, Haiku 5.5 does not deliver clearly better answers. Counting answerable and invented-fact questions together, the local model got 103 of 138 right and Haiku 106 of 138. That is about one question per repetition, within the variation this eval set already shows. Correct refusals were equal (35 of 36 each), and Haiku delivered more wrong answers (8 against 3). The local model also has no API cost and keeps questions and excerpts on this machine.
+
+**Prefer Haiku 5.5 where people wait for the answer, or where there is no GPU.** Its median generation time was 1.4 s, against 7.2 s for the local model on this 4 GB GPU. The estimated cost is about US$328 for 1 million questions a month. Its cited excerpts also supported the delivered answers more often (99.1% against 91.5%, as estimated by the judge). Before using it this way, fix the citation rule and measure again through the direct API, because these times and costs are estimates from Claude Code.
+
+**What would change the decision.** Haiku loses more between writing and delivery: as written, it was right in 117 of 138 answers, against 107 for the local model. In q01 and q06, the citation rule removed the sentence with the right fact because the citation came in the next sentence. The next test is a rule that keeps such sentences, applied to both models. Haiku would become the default if it then got at least 3 more of the 46 questions right in every repetition, without delivering more wrong answers than the local model.
+
+**Limits.** The comparison uses 46 questions with an answer and 12 without, all from one knowledge base. Haiku also had a thinking step that the local model does not have.
