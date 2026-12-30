@@ -246,6 +246,14 @@ def cost_usd(generation: dict | None, price: dict) -> float:
             + generation["output_tokens"] * price["output_usd_per_mtok"]) / 1e6
 
 
+def raw_correct(row: dict, cases: dict[str, dict]) -> bool:
+    """Was what the model wrote right, before the citation rule and the judge? Same word check as the grade."""
+    raw = row["result"]["raw_answer"] or ""
+    result = as_result(row)
+    result.answer, result.refused = raw, not raw or config.REFUSAL in raw
+    return harness.grade(cases[row["id"]], result)["correct"]
+
+
 def metrics(rows: list[dict], price: dict) -> dict:
     """Counts are [hits, total] over all the rows given (one run or the three of a model)."""
     def count(items, test):
@@ -362,6 +370,14 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
     total = {s: metrics([r for run in runs[s] for r in run["rows"]], meta[s]["price"]) for s in SIDES}
     per_run = {s: [metrics(run["rows"], meta[s]["price"]) for run in runs[s]] for s in SIDES}
     names = {s: meta[s]["model"] for s in SIDES}
+    cases = {case["id"]: case for case in harness.load_cases(CASES)}
+
+    def written(kind):
+        def value(side):
+            rows = [r for run in runs[side] for r in run["rows"] if r["type"] == kind]
+            return _pct([sum(raw_correct(r, cases) for r in rows), len(rows)])
+        return value
+
     lines = ["# Model comparison", "",
              f"Same RAG, two answer models: **A** `{names['a']}` and **B** `{names['b']}`. "
              f"{len(runs['a'][0]['rows'])} questions from `evals/questions.jsonl`, {len(runs['a'])} repetitions per model, "
@@ -376,8 +392,10 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
 
     line("Correct answers, answerable questions", lambda s: _pct(total[s]["answer_correct"]))
     line("— correct in each repetition", rounds("answer_correct"))
+    line("— correct as written by the model, before the citation rule and the judge", written("answerable"))
     line("Correct answers, invented-fact questions", lambda s: _pct(total[s]["counterfactual_correct"]))
     line("— correct in each repetition", rounds("counterfactual_correct"))
+    line("— correct as written by the model, before the citation rule and the judge", written("counterfactual"))
     line("Correct refusals, questions without an answer", lambda s: _pct(total[s]["refusal_correct"]))
     line("— correct in each repetition", rounds("refusal_correct"))
     line("Questions whose grade changed between repetitions", lambda s: len(unstable(runs[s])))
@@ -404,6 +422,8 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
 
     lines += ["", "## How to read the numbers", "",
               "- **Correct** is the harness check on required and forbidden words, not the judge's opinion.",
+              "- **Correct as written** shows what the citation rule and the judge remove. The rule drops every sentence "
+              "without its own citation, so a model that states the fact first and cites in the next sentence loses it.",
               f"- **Citation support** is the judge reading only the excerpts the answer cites. `{meta['a']['judge']}` "
               "has approved wrong answers before (see `CLAUDE.md`), so it is an estimate.",
               "- **Times** cover generation only, measured from this machine with the model already loaded. Search and "
@@ -413,6 +433,8 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
               "- **Tokens** are counted by each model's own tokenizer, so the same text gives different counts.",
               "- **Cost** is measured tokens times the price below, averaged over all questions, including any the "
               "similarity gate refused at no cost. It leaves out the judge, which runs locally in both cases.",
+              f"- **Percentages** count every repetition. The {len(runs['a'])} repetitions ask the same questions, so they "
+              "show variation and do not add new evidence about other questions.",
               "- **Differences of one or two questions** are within what small input changes already cause in this eval set."]
     for s in SIDES:
         if names[s].startswith("claude-code:"):
@@ -430,8 +452,8 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
         lines.append(f"- **Price of {s.upper()}**: ${price['input_usd_per_mtok']:g} per million input tokens, "
                      f"${price['output_usd_per_mtok']:g} per million output tokens.{source} {price.get('note', '')}".rstrip())
         stops = ", ".join(f"{k}: {v}" for k, v in total[s]["stop_reasons"].items())
-        lines.append(f"- **Calls to {s.upper()}**: {total[s]['calls']} (stop reasons: {stops}; retried: {total[s]['retried_calls']}; "
-                     f"left out of the times because another program was using Ollama: {total[s]['disturbed_calls']}).")
+        lines.append(f"- **Calls to {s.upper()}**: {total[s]['calls']} (stop reasons: {stops}; left out of the "
+                     f"times because the model was reloaded or kept waiting: {total[s]['disturbed_calls']}).")
 
     picked = pick_divergences(runs)
     lines += ["", "## Where the models differed", "",
@@ -445,8 +467,10 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
         for side, row in (("A", a), ("B", b)):
             outcome = "refused" if row["result"]["refused"] else "delivered"
             grade = "correct" if row["grade"]["correct"] else "wrong"
-            lines += ["", f"**{side}** ({outcome}, graded {grade}):", "", _quote(row["result"]["raw_answer"]), "",
-                      f"Judge: {_verdict(row)}."]
+            lines += ["", f"**{side}** ({outcome}, graded {grade}):", "", _quote(row["result"]["raw_answer"])]
+            if not row["result"]["refused"] and row["result"]["answer"] != row["result"]["raw_answer"].strip():
+                lines += ["", "The citation rule cut it. The judge and the user got only:", "", _quote(row["result"]["answer"])]
+            lines += ["", f"Judge: {_verdict(row)}."]
     lines += ["", "## Raw results", ""]
     lines += [f"- {s.upper()}, repetition {n}: `evals/runs/{run['file']}`" for s in SIDES for n, run in enumerate(runs[s], 1)]
     return "\n".join(lines) + "\n\n" + recommendation

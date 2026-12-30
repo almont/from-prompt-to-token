@@ -186,8 +186,26 @@ def test_divergences_alternate_between_the_model_that_did_better(judge):
     assert [a["id"] for a, *_ in cm.pick_divergences(runs)] == ["q1", "q4", "q2"]
 
 
-def test_report_keeps_a_recommendation_written_by_hand(judge, tmp_path):
+def test_raw_answer_counts_a_fact_that_the_citation_rule_removed(judge):
+    row = _row("Hoth is icy. It is far away [1].")
+    cm.judge_case(CASE, row)
+    assert row["result"]["answer"] == "It is far away [1]." and not row["grade"]["correct"]
+    assert cm.raw_correct(row, {"q1": CASE})
+    assert not cm.raw_correct(_row(config.REFUSAL), {"q1": CASE})
+
+
+def test_report_shows_what_was_left_when_the_citation_rule_cuts_an_answer(judge):
+    runs = _runs(judge, ["Hoth is icy. It is far away [1]."], ["Hoth is icy [1]."])
+    runs["a"][0]["rows"][0]["id"] = runs["b"][0]["rows"][0]["id"] = "q01"  # a real id: the report reads the cases
+    text = cm.report(runs)
+    assert "The judge and the user got only:\n\n> It is far away [1]." in text and text.count("got only") == 1
+
+
+def test_report_keeps_a_recommendation_written_by_hand(judge, tmp_path, monkeypatch):
     runs = _runs(judge, ["Hoth is icy [1]."], [config.REFUSAL])
+    cases = tmp_path / "cases.jsonl"
+    cases.write_text(json.dumps(CASE))
+    monkeypatch.setattr(cm, "CASES", cases)
     path = tmp_path / "report.md"
     cm.write_report(runs, path)
     first = path.read_text()
