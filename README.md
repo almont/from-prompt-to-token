@@ -58,9 +58,10 @@ export RAG_ANTHROPIC_API_KEY=...            # only for API models; never stored
 uv run python -m evals.compare_models       # llama3.2:3b (local) against claude-haiku-5-5 (API)
 ```
 
-- Choose the pair with `--model-a` and `--model-b` (`ollama:<model>` or `anthropic:<model>`). Each model needs an entry in [evals/models.json](evals/models.json) with its prices and the date they were checked.
+- Choose the pair with `--model-a` and `--model-b` (`ollama:<model>`, `anthropic:<model>` or `claude-code:<model>`). Each model needs an entry in [evals/models.json](evals/models.json) with its prices and the date they were checked.
 - Temperature is 1 for both, because the API accepts no other value. The judge (`RAG_JUDGE_MODEL`, default `qwen3:4b`) must not be one of the two models.
 - With an API model, the excerpts and questions are sent to that provider and each run is billed: 171 calls, about US$ 0.05 with `claude-haiku-5-5`.
+- Without an API key, `--model-b claude-code:claude-haiku-5-5` runs Haiku through [Claude Code](https://code.claude.com/docs) and counts against your Claude subscription. Claude Code adds text to the prompt and cannot turn Haiku's thinking off, so tokens, costs and times are estimates.
 - Raw results go to `evals/runs/<stamp>-compare-<a|b>-<repetition>.json`, saved after every question. `--resume <stamp>` continues a stopped run, `--side a` runs one model only, and `--report <stamp>` rewrites the report. The "Recommendation" section is written by hand and is kept.
 
 ## Tests

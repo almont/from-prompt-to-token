@@ -134,6 +134,37 @@ def test_anthropic_needs_temperature_one_and_the_key_variable(monkeypatch):
         cm.make_generator("anthropic:x", 1, {})
 
 
+FAKE_CLAUDE = """#!/usr/bin/env python3
+import json, os, sys, time
+assert "ANTHROPIC_API_KEY" not in os.environ and sys.stdin.read() == "u" and not os.listdir(".")
+print(json.dumps({"type": "stream_event", "event": {"delta": {"type": "thinking_delta", "thinking": "hm"}}}), flush=True)
+print(json.dumps({"type": "stream_event", "event": {"delta": {"type": "text_delta", "text": "Icy [1]."}}}), flush=True)
+time.sleep(0.05)
+print(json.dumps({"type": "result", "is_error": ERROR, "result": "limit reached", "num_turns": 1, "modelUsage": {"m": {}},
+    "duration_ms": 1500, "time_to_request_ms": 500, "stop_reason": "end_turn", "usage": {"input_tokens": 2,
+    "cache_creation_input_tokens": 1000, "cache_read_input_tokens": 0, "output_tokens": 30,
+    "output_tokens_details": {"thinking_tokens": 20}}}), flush=True)
+"""
+
+
+@pytest.mark.parametrize("error", [False, True])
+def test_claude_code_uses_the_subscription_and_removes_its_own_text_and_start(monkeypatch, tmp_path, error):
+    program = tmp_path / "claude"
+    program.write_text(FAKE_CLAUDE.replace("ERROR", str(error)))
+    program.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path), prepend=":")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "must not be used")
+    generate = cm.make_generator("claude-code:m", 1, {"extra_input_tokens": 900, "request": {"effort": "low"}})
+    if error:  # e.g. the subscription limit: stop, so --resume can continue later
+        with pytest.raises(RuntimeError, match="limit reached"):
+            generate("s", "u")
+        return
+    text, numbers = generate("s", "u")
+    assert text == "Icy [1]."
+    assert (numbers["input_tokens"], numbers["output_tokens"], numbers["thinking_tokens"]) == (102, 30, 20)
+    assert numbers["total_ms"] == 1000 and 700 < numbers["ttft_ms"] < 960
+
+
 def _runs(judge, answers_a, answers_b):
     """One run per model, one question per answer."""
     runs = {}

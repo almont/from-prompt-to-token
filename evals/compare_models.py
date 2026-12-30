@@ -2,6 +2,7 @@
 
     uv run python -m evals.compare_models
     uv run python -m evals.compare_models --model-b anthropic:<model id>
+    uv run python -m evals.compare_models --model-b claude-code:claude-haiku-5-5   # Claude subscription, no key
     uv run python -m evals.compare_models --resume <stamp>     # continue a stopped comparison
     uv run python -m evals.compare_models --report <stamp>     # rewrite the report only
 
@@ -17,6 +18,8 @@ import math
 import os
 import re
 import statistics
+import subprocess
+import tempfile
 import time
 from collections.abc import Callable
 from dataclasses import asdict
@@ -108,20 +111,72 @@ def generate_anthropic(client: anthropic.Anthropic, model: str, options: dict,
         "stop_reason": message.stop_reason, "retries": int(retries)}
 
 
-def make_generator(spec: str, temperature: float, options: dict) -> Callable[[str, str], tuple[str, dict]]:
+def generate_claude_code(model: str, options: dict, extra_input_tokens: int,
+                         system: str, user: str) -> tuple[str, dict]:
+    """One question through `claude -p`, which uses the Claude subscription instead of an API key.
+
+    Tools, settings, memory and MCP servers are off, but Claude Code still adds a fixed text to the prompt.
+    Its size (extra_input_tokens, measured) is subtracted from the count, and the time Claude Code takes
+    before it sends the request is subtracted from the times.
+    """
+    command = ["claude", "-p", "--model", model, "--system-prompt", system, "--tools", "", "--safe-mode",
+               "--strict-mcp-config", "--no-session-persistence", "--output-format", "stream-json",
+               "--include-partial-messages", "--verbose"]
+    for name, value in options.items():
+        command += [f"--{name}", str(value)]
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    pieces, first, last_text, done = [], None, None, None
+    # An empty folder, so no project file can reach the prompt.
+    with tempfile.TemporaryDirectory() as folder, subprocess.Popen(
+            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, env=env, cwd=folder) as process:
+        process.stdin.write(user)
+        process.stdin.close()
+        for line in process.stdout:
+            now = time.perf_counter()
+            try:
+                message = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            delta = message.get("event", {}).get("delta", {}) if message.get("type") == "stream_event" else {}
+            if delta.get("type") == "text_delta" and delta["text"]:
+                first = first or now
+                pieces.append(delta["text"])
+            if message.get("type") == "result":
+                done, last_text = message, now
+    if done is None or done["is_error"]:
+        raise RuntimeError(f"Claude Code: {done['result'] if done else 'no result'}")
+    if set(done["modelUsage"]) != {model} or done["num_turns"] != 1:
+        raise RuntimeError(f"Claude Code did not answer with one call to {model}: {list(done['modelUsage'])}")
+    usage = done["usage"]
+    total = done["duration_ms"] - done["time_to_request_ms"]
+    reported = sum(usage[k] for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    return "".join(pieces), {
+        # The clocks of the two programs differ, so the first text is placed counting back from the end.
+        "ttft_ms": total - (last_text - first) * 1000 if first else total, "total_ms": total,
+        "input_tokens": reported - extra_input_tokens, "output_tokens": usage["output_tokens"],
+        "thinking_tokens": usage["output_tokens_details"]["thinking_tokens"],
+        "reported_input_tokens": reported, "stop_reason": done["stop_reason"]}
+
+
+def make_generator(spec: str, temperature: float, entry: dict) -> Callable[[str, str], tuple[str, dict]]:
     provider, _, model = spec.partition(":")
+    options = entry.get("request", {})
     if provider == "ollama" and model:
         client = httpx.Client(base_url=config.OLLAMA_URL, timeout=300)
         return lambda system, user: generate_ollama(client, model, temperature, options, system, user)
+    if provider in ("anthropic", "claude-code") and model and temperature != 1:
+        raise SystemExit("The Anthropic API only samples at temperature 1; use --temperature 1 for both models.")
+    if provider == "claude-code" and model:
+        extra = entry.get("extra_input_tokens", 0)
+        return lambda system, user: generate_claude_code(model, options, extra, system, user)
     if provider == "anthropic" and model:
-        if temperature != 1:
-            raise SystemExit("The Anthropic API only samples at temperature 1; use --temperature 1 for both models.")
         key = os.environ.get(KEY_VARIABLE)
         if not key:
             raise SystemExit(f"Set {KEY_VARIABLE} to use {spec}.")
         client = anthropic.Anthropic(api_key=key)
         return lambda system, user: generate_anthropic(client, model, options, system, user)
-    raise SystemExit(f"Unknown model '{spec}': use ollama:<model> or anthropic:<model>.")
+    raise SystemExit(f"Unknown model '{spec}': use ollama:<model>, anthropic:<model> or claude-code:<model>.")
 
 
 # --- Pipeline steps ---
@@ -226,6 +281,7 @@ def metrics(rows: list[dict], price: dict) -> dict:
         values = [g[key] for g in (clean if key.endswith("_ms") else calls)]
         result[key] = {"median": statistics.median(values), "p95": percentile(values, 0.95),
                        "mean": statistics.fmean(values)}
+    result["thinking_tokens_mean"] = statistics.fmean(g.get("thinking_tokens", 0) for g in calls)
     result["cost_per_question_usd"] = result["cost_usd"] / len(rows)
     result["cost_per_month_usd"] = result["cost_per_question_usd"] * MONTHLY_QUESTIONS
     return result
@@ -335,7 +391,8 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
          lambda s: f"{total[s]['input_tokens']['mean']:,.0f} / {total[s]['input_tokens']['p95']:,.0f}")
     line("Output tokens per question, mean / p95",
          lambda s: f"{total[s]['output_tokens']['mean']:,.0f} / {total[s]['output_tokens']['p95']:,.0f}")
-    line("API cost of this comparison", lambda s: f"${total[s]['cost_usd']:.4f}")
+    line("— of which thinking, mean", lambda s: f"{total[s]['thinking_tokens_mean']:,.0f}")
+    line("Cost of these calls at API prices", lambda s: f"${total[s]['cost_usd']:.4f}")
     line("API cost per question", lambda s: f"${total[s]['cost_per_question_usd']:.6f}")
     line("Estimated API cost, 1 million questions a month", lambda s: f"${total[s]['cost_per_month_usd']:,.2f}")
 
@@ -358,6 +415,16 @@ def report(runs: dict[str, list[dict]], recommendation: str = RECOMMENDATION) ->
               "similarity gate refused at no cost. It leaves out the judge, which runs locally in both cases.",
               "- **Differences of one or two questions** are within what small input changes already cause in this eval set."]
     for s in SIDES:
+        if names[s].startswith("claude-code:"):
+            effort = meta[s]["price"]["request"].get("effort", "default")
+            lines += [
+                f"- **{s.upper()} ran through Claude Code**, not a direct API call. Claude Code adds a fixed text of about "
+                f"{meta[s]['price']['extra_input_tokens']} tokens that cannot be removed: the model reads it, and it may "
+                "influence answers. It is subtracted from the tokens and costs above, so they are estimates. Times leave "
+                "out Claude Code's own start. Temperature is assumed to be 1, the only value the model accepts.",
+                f"- **{s.upper()} thinks before answering** (effort `{effort}`), because Claude Code cannot turn thinking "
+                "off for this model. Thinking tokens are billed as output and delay the first token. The other model "
+                "has no such step, so part of any quality difference may come from thinking."]
         price = meta[s]["price"]
         source = f" Source: {price['source']}, checked on {price['checked_on']}." if price.get("source") else ""
         lines.append(f"- **Price of {s.upper()}**: ${price['input_usd_per_mtok']:g} per million input tokens, "
@@ -444,7 +511,7 @@ def main() -> None:
             raise SystemExit(f"Add {spec} and its prices to {MODELS}.")
     sides = SIDES if args.side == "both" else (args.side,)
     # Before any work, so a missing key stops the command at once.
-    generators = {s: make_generator(specs[s], args.temperature, catalog[specs[s]].get("request", {})) for s in sides}
+    generators = {s: make_generator(specs[s], args.temperature, catalog[specs[s]]) for s in sides}
 
     stamp = args.resume or f"{datetime.now():%Y%m%d-%H%M%S}"
     print(f"stamp: {stamp}", flush=True)

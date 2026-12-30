@@ -5,12 +5,28 @@
     "note": "Local model: no API cost. Energy and hardware are not counted."
   },
   "anthropic:claude-haiku-5-5": {
-    "input_usd_per_mtok": 0.10,
-    "output_usd_per_mtok": 0.50,
+    "input_usd_per_mtok": 0.1,
+    "output_usd_per_mtok": 0.5,
     "max_prompt_tokens": 100000,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
     "checked_on": "2026-12-29",
     "note": "Price for prompts up to 100,000 tokens. Thinking is off, because llama3.2 has no thinking step.",
-    "request": {"thinking": {"type": "disabled"}}
+    "request": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "claude-code:claude-haiku-5-5": {
+    "input_usd_per_mtok": 0.1,
+    "output_usd_per_mtok": 0.5,
+    "max_prompt_tokens": 100000,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked_on": "2026-12-29",
+    "extra_input_tokens": 877,
+    "note": "Run through Claude Code on a subscription, so nothing was billed per token: costs are what the same tokens would cost on the API.",
+    "request": {
+      "effort": "low"
+    }
   }
 }
